@@ -4,7 +4,7 @@ Stefan Ziegler
 2026-05-03
 :thoth-type: post
 :thoth-status: published
-:thoth-tags: interlis, java, thoth, documentation, docs, dokumentation
+:thoth-tags: interlis, java, thoth, biblios, thoth-biblios, documentation, docs, dokumentation
 :idprefix:
 ---
 Sich ein wenig über das https://www.ech.ch/de/ech/ech-0031/2.1.0[INTERLIS Referenzhandbuch] lustig machen, gehört praktisch zum guten Ton. Wenn man das macht, macht man es wahrscheinlich aus dem falschen Grund: Es ist ein Referenzhandbuch und kein Getting Started Manual oder ähnliches. Aber: es gibt ja noch das https://www.interlis.ch/download/interlis2/ili23_handbuch_final_d.pdf[INTERLIS Benutzerhandbuch]. Das führt leider ein Schattendasein, obwohl es wirklich gut ist. Vielleicht geht es an der einen oder anderen Stelle bereits zu weit aber das macht es nicht schlecht. Es wurde nie auf INTERLIS 2.4 migriert und auch nie als Webseite publiziert, sondern es liegt nur als PDF-Datei vor. Um Zweiteres geht es in den nächsten paar Zeilen.
