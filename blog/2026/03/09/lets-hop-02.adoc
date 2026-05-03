@@ -7,7 +7,7 @@ Stefan Ziegler
 :thoth-tags: ogr, gdal, apache hop, hop, java, geotools
 :idprefix:
 ---
-Nachdem wir Import und Export von https://blog.sogeo.services/blog/2026/03/06/lets-hop-01.html[Geodatenformaten erledigt haben], könnte man auf die Idee kommen, dass man die Geometrien innerhalb einer Pipeline auch anschauen möchte. In Apache Hop nennt sich das _Preview_:
+Nachdem wir Import und Export von link:../../../2026/03/06/lets-hop-01.adoc[Geodatenformaten erledigt haben], könnte man auf die Idee kommen, dass man die Geometrien innerhalb einer Pipeline auch anschauen möchte. In Apache Hop nennt sich das _Preview_:
 
 image::preview-text.png[alt="Apache Hop", align="center"]
 

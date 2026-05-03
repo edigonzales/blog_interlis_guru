@@ -7,13 +7,13 @@ Stefan Ziegler
 :thoth-tags: INTERLIS,ili2c,Java,GraalVM,Python,Node.js
 :idprefix:
 ---
-Im https://blog.sogeo.services/blog/2025/06/13/interlis-leicht-gemacht-number-50.html[50. INTERLIS-Beitrag] habe ich etwas über Verbesserungen der Developer Experience von INTERLIS geschrieben. Dafür habe ich eine Visual Studio Code Extension geschrieben, die drei Dinge macht: 
+Im link:../../../2025/06/13/interlis-leicht-gemacht-number-50.adoc[50. INTERLIS-Beitrag] habe ich etwas über Verbesserungen der Developer Experience von INTERLIS geschrieben. Dafür habe ich eine Visual Studio Code Extension geschrieben, die drei Dinge macht: 
 
 1. Prüft mit dem INTERLIS-Compiler die syntaktische Korrektheit eines Modelles. 
 2. Formatiert die Modelldatei (wie es auch der INTERLIS-Compiler macht). 
 3. Erstellt ein UML-Diagram (PlantUML oder Mermaid) aus einer Modelldatei. 
 
-Die Businesslogik dazu steckt nicht in der VS Code Extension, sondern die Modelldatei wird an einen Webserver geschickt, der diese drei Aufgaben übernimmt und das entsprechende Resultat zurückschickt. Kann man so machen, aber schöner wäre natürlich, wenn das alles lokal (direkt mit der Extension) möglich wäre. Ggf. will man seine Daten nicht irgendwem auf einen Server laden oder man will nicht selber einen solchen Server betreiben. Das erklärte Ziel ist also den https://github.com/claeis/ili2c[INTERLIS-Compiler] _irgendwie_ in die VS Code Extension zu packen, aber selbstverständlich ohne von Java abhängig zu sein. In https://blog.sogeo.services/blog/2025/07/20/interlis-leicht-gemacht-number-51.html[meiner WebAssembly-Euphorie] dachte ich, dass es damit geht. Aber das stellte sich als nicht machbar heraus. Die Backup-Variante ist nun folgende: Wir kompilieren `ili2c` resp. einige Methoden davon mit https://www.graalvm.org[GraalVM] in eine Native Shared Library. Anschliessend erstellen wir eine Node-Modul &laquo;ili2c&raquo;, welches auf diese Library (je nach OS ist das eine .dll-, .so- oder .dylib-Datei) zugreift und gegen aussen ein API definiert. D.h. als Benutzer möchte ich sowas machen können:
+Die Businesslogik dazu steckt nicht in der VS Code Extension, sondern die Modelldatei wird an einen Webserver geschickt, der diese drei Aufgaben übernimmt und das entsprechende Resultat zurückschickt. Kann man so machen, aber schöner wäre natürlich, wenn das alles lokal (direkt mit der Extension) möglich wäre. Ggf. will man seine Daten nicht irgendwem auf einen Server laden oder man will nicht selber einen solchen Server betreiben. Das erklärte Ziel ist also den https://github.com/claeis/ili2c[INTERLIS-Compiler] _irgendwie_ in die VS Code Extension zu packen, aber selbstverständlich ohne von Java abhängig zu sein. In link:../../../2025/07/20/interlis-leicht-gemacht-number-51.adoc[meiner WebAssembly-Euphorie] dachte ich, dass es damit geht. Aber das stellte sich als nicht machbar heraus. Die Backup-Variante ist nun folgende: Wir kompilieren `ili2c` resp. einige Methoden davon mit https://www.graalvm.org[GraalVM] in eine Native Shared Library. Anschliessend erstellen wir eine Node-Modul &laquo;ili2c&raquo;, welches auf diese Library (je nach OS ist das eine .dll-, .so- oder .dylib-Datei) zugreift und gegen aussen ein API definiert. D.h. als Benutzer möchte ich sowas machen können:
 
 [source,bash,linenums]
 ----
@@ -28,7 +28,7 @@ const result = ili2c.compileModel("test/Test1.ili", "ili2c.log");
 
 Damit wäre der Grundstein gelegt, um das ili2c-Modul auch in der VS Code Extension zu verwenden. Der Weg dahin war aber nicht ganz so einfach und trivial und straight forward wie erwünscht. Es gab einige Hürden überwinden:
 
-Der erste Schritt ist der einfachste. Das Herstellen der Native Shared Library. Ich habe das bereits ausführlich mit https://blog.sogeo.services/blog/2022/12/11/interlis-leicht-gemacht-number-33.html[`ilivalidator` und Python durchgespielt]. Es gibt für die Java-Methoden, die in der Shared Library landen sollen, verschiedene Rahmenbedingungen. Eine davon ist, dass sie statisch sein muss und man kann nur beschränkt Objekte als Parameter übergeben und zurückliefern. Im vorliegenden Fall ist das alles nicht tragisch kompliziert, ich möchte z.B. die Modelldatei und eine Logdatei (resp. der jeweilige Pfad als String) übergeben:
+Der erste Schritt ist der einfachste. Das Herstellen der Native Shared Library. Ich habe das bereits ausführlich mit link:../../../2022/12/11/interlis-leicht-gemacht-number-33.adoc[`ilivalidator` und Python durchgespielt]. Es gibt für die Java-Methoden, die in der Shared Library landen sollen, verschiedene Rahmenbedingungen. Eine davon ist, dass sie statisch sein muss und man kann nur beschränkt Objekte als Parameter übergeben und zurückliefern. Im vorliegenden Fall ist das alles nicht tragisch kompliziert, ich möchte z.B. die Modelldatei und eine Logdatei (resp. der jeweilige Pfad als String) übergeben:
 
 [source,java,linenums]
 ----

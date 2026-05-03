@@ -25,7 +25,7 @@ Man muss verschiedenen Dingen &laquo;trusten&raquo;, so auch meiner Update-Seite
 
 image::ili2pg-create-schema.png[alt="ili2pg-create-schema", align="center"]
 
-Aus Bequemlichkeit habe ich im GUI nicht jede Option nachgebildet, sondern nur die absolut Notwendigsten. Nämlich eine Option für den Schemanamen und eine Option für eine https://blog.sogeo.services/blog/2023/05/10/interlis-leicht-gemacht-number-35.html[INI-Datei]. Die INI-Datei beinhaltet alle Infos, die `ili2pg` benötigt, um eine Schema anzulegen:
+Aus Bequemlichkeit habe ich im GUI nicht jede Option nachgebildet, sondern nur die absolut Notwendigsten. Nämlich eine Option für den Schemanamen und eine Option für eine link:../../../2023/05/10/interlis-leicht-gemacht-number-35.adoc[INI-Datei]. Die INI-Datei beinhaltet alle Infos, die `ili2pg` benötigt, um eine Schema anzulegen:
 
 [source,ini,linenums]
 ----

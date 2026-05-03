@@ -7,7 +7,7 @@ Stefan Ziegler
 :thoth-tags: INTERLIS,Java,ilivalidator,datahub,Spring Boot,JobRunr,Apache Cayenne
 :idprefix:
 ---
-Seit knapp https://blog.sogeo.services/blog/2016/11/09/interlis-leicht-gemacht-number-14.html[acht Jahren] bieten wir einen https://geo.so.ch/ilivalidator/[INTERLIS-Webservice] in einfacher Form an: Datei hochladen und gut ist. In seiner letzten Iteration wurden sogenannte Prüfprofile eingeführt. Der Benutzer soll/muss das entsprechende Prüfprofil in einer Comobox oder via Query-Parameter auswählen. 
+Seit knapp link:../../../2016/11/09/interlis-leicht-gemacht-number-14.adoc[acht Jahren] bieten wir einen https://geo.so.ch/ilivalidator/[INTERLIS-Webservice] in einfacher Form an: Datei hochladen und gut ist. In seiner letzten Iteration wurden sogenannte Prüfprofile eingeführt. Der Benutzer soll/muss das entsprechende Prüfprofil in einer Comobox oder via Query-Parameter auswählen. 
 
 image::ilivalidator-web-service.png[alt="ilivalidator-web-service", align="center"]
 

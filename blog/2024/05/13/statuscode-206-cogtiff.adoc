@@ -7,7 +7,7 @@ Stefan Ziegler
 :thoth-tags: Statuscode, status, http, cloud, serverless, cogtiff, geotiff
 :idprefix:
 ---
-&laquo;Mach' Cloud Optimized GeoTIFF!&raquo; sagen sie. &laquo;Dann brauchst du keinen WMS mehr!&raquo; behaupten sie. Gesagt, https://blog.sogeo.services/blog/2023/12/29/statuscode-206-letsgetstarted.html[getan]. &laquo;Das macht alles viel einfacher!&raquo; beteuern sie. Zumindest letzteres ist leider nur die halbe Wahrheit, wenn man das Ganze auch in einer kantonalen Infrastruktur aufbauen will. Aber natürlich bleibe ich trotzdem grosser Freund von diesem cloud native / cloud optimizeten Geozeugs. 
+&laquo;Mach' Cloud Optimized GeoTIFF!&raquo; sagen sie. &laquo;Dann brauchst du keinen WMS mehr!&raquo; behaupten sie. Gesagt, link:../../../2023/12/29/statuscode-206-letsgetstarted.adoc[getan]. &laquo;Das macht alles viel einfacher!&raquo; beteuern sie. Zumindest letzteres ist leider nur die halbe Wahrheit, wenn man das Ganze auch in einer kantonalen Infrastruktur aufbauen will. Aber natürlich bleibe ich trotzdem grosser Freund von diesem cloud native / cloud optimizeten Geozeugs. 
 
 Wo hakt es nun?
 

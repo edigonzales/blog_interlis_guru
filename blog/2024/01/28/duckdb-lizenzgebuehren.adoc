@@ -22,7 +22,7 @@ java -jar ili2duckdb-5.1.1-SNAPSHOT.jar --dbfile arp_npl_2549.duckdb \
 --import ilidata:2549.ch.so.arp.nutzungsplanung.kommunal
 ----
 
-Gentle Reminder, dass die ilidata-Unterstützung in allen ili2db-Varianten ein https://blog.sogeo.services/blog/2023/05/10/interlis-leicht-gemacht-number-35.html[geniales Feature] ist.
+Gentle Reminder, dass die ilidata-Unterstützung in allen ili2db-Varianten ein link:../../../2023/05/10/interlis-leicht-gemacht-number-35.adoc[geniales Feature] ist.
 
 Die Gemeindegrenzen sind in einer PostgreSQL-Datenbank gespeichert. Die Steuerfüsse liegen in einer Parquet-Datei auf S3 vor. 
 
