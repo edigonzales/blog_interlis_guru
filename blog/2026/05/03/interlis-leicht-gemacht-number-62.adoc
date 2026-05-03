@@ -9,15 +9,15 @@ Stefan Ziegler
 ---
 Sich ein wenig über das https://www.ech.ch/de/ech/ech-0031/2.1.0[INTERLIS Referenzhandbuch] lustig machen, gehört praktisch zum guten Ton. Wenn man das macht, macht man es wahrscheinlich aus dem falschen Grund: Es ist ein Referenzhandbuch und kein Getting Started Manual oder ähnliches. Aber: es gibt ja noch das https://www.interlis.ch/download/interlis2/ili23_handbuch_final_d.pdf[INTERLIS Benutzerhandbuch]. Das führt leider ein Schattendasein, obwohl es wirklich gut ist. Vielleicht geht es an der einen oder anderen Stelle bereits zu weit aber das macht es nicht schlecht. Es wurde nie auf INTERLIS 2.4 migriert und auch nie als Webseite publiziert, sondern es liegt nur als PDF-Datei vor. Um Zweiteres geht es in den nächsten paar Zeilen.
 
-Wenn man nicht mindestens Zugriff auf die Worddatei hat und nur mit PDF hantieren muss, wäre die Migration nicht sonderlich spassig. Bis jetzt. Ein halbwegs guter Prompt später, liegt die Zip-Datei mit dem extrahierten Text als .adoc-Dateien vor und die Bilder wurden auch gerade extrahiert. Klar braucht es noch ein wenig Nachbearbeitung, aber das hielt sich extrem in Grenzen. Es ist ein absolut erster Wurf und man könnte es noch verbessern. So z.B. könnten viel der Bilder direkt als PlantUML-Grafik codiert werden und nicht bloss als PNG-Bilddatei. Und natürlich eine Migration nach INTERLIS 2.4. Ein &laquo;Soft-Update&raquo; (also bloss im Header `INTERLIS 2.4` schreiben) wäre mit nicht viel Folgeaufwand verbunden aber vielleicht sollte man das ganze Handbuch sowieso interaktiver gestalten. Ein paar Ideen, wie man das bewerkstelligen könnte, habe ich bereits. Aber das könnte natürlich z.B. auch https://geostandards.ch/[geostandards.ch] übernehmen.
+Wenn man nicht mindestens Zugriff auf die Worddatei hat und nur mit der PDF-Datei hantieren muss, wäre die Migration nicht sonderlich spassig. Bis jetzt. Ein halbwegs guter Prompt später, liegt die Zip-Datei mit dem extrahierten Text als .adoc-Dateien vor und die Bilder wurden auch gerade extrahiert. Klar braucht es noch ein wenig Nachbearbeitung, aber das hielt sich extrem in Grenzen. Es ist ein absolut erster Wurf und man könnte es noch verbessern. So z.B. könnten viele der Bilder direkt als PlantUML-Grafik codiert werden und nicht bloss als PNG-Bilddatei. Und natürlich eine Migration nach INTERLIS 2.4. Ein &laquo;Soft-Update&raquo; (also bloss im Header `INTERLIS 2.4` schreiben) wäre mit nicht viel Folgeaufwand verbunden aber vielleicht sollte man das ganze Handbuch sowieso interaktiver gestalten. Ein paar Ideen, wie man das bewerkstelligen könnte, habe ich bereits. Aber das könnte natürlich z.B. auch https://geostandards.ch/[geostandards.ch] übernehmen.
 
-Das Referenzhandbuch gibt es seit geraumer Zeit als https://geostandards-ch.github.io/doc_refhb24/[Webseite]. So weit, so gut. Aber wer um Herrgotsswillen kommt auf die Idee, nur die Hälfte davon zu publizieren? Wenn ich was im Anhang nachschlagen will, muss ich trotzdem wieder das olle PDF öffnen. Also dann auch noch diesen Teil mit bisschen KI-Hilfe von PDF nach AsciiDoc migrieren. 
+Das Referenzhandbuch gibt es seit geraumer Zeit als https://geostandards-ch.github.io/doc_refhb24/[Webseite]. So weit, so gut. Aber wer um Herrgottswillen kommt auf die Idee, nur die Hälfte davon zu publizieren? Wenn ich was im Anhang nachschlagen will, muss ich trotzdem wieder das olle PDF öffnen. Also dann auch noch diesen Teil mit bisschen KI-Hilfe von PDF nach AsciiDoc migrieren. 
 
 Nach erfolgter Migration will man die AsciiDoc-Datei nicht nur roh vorliegen haben, sondern eine Webseite. Auf der Hand liegen im vorliegenden Fall https://asciidoctor.org/[Asciidoctor] und https://antora.org/[Antora]. Asciidoctor ist mir zu rudimentär und bei Antora fand ich den Ansatz sehr spannend aber dann trotzdem in einige Bereichen zu einschränkend. Spannend, weil die eigentliche Dokumentation in anderen Git-Repos nachgeführt werden kann und Antora beim Herstellen diese Repos herunterlädt, die HTML-Dateien erzeugt und eine Startseite erstellt, welche auf die vorhandenen Dokumentationen verlinkt. Andererseits ist Antora für meinen Geschmack auch ziemlich opinionated: Z.B. ist eine Single Page Webseite mit Kapitelnummern aus verschiedenen .adoc-Seiten ein Geknorze. Was macht man in einer solchen Situation? Man lässt was eigenes Schreiben, das seinen Anforderungen gerecht wird: https://github.com/edigonzales/thoth.
 
 image::thoth01.png[alt="thoth Startseite", align="center"]
 
-Das Rendering macht natürlich weiterhin Asciidoctor. Aber nicht als fertiges Werkzeug, sondern als Bibliothek. Die Konfiguration ist denkbar einfach: es braucht ein biblios.yml-Datei:
+Das Rendering macht natürlich weiterhin Asciidoctor. Aber nicht als fertiges Werkzeug, sondern als Bibliothek. Die Konfiguration ist denkbar einfach: es braucht eine biblios.yml-Datei:
 
 [source,yaml,linenums]
 ----
@@ -88,7 +88,7 @@ java -jar thoth-biblios-0.0.1-SNAPSHOT-all.jar build \
   --config ./biblios.yml
 ----
 
-Es gibt auch einen serve-Mode. Dieser dient vor allem während dem Schreiben einer Dokumentation damit man gleich das Resultat sieht. 
+Es gibt auch einen serve-Mode. Dieser dient vor allem während des Schreibens einer Dokumentation damit man gleich das Resultat sieht. 
 
 [source,bash,linenums]
 ----
@@ -98,7 +98,7 @@ java -jar thoth-biblios-0.0.1-SNAPSHOT-all.jar serve \
   --use-local-working-tree
 ----
 
-Mit der Option `--use-local-working-tree` wird der lokale Working Tree verwendet und man muss nicht immer ins Repo pushen. Dann muss aber in biblios.yml anstelle von `url: https://codeberg.org/edigonzales/doc-interlis-userhb.git` `url: file:///Users/stefan/sources/doc-interlis-userhb` verwendet werden.
+Mit der Option `--use-local-working-tree` wird der lokale Working Tree verwendet und man muss nicht immer ins Repo pushen. In diesem Fall muss aber in biblios.yml anstelle von `url: https://codeberg.org/edigonzales/doc-interlis-userhb.git` `url: file:///Users/stefan/sources/doc-interlis-userhb` verwendet werden.
 
 Die Webseite braucht kein Server-Backend und kann z.B. auf Codeberg-Pages deployed werden. Die integrierte Suche wurde mit https://lunrjs.com/[lunr] umgesetzt.
 
@@ -114,13 +114,13 @@ Sogar INTERLIS-Syntax-Highlighting funktioniert:
 
 image::thoth04.png[alt="thoth pdf syntax highlighting", align="center"]
 
-Und im Übermut habe ich mich noch an einen Word-Export gemacht. Hier kann man nicht nur auf asciidoctor zählen, sondern es braucht noch weitere Bibliotheken (z.B. https://github.com/plutext/docx4j[docx4j]). Das Resultat ist noch nicht sehr gut (aka production ready) aber vieles funktioniert schon:
+Und im Übermut habe ich mich noch an einen Word-Export gewagt. Hier kann man nicht nur auf Asciidoctor zählen, sondern es braucht noch weitere Bibliotheken (z.B. https://github.com/plutext/docx4j[docx4j]). Das Resultat ist noch nicht sehr gut (aka production ready) aber vieles funktioniert bereits:
 
 image::thoth05.png[alt="thoth docx", align="center"]
 
 image::thoth06.png[alt="thoth docx", align="center"]
 
-Und ja, ich bin schon zufrieden, dass es überhaupt einen Codeblock hat... Beim Wordexport ist die Idee, dass man sowas wie eine Worddateivorlage mitliefern kann. So passt die erzeugte Datei in das CI/CD einer Organisation.
+Und ja, ich bin schon zufrieden, dass es überhaupt einen Codeblock hat... Beim Wordexport ist die Idee, dass man sowas wie eine Worddateivorlage mitliefern kann. So passt die erzeugte Datei zum CI/CD einer Organisation.
 
 
 Links:
