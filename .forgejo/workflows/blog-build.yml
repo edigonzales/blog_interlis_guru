@@ -68,20 +68,20 @@ jobs:
           echo "blog.interlis.guru" > ./output/.domains
           cat ./output/.domains
 
-      # - name: Deploy to pages branch
-      #   shell: bash
-      #   run: |
-      #     set -euo pipefail
+      - name: Deploy to pages branch
+        shell: bash
+        run: |
+          set -euo pipefail
 
-      #     cd ./output
+          cd ./output
 
-      #     git init
-      #     git config user.name "Forgejo Actions"
-      #     git config user.email "actions@codeberg.org"
-      #     git checkout -b pages
+          git init
+          git config user.name "Forgejo Actions"
+          git config user.email "actions@codeberg.org"
+          git checkout -b pages
 
-      #     git add .
-      #     git commit -m "Deploy blog site"
+          git add .
+          git commit -m "Deploy blog site"
 
-      #     git remote add origin "https://codeberg.org/${{ forge.repository }}.git"
-      #     git push --force "https://${{ forge.actor }}:${{ secrets.DEPLOY_TOKEN }}@codeberg.org/${{ forge.repository }}.git" pages
+          git remote add origin "https://codeberg.org/${{ forge.repository }}.git"
+          git push --force "https://${{ forge.actor }}:${{ secrets.DEPLOY_TOKEN }}@codeberg.org/${{ forge.repository }}.git" pages:pages
