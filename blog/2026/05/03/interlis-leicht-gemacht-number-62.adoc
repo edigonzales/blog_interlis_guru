@@ -126,6 +126,6 @@ Und ja, ich bin schon zufrieden, dass es überhaupt einen Codeblock hat... Beim 
 Links:
 
 - https://github.com/edigonzales/thoth
-- https://jars.sogeo.services/snapshots/guru/interlis/thoth-biblios
+- https://jars.interlis.guru/snapshots/guru/interlis/thoth-biblios
 - Thoth-Biblios in Action: https://docs.interlis.guru
 
