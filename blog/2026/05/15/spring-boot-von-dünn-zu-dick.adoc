@@ -248,8 +248,6 @@ image::frontend01.png[alt="Frontend", align="center"]
 
 image::frontend02.png[alt="Frontend", align="center"]
 
-Hoffen wir nun, dass das alles nicht SwissGIS-like noch 5-6 Mal nachentwickelt wird.
-
 Links:
 
 - https://avws.sogeo.services/getegrid/?EN=2588160,1226285.3873989827&GEOMETRY=true
