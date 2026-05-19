@@ -4,244 +4,98 @@ Stefan Ziegler
 2026-05-19
 :thoth-type: post
 :thoth-status: published
-:thoth-tags: thoth-biblios, thoth, java, INTERLIS, asciidoctor, asciidoc
+:thoth-tags: thoth-biblios, thoth, java, INTERLIS, asciidoctor, asciidoc, CheerpJ
 :idprefix:
 ---
 
-Wir sind momentan daran einen Piloten für den zukünftigen, standardisierten AV-Webservice umzusetzen. Das wird sowas ähnliches wie der ÖREB-DATA-Extract. D.h. es gibt einen XML-Auszug und einen PDF-Auszug, der sich direkt und vollständig aus der XML-Datei ableiten lässt. Der AV-Webservice liefert Information aus der amtlichen Vermessung _pro_ Grundstück (und nicht ganze Gemeinden). Wie beim ÖREB-Kataster lassen wir den Service durch eine externe Firma entwickeln. Von uns kommt &laquo;nur&raquo; noch die Bibliothek, die für die Umwandlung der XML-Datei in die PDF-Datei verantwortlich ist. Das machen wir state-of-the-art mit link:../../../2018/12/31/xslt-xslfo-2-pdf4oereb.adoc[XSLT und XSL-FO].
+link:../../../2026/05/03/interlis-leicht-gemacht-number-62.adoc[Beim Reanimieren] des https://docs.interlis.guru/userhb/main/[INTERLIS Benutzerhandbuches] wollte ich zu Beginn gleich die ganze Sache auf INTERLIS 2.4 migrieren. Aber wenn ich mehr als bloss ein Soft-Update gemacht hätte (also in der ersten Zeile `2.3` mit `2.4` ausgetauscht), wäre der Aufwand doch beträchtlich gewesen und lieber eine Sache nach der anderen erledigen. Und je mehr ich vom Benuterhandbuch migrierte, desto weniger wollte ich einfach die Modelle und Transferdateien updaten. Es müsste alles viel interaktiver sein. Und nochmals ein wenig später, kam mir wieder ein interessantes Projekt in den Sinn: https://cheerpj.com/[CheerpJ]. Mit CheerpJ kann man Java-Anwendungen im Browser laufen lassen. 
 
-Wir haben abgemacht, dass zuerst der Webservice mit XML-only-Output entwickelt wird und ich anschliessend die PDF-Umwandlung mache. Der hauptsächliche Grund dafür ist, dass ich mir so viele verschiedene XML-Beispiele einfach generieren lassen kann. Die Anwendung wird mit https://spring.io/projects/spring-boot[Spring Boot] entwickelt. Was das Ganze interessant macht, ist unsere unterschiedlich Ansicht, wie man die Spring Boot Anwendung publiziert. Ich bin der Meinung, dass man die Fat Jar Datei publiziert. In dieser Jar-Datei ist die gesamte Anwendung verpackt: Business-Logik, Spring Boot Framework und Applikationsserver (z.B. Apache Tomcat). Der Lieferant publiziert aber lieber nur die reine (von ihm programmierte) Business-Logik in einer https://jars.umleditor.org/ch/ehi/avwebservice/av-web-service/1.0.0-SNAPSHOT/[Thin Jar Datei]. Im Gegensatz zur circa 50 MB grossen Fat Jar Datei, ist diese nur 132 KB gross. Im Kern mag ich diesen Thin Jar Ansatz enorm und finde ihn super sexy: Wenn man an die grossen und umfassenden JavaEE-/JakartaEE-Anwendungsserver denkt, ist dieser Ansatz ziemlich genial. Weil diese Anwendungsserver als Runtime bereits sehr viel bieten (Datenbank-Kommunikation, verschiedene Frontend-Möglichkeiten, ...), bleibt am Schluss wirklich nur ein kleiner Artefakt übrig, den man publizieren und auch deployen muss. Das ist sogar in Zeiten von Docker noch sehr aktuell. Kleinere, sich veränderte Artefakte, bedeuten schnellere Deployments etc. Nun ist es aber m.E. in Spring Boot so, dass man genau diesen Ansatz _nicht_ verfolgt hat, als man Spring Boot &laquo;erfunden&raquo; hat. Man wollte eine sich selbst genügende Jar-Datei mit allen Abhängigkeiten inkl. Applikationsserver.
+Ich habe es vor link:../../../2025/07/20/interlis-leicht-gemacht-number-51.adoc[geraumer Zeit] bereits ausprobiert und eine Browser-only-ilivalidator-Lösung gemacht. Die Herausforderung ist/war meines Erachtens die Performance bei grösseren Transferdateien. Wenn es aber nur um das Kompilieren von Modellen geht, ist das wurscht. Die JavaScript-JVM darf für Open Source Projekte gratis verwendet werden. Einziger Nachteil ist, dass man sie nicht selber hosten kann.
 
-Mein Problem war nun, dass ich aus dieser Thin Jar Datei irgendwie eine lauffähige Spring Boot Anwendung machen musste, damit ich mit ihr meine XML-Beispiele für die PDF-Konversion herstellen konnte. Dieses Unterfangen stellte sich als sehr einfach mit https://www.jbang.dev/[JBang] heraus. Ich muss nur eine einzige Klasse erstellen und die Thin Jar als Abhängigkeit definieren und schon funktionierte es:
+Die Idee war, dass wir eine Web Component programmieren und diese in https://github.com/edigonzales/thoth/[Thoth Biblios] verwenden können. Somit haben wir einerseits die Dynamik, die wir brauchen, verbunden mit einer angenehmen Redaktion des restlichen Inhaltes und das Deployment einer statischen Webseite.
 
-[source,java,linenums]
+In einem ersten Wurf sieht die Komponente wie folgt aus:
+
+image::interlis-lab01.png[alt="INTERLIS Lab", align="center"]
+
+Wenn ich die Aufgabe vermeintlich gelöst habe und &laquo;Compile&raquo; klicke, wird die JavaScript-JVM heruntergeladen und mein Modell wird geprüft:
+
+image::interlis-lab02.png[alt="INTERLIS Lab", align="center"]
+
+Wenn ich nicht mehr weiter weiss, kann ich mir die Musterlösung anzeigen lassen:
+
+image::interlis-lab03.png[alt="INTERLIS Lab", align="center"]
+
+Wie definiere und steuere ich das? In purem HTML so:
+
+[source,html,linenums]
 ----
-///usr/bin/env jbang "$0" "$@" ; exit $?
-//JAVA 21
-//REPOS central
-//REPOS guru=https://jars.interlis.guru/snapshots
-//REPOS umleditor=https://jars.umleditor.org/
-//REPOS interlis=https://jars.interlis.ch/
-//DEPS ch.ehi.avwebservice:av-web-service:1.0.0-SNAPSHOT
+  <body>
+    <main>
+      <h1>INTERLIS Lab Demo</h1>
+      <interlis-lab
+        src="./lessons/erste-klasse.json"
+        runner="cheerpj"
+        storage-key="interlis-lab-demo-erste-klasse"
+      ></interlis-lab>
+    </main>
+  </body>
+----
 
-import org.springframework.boot.SpringApplication;
+Wobei vieles auch in der erste-klasse.json-Datei steckt:
 
-public class avws {
-    public static void main(String[] args) throws Exception {
-        String mainClass = System.getProperty(
-            "mainClass",
-            "ch.ehi.av.webservice.Application"
-        );
-
-        SpringApplication.run(Class.forName(mainClass), args);
+[source,json,linenums]
+----
+{
+  "id": "erste-klasse",
+  "title": "Deine erste Klasse",
+  "type": "guided",
+  "level": "beginner",
+  "goal": "Du kannst in einem TOPIC eine CLASS mit einem einfachen Attribut definieren.",
+  "explanation": "Eine CLASS beschreibt gleichartige Objekte. Attribute beschreiben Eigenschaften dieser Objekte.",
+  "task": "Ergänze in der Klasse Building ein Attribut Name vom Typ TEXT*100.",
+  "initialCode": "INTERLIS 2.3;\n\nMODEL Simple (de) AT \"https://example.com\" VERSION \"2026-05-11\" =\n  TOPIC Data =\n    CLASS Building =\n      !! TODO: Attribut ergänzen\n    END Building;\n  END Data;\nEND Simple.\n",
+  "hints": [
+    { "text": "Attribute stehen innerhalb einer CLASS." },
+    { "text": "Die Syntax ist: Attributname : Typ;" },
+    { "text": "Der gesuchte Typ ist TEXT*100." }
+  ],
+  "solution": "INTERLIS 2.3;\n\nMODEL Simple (de) AT \"https://example.com\" VERSION \"2026-05-11\" =\n  TOPIC Data =\n    CLASS Building =\n      Name : TEXT*100;\n    END Building;\n  END Data;\nEND Simple.\n",
+  "checks": [
+    { "type": "ili2c-compiles" },
+    {
+      "type": "contains-text",
+      "text": "Name : TEXT*100",
+      "message": "Das Attribut Name vom Typ TEXT*100 sollte vorhanden sein."
     }
+  ],
+  "reflection": {
+    "question": "Ist das Attribut Name in diesem Modell obligatorisch oder optional?"
+  }
 }
 ----
 
-Das funktioniert, weil die https://jars.umleditor.org/ch/ehi/avwebservice/av-web-service/1.0.0-SNAPSHOT/av-web-service-1.0.0-20260513.112449-30.pom[pom.xml-Datei] des AV-Webservices vollständig alle Dependencies auflistet (inkl. Spring Boot) und JBang für das Dependency Management https://maven.apache.org/[Maven] verwendet.
+Es gibt in der JSON-Datei mehr Informationen als in der Webkomponente gerendert werden, z.B. Hinweise, Zusatztests oder Reflexionen. Das fehlt, weil ich noch nicht weiss, wie ich das sinnvoll im GUI anordne.
 
-Die Spring Boot Anwendung lässt sich wie folgt starten:
+Der Java-INTERLIS-Compiler wird als Fat Jar in die Web Component gepackt.
 
-[source,bash,linenums]
+In Thoth-Biblios will ich Asciidoc schreiben und nicht HTML pur. Damit ich die Webkomponente einsetzen kann, gibt es ein Makro:
+
+[source,adoc,linenums]
 ----
-jbang run avws.java --server.port=8080 \
-  --spring.datasource.url=jdbc:postgresql://localhost:54321/edit \
-  --spring.datasource.username=ddluser \
-  --spring.datasource.password=ddluser \
-  --spring.datasource.driver-class-name=org.postgresql.Driver \
-  --logging.level.ch.ehi.av.webservice=DEBUG \
-  --logging.level.org.springframework=INFO \
-  --logging.level.org.springframework.jdbc.core.JdbcTemplate=DEBUG \
-  --avws.dbschema=stage \
-  --avws.tmpdir=/tmp \
-  --avws.cadastreAuthorityUrl=https://agi.so.ch \
-  --avws.webAppUrl="https://geo.so.ch/map/?oereb_egrid=" \
-  --avws.subUnitOfLandRegisterDesignation=GB-Gemeinde \
-  --avws.planForMainPage="https://geodienste.ch/db/av_situationsplan_0/deu?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=daten&STYLES=&SRS=EPSG%3A2056&CRS=EPSG%3A2056&TILED=false&MAP_RESOLUTION=100&DPI=96&OPACITIES=255&t=675&WIDTH=1920&HEIGHT=710&BBOX=2607051.2375,1228517.0374999999,2608067.2375,1228892.7458333333" \
-  --avws.planForLandDescription="https://geodienste.ch/db/av_situationsplan_0/deu?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=daten&STYLES=&SRS=EPSG%3A2056&CRS=EPSG%3A2056&TILED=false&MAP_RESOLUTION=100&DPI=96&OPACITIES=255&t=675&WIDTH=1920&HEIGHT=710&BBOX=2607051.2375,1228517.0374999999,2608067.2375,1228892.7458333333" \
-  --avws.planForProjectedObjects="https://geodienste.ch/db/av_situationsplan_0/deu?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&LAYERS=daten&STYLES=&SRS=EPSG%3A2056&CRS=EPSG%3A2056&TILED=false&MAP_RESOLUTION=100&DPI=96&OPACITIES=255&t=675&WIDTH=1920&HEIGHT=710&BBOX=2607051.2375,1228517.0374999999,2608067.2375,1228892.7458333333"
+= Übung 1: Deine erste Klasse
+:doctype: book
+
+Der Einstieg beginnt bewusst klein: eine einzelne Klasse mit genau einem Attribut.
+
+interlis-lab::labs/01-erste-klasse.json[storage-key=demo-ili-lab-01-erste-klasse,title="Übung 1: Deine erste Klasse"]
 ----
 
-Letzten Endes läuft das Teil bei uns in einem Dockercontainer und da wollte ich nicht zwingend noch JBang als Abhängigkeit drin haben. D.h. ich muss aus der Thin Jar Datei eine lauffähige Fat Jar Spring Boot Anwendung machen. JBang kennt einen `export`-Befehl mit verschiedenen Optionen, z.B. `fatjar`. Folgender Befehl macht aus meiner JBang-Anwendung mit 20 Zeilen eine fixfertige Spring Boot App:
-
-[source,bash,linenums]
-----
-jbang export fatjar --output avws-all.jar avws.java
-----
-
-Einen kleinen Nachteil hat diese Fat Jar Datei. Intern ist sie nicht &laquo;gelayered&raquo;. Spring Boot macht beim Herstellen der Fat Jar verschiedene Layer damit beim Herstellen des Dockerimages besser gecached werden kann und nicht immer die ganzen circa 50MB neu kopiert etc. werden müssen (siehe oben). 
-
-Nachdem ich meine https://github.com/edigonzales/pdf4av[pdf4av-Library] erstmalig https://jars.interlis.guru/snapshots/ch/so/agi/pdf4av[publiziert] habe, konnte sie in den AV-Webservice als Abhängigkeit integriert werden. Im https://github.com/claeis/av-web-service/blob/e33f9ac10710775a4ea3a31334bde0588d9e33a6/build.gradle#L70[build.gradle] des AV-Webservices ist die Abhängigkeit mit der Version `0.0.1+` definiert. Das führt leider zum Problem, dass JBang diese beim Exportieren nicht findet. Diese Plus-Syntax scheint etwas von Gradle zu sein, das Maven nicht versteht. Aber - Alhamdulillah - hat JBang auch für das eine Lösung: Man kann Dependencies überschreiben:
-
-[source,bash,linenums]
-----
-jbang export fatjar --repos "https://jars.interlis.guru/" --deps "ch.so.agi:pdf4av:0.0.1-SNAPSHOT" --output avws-all.jar avws.java
-----
-
-JBang kennt nicht nur einen `fatjar`-Export, sondern kann auch ein Gradle Build-Skript erstellen:
-
-[source,bash,linenums]
-----
-jbang export gradle --group ch.so.agi --artifact av-web-service --version 0.0.1-SNAPSHOT --repos https://jars.interlis.guru --deps ch.so.agi:pdf4av:0.0.1-SNAPSHOT avws.java
-----
-
-Wenn wir ein Gradle-Projekt haben, haben wir noch mehr Möglichkeiten einzugreifen und auch die Möglichtkeit eine layered Fat Jar Datei zu erstellen. Das von JBang erstellte build.gradle-File ist jedoch nicht ganz perfekt, z.B. fehlt das Spring Boot Plugin:
-
-[source,groovy,linenums]
-----
-plugins {
-    id 'java'
-    id 'application'
-    id 'org.springframework.boot' version '3.5.9'
-}
-
-repositories {
-    mavenCentral()
-    maven {
-        url = uri('https://jars.interlis.guru/')
-    }
-    maven {
-        url = uri('https://jars.umleditor.org/')
-    }
-    maven {
-        url = uri('https://jars.interlis.ch/')
-    }
-    mavenLocal()
-}
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-}
-
-dependencies {
-    implementation platform('org.springframework.boot:spring-boot-dependencies:3.5.9')
-    implementation('ch.ehi.avwebservice:av-web-service:1.0.0-SNAPSHOT') {
-        exclude group: 'ch.so.agi', module: 'pdf4av'
-    }
-    implementation 'ch.so.agi:pdf4av:0.0.1-SNAPSHOT'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-}
-
-application {
-    mainClass = 'avws'
-    applicationDefaultJvmArgs = []
-}
-
-compileJava {
-    options.compilerArgs += ['-g', '-parameters']
-}
-
-tasks.named('bootJar') {
-    mainClass = 'avws'
-}
-
-tasks.named('jar') {
-    enabled = false
-}
-----
-
-Weil ein einfacher Client nur mehr oder weniger einen guten Prompt entfernt ist, habe ich mit https://www.kimi.com/ai-models/kimi-k2-6[Kimi-2.6] und https://opencode.ai/[OpenCode] (via https://www.infomaniak.com/de/hosting/ai-services[Infomaniak]) ein kleines Frontend gemäss Ideen der Grundstückinformations-Arbeitsgruppe machen lassen. Damit ich diese JavaScript-Anwendung nicht noch separat deployen muss, dachte ich mir: Warum kopiere ich diese nicht in die Spring Boot Applikation als statische Ressource?
-
-[source,groovy,linenums]
-----
-tasks.register('buildFrontend', Exec) {
-    workingDir = file('frontend')
-    commandLine 'npm', 'run', 'build'
-}
-
-tasks.register('copyFrontend', Copy) {
-    dependsOn 'buildFrontend'
-
-    from 'frontend/dist'
-    into layout.buildDirectory.dir('resources/main/static/app')
-}
-
-tasks.named('processResources') {
-    dependsOn 'copyFrontend'
-}
-----
-
-Damit sich Spring Boot und das Frontend nicht in die Quere kommen, müssen wir a) das Frontend in einen Pfad kopieren, wo wir garantiert keinen gleichnamigen Kontroller haben und b) dies auch noch im Code definieren:
-
-[source,java,linenums]
-----
-import org.springframework.boot.SpringApplication;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-
-public class avws {
-    public static void main(String[] args) throws Exception {
-        String mainClass = System.getProperty(
-                "mainClass",
-                "ch.ehi.av.webservice.Application"
-        );
-
-        SpringApplication.run(
-                new Class<?>[] {
-                        Class.forName(mainClass),
-                        SpaConfig.class
-                },
-                args
-        );
-    }
-
-    @Configuration
-    static class SpaConfig {
-
-        @Controller
-        static class SpaForwardController {
-
-            @GetMapping({
-                    "/app",
-                    "/app/"
-            })
-            public String appRoot() {
-                return "forward:/app/index.html";
-            }
-
-            @GetMapping({
-                    "/app/{path:^(?!assets$|config$|favicon\\.ico$|vite\\.svg$)[^\\.]*$}",
-                    "/app/{path:^(?!assets$|config$)[^\\.]*$}/**"
-            })
-            public String appRoute() {
-                return "forward:/app/index.html";
-            }
-        }
-    }
-}
-----
-
-Zusätzlich muss man (leider) dem Frontend noch mitteilen, dass es hinter einem Pfad installiert wurde, indem man in vite.config.ts die Base-Url definiert:
-
-[source,javascript,linenums]
-----
-import { defineConfig } from 'vite';
-
-export default defineConfig({
-  base: "/app/",  
-  define: {
-    'import.meta.env.VITE_MOCK_XML_BASE_PATH': JSON.stringify('/mock-data'),
-  },
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    include: ['src/**/*.test.ts'],
-    setupFiles: ['src/test/setup.ts'],
-  },
-});
-----
-
-Voilà: Ich kann mir mit `./gradlew build` eine &laquo;all inklusive&raquo; Jar-Datei erstellen inkl. AV-Webservice _und_ Frontend. Gestartet wird mit `java -jar avws.jar <viele Optionen>`:
-
-image::frontend01.png[alt="Frontend", align="center"]
-
-image::frontend02.png[alt="Frontend", align="center"]
+Das wäre es eigentlich auch schon. Viel mehr Magie ist nicht. Der Appetit kommt bekanntlich mit dem Essen: Spannend wäre, wenn wir das mit ili2db kombinieren könnten. Einiges davon könnte z.B. mit duckdb-wasm funktionieren, anderes wahrscheinlich nicht. JDBC wird nicht funktionieren im Browser. Somit weiss ich nicht wie z.B. eine ganze Transferdatei importiert werden könnte.
 
 Links:
 
-- https://avws.sogeo.services/getegrid/?EN=2588160,1226285.3873989827&GEOMETRY=true
-- https://avws.sogeo.services/extract/xml/?EGRID=CH994641443597&GEOMETRY=true&LANG=de
-- https://avws.sogeo.services/app
+- https://learn.interlis.guru
+- https://codeberg.org/edigonzales/interlis-lab-web-component
+
+image::geostandardsch-do-something.jpeg[alt="geoständärds.ch do something", align="center"]
