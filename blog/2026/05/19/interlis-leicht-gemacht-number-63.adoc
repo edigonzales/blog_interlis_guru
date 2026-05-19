@@ -95,7 +95,7 @@ Das wäre es eigentlich auch schon. Viel mehr Magie ist nicht. Der Appetit kommt
 
 Links:
 
-- https://learn.interlis.guru
+- https://learn.interlis.guru (warten auf DNS...)
 - https://codeberg.org/edigonzales/interlis-lab-web-component
 
 image::geostandardsch-do-something.jpeg[alt="geoständärds.ch do something", align="center"]
