@@ -10,7 +10,7 @@ Stefan Ziegler
 
 link:../../../2026/05/03/interlis-leicht-gemacht-number-62.adoc[Beim Reanimieren] des https://docs.interlis.guru/userhb/main/[INTERLIS Benutzerhandbuches] wollte ich zu Beginn gleich die ganze Sache auf INTERLIS 2.4 migrieren. Aber wenn ich mehr als bloss ein Soft-Update gemacht hätte (also in der ersten Zeile `2.3` mit `2.4` ausgetauscht), wäre der Aufwand doch beträchtlich gewesen und lieber eine Sache nach der anderen erledigen. Und je mehr ich vom Benuterhandbuch migrierte, desto weniger wollte ich einfach die Modelle und Transferdateien updaten. Es müsste alles viel interaktiver sein. Und nochmals ein wenig später, kam mir wieder ein interessantes Projekt in den Sinn: https://cheerpj.com/[CheerpJ]. Mit CheerpJ kann man Java-Anwendungen im Browser laufen lassen. 
 
-Ich habe es vor link:../../../2025/07/20/interlis-leicht-gemacht-number-51.adoc[geraumer Zeit] bereits ausprobiert und eine Browser-only-ilivalidator-Lösung gemacht. Die Herausforderung ist/war meines Erachtens die Performance bei grösseren Transferdateien. Wenn es aber nur um das Kompilieren von Modellen geht, ist das wurscht. Die JavaScript-JVM darf für Open Source Projekte gratis verwendet werden. Einziger Nachteil ist, dass man sie nicht selber hosten kann.
+Ich habe es vor link:../../../2025/07/20/interlis-leicht-gemacht-number-51.adoc[geraumer Zeit] bereits ausprobiert und eine Browser-only-ilivalidator-Lösung gemacht. Die Herausforderung ist/war meines Erachtens die Performance bei grösseren Transferdateien. Wenn es aber nur um das Kompilieren von Modellen geht, ist das wurscht. Die JavaScript-WebAssembly-JVM darf für Open Source Projekte gratis verwendet werden. Einziger Nachteil ist, dass man sie nicht selber hosten kann.
 
 Die Idee war, dass wir eine Web Component programmieren und diese in https://github.com/edigonzales/thoth/[Thoth Biblios] verwenden können. Somit haben wir einerseits die Dynamik, die wir brauchen, verbunden mit einer angenehmen Redaktion des restlichen Inhaltes und das Deployment einer statischen Webseite.
 
@@ -18,7 +18,7 @@ In einem ersten Wurf sieht die Komponente wie folgt aus:
 
 image::interlis-lab01.png[alt="INTERLIS Lab", align="center"]
 
-Wenn ich die Aufgabe vermeintlich gelöst habe und &laquo;Compile&raquo; klicke, wird die JavaScript-JVM heruntergeladen und mein Modell wird geprüft:
+Wenn ich die Aufgabe vermeintlich gelöst habe und &laquo;Compile&raquo; klicke, wird die JavaScript-WebAssembly-JVM heruntergeladen und mein Modell wird geprüft:
 
 image::interlis-lab02.png[alt="INTERLIS Lab", align="center"]
 
