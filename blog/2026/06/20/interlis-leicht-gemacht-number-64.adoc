@@ -1,14 +1,14 @@
 ---
 = INTERLIS leicht gemacht #64 - INTERLIS goes SQL
 Stefan Ziegler
-2026-05-19
+2026-06-20
 :thoth-type: post
 :thoth-status: published
 :thoth-tags: graalvm, java, INTERLIS, sql, duckdb 
 :idprefix:
 ---
 
-Mit Vibe-Coding schiessen neue INTERLIS-Werkzeuge wie Pilze aus dem Boden.
+Mit Vibe-Coding schiessen neue INTERLIS-Werkzeuge wie Pilze aus dem Boden. Vielleicht sollte man es nicht allzu sehr verteufeln und LLM sind am Ende noch die Rettung für das INTERLIS-Ökosystem. We'll see. "next" -> json. "datenportal" -> Xtf (weil nicht von mensch) -> wie prüfen? natürlich gibt es ili2duckdb etc. ilivalidator aber vielleicht gibt es noch eine andere variante, nämlich direkt aus duckdb heraus ...
 
 
 
