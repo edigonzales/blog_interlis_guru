@@ -1,12 +1,22 @@
 ---
-= INTERLIS leicht gemacht #64 - INTERLIS goes SQL
+= INTERLIS leicht gemacht #64 - Modellwechsel auf Knopfdruck
 Stefan Ziegler
-2026-06-20
+2026-07-09
 :thoth-type: post
 :thoth-status: published
-:thoth-tags: graalvm, java, INTERLIS, sql, duckdb 
+:thoth-tags: java, iox, iox-ili, etl, transformation
 :idprefix:
 ---
+
+Ich weiss nicht mehr recht, was zuerst war: das Hund oder das Ei. In diesem Kontext heisst das: der Wunsch ein Werkzeug zu haben mit dem ich relative einfache Daten in einem Modell in ein anderes Modell umwandeln kann oder das konkrete Bedürfnis Daten vom DM01 in das neue DMAV (und umgekehrt) zu transformieren. Letzteres hatte ich schon ein paar mal versucht aber ich war nie wirklich glücklich geworden. Einerseits weil es ohne PostgreSQL/PostGIS nicht wirklich ging (h2gis unterstützt keine Kreisbogen, GeoPackage mangelt es an GIS-Funktionalität) und andererseits weil schon nur eine mögliche Konfiguration des Mappings einen Heidenaufwand bedeuten würde.
+
+Es gibt den Ansatz Daten im minimalen Geodatenmodell in das ÖREB-Rahmenmodell (Transferstruktur) mittels XSLT zu transformieren. Der Vorteil hier ist, dass man - solange die Geometrien nicht angefasst werden - die physische Datenstruktur nicht verändert: Die Daten werden in eine interne Datenstruktur (XDM) gelesen, transformiert und serialisiert. Damit tauchen keine Fragen auf, ob ein Zwischensystem Kreisbogen unterstützt oder ähnliches unterstützt, es bleibt im Prinzip immer XML. Die Idee ist gut, mir gefiel aber - auch als grosser und treuer Freund von https://blog.interlis.guru/tags/xslt/[XSLT] - die Umsetzung nicht wirklich. Irgendwie fand ich, dass das noch besser geht. 
+
+Wenn unsere liebgewonnen INTERLIS-Werkzeuge Transferdateien lesen oder schreiben, machen sie das mit einer `IoxReader`- oder `IoxWriter`-Klasse. Jedes INTERLIS-Objekt landet beim Lesen in einem `IomObject`. Diese kann von einem `IoxWriter` wieder geschrieben werden (klein wenig vereinfacht ausformuliert). Der Clou an der ganze Sache ist folgender: Man kann für verschiedene Formate einen `IoxReader` und/oder `IoxWriter` implementieren. Macht man das, bekommt man z.B. einen Validator für dieses Format praktisch (auf Basis ilivalidator) geschenkt. Wir machen das so in https://gretl.app[GRETL] für Shapefiles, GeoPackage und JSON. Für unseren ilitransformer heisst das, dass wir für die Herstellung von XTF-Dateien als Input auch z.B. Shapefiles anzapfen können.
+
+
+einen wirklich modellbewusste Transformation
+
 
 Mit Vibe-Coding schiessen neue INTERLIS-Werkzeuge wie Pilze aus dem Boden. Vielleicht sollte man es nicht allzu sehr verteufeln und LLM sind am Ende noch die Rettung für das INTERLIS-Ökosystem. We'll see. "next" -> json. "datenportal" -> Xtf (weil nicht von mensch) -> wie prüfen? natürlich gibt es ili2duckdb etc. ilivalidator aber vielleicht gibt es noch eine andere variante, nämlich direkt aus duckdb heraus ...
 
