@@ -14,8 +14,10 @@ Es gibt den Ansatz Daten im minimalen Geodatenmodell in das ÖREB-Rahmenmodell (
 
 Wenn unsere liebgewonnen INTERLIS-Werkzeuge Transferdateien lesen oder schreiben, machen sie das mit einer `IoxReader`- oder `IoxWriter`-Klasse. Jedes INTERLIS-Objekt landet beim Lesen in einem `IomObject`. Dieses kann von einem `IoxWriter` wieder geschrieben werden (klein wenig vereinfacht ausformuliert). Der Clou an der ganzen Sache ist folgender: Man kann für verschiedene Formate einen `IoxReader` und/oder `IoxWriter` implementieren. Macht man das, bekommt man z.B. einen Validator für dieses Format praktisch (auf Basis ilivalidator) geschenkt. Wir machen das so in https://gretl.app[GRETL] für Shapefiles, GeoPackage und JSON. Für unseren ilitransformer heisst das, dass wir für die Herstellung von XTF-Dateien als Input auch z.B. Shapefiles anzapfen können.
 
+- werde wahrscheinlich die DSL noch klein wenig anpassen. siehe beispiel
+- einen wirklich modellbewusste Transformation
 
-einen wirklich modellbewusste Transformation
+
 
 
 Mit Vibe-Coding schiessen neue INTERLIS-Werkzeuge wie Pilze aus dem Boden. Vielleicht sollte man es nicht allzu sehr verteufeln und LLM sind am Ende noch die Rettung für das INTERLIS-Ökosystem. We'll see. "next" -> json. "datenportal" -> Xtf (weil nicht von mensch) -> wie prüfen? natürlich gibt es ili2duckdb etc. ilivalidator aber vielleicht gibt es noch eine andere variante, nämlich direkt aus duckdb heraus ...
