@@ -8,11 +8,45 @@ Stefan Ziegler
 :idprefix:
 ---
 
-Ich weiss nicht mehr recht, was zuerst war: das Hund oder das Ei. In diesem Kontext heisst das: der Wunsch ein Werkzeug zu haben mit dem ich relative einfache Daten in einem Modell in ein anderes Modell umwandeln kann oder das konkrete Bedürfnis Daten vom DM01 in das neue DMAV (und umgekehrt) zu transformieren. Letzteres hatte ich schon ein paar mal versucht aber ich war nie wirklich glücklich geworden. Einerseits weil es ohne PostgreSQL/PostGIS nicht wirklich ging (h2gis unterstützt keine Kreisbogen, GeoPackage mangelt es an GIS-Funktionalität) und andererseits weil schon nur eine mögliche Konfiguration des Mappings einen Heidenaufwand bedeuten würde.
+Ich weiss nicht mehr recht, was zuerst war: das Huhn oder das Ei. In diesem Kontext heisst das: der Wunsch ein Werkzeug zu haben mit dem ich relativ einfache Daten in einem Modell in ein anderes Modell umwandeln kann oder das konkrete Bedürfnis Daten vom DM01 in das neue DMAV (und umgekehrt) zu transformieren. Letzteres hatte ich schon ein paar mal versucht aber ich war nie wirklich glücklich geworden. Einerseits weil es ohne PostgreSQL/PostGIS nicht wirklich ging (h2gis unterstützt keine Kreisbogen, GeoPackage mangelt es an GIS-Funktionalität) und andererseits weil schon nur irgendeine mögliche Konfiguration des Mappings einen Heidenaufwand bedeuten würde.
 
 Es gibt den Ansatz Daten im minimalen Geodatenmodell in das ÖREB-Rahmenmodell (Transferstruktur) mittels XSLT zu transformieren. Der Vorteil hier ist, dass man - solange die Geometrien nicht angefasst werden - die physische Datenstruktur nicht verändert: Die Daten werden in eine interne Datenstruktur (XDM) gelesen, transformiert und serialisiert. Damit tauchen keine Fragen auf, ob ein Zwischensystem Kreisbogen unterstützt oder ähnliches unterstützt, es bleibt im Prinzip immer XML. Die Idee ist gut, mir gefiel aber - auch als grosser und treuer Freund von https://blog.interlis.guru/tags/xslt/[XSLT] - die Umsetzung nicht wirklich. Irgendwie fand ich, dass das noch besser geht. 
 
 Wenn unsere liebgewonnen INTERLIS-Werkzeuge Transferdateien lesen oder schreiben, machen sie das mit einer `IoxReader`- oder `IoxWriter`-Klasse. Jedes INTERLIS-Objekt landet beim Lesen in einem `IomObject`. Dieses kann von einem `IoxWriter` wieder geschrieben werden (klein wenig vereinfacht ausformuliert). Der Clou an der ganzen Sache ist folgender: Man kann für verschiedene Formate einen `IoxReader` und/oder `IoxWriter` implementieren. Macht man das, bekommt man z.B. einen Validator für dieses Format praktisch (auf Basis ilivalidator) geschenkt. Wir machen das so in https://gretl.app[GRETL] für Shapefiles, GeoPackage und JSON. Für unseren ilitransformer heisst das, dass wir für die Herstellung von XTF-Dateien als Input auch z.B. Shapefiles anzapfen können.
+
+Die Grundidee war also wie immer sehr einfach: Bisschen YAML-Konfiguration mit Input- und Output-Datei, bisschen Mapping zwischen Klassen und sicher noch ein paar Funktionen (z.B. Substring und ähnliches). Ja, so war das angedacht aber natürlich war es schon ein wenig mehr, um wirklich ernsthaft damit arbeiten zu können. Anstelle von YAML habe ich mich unterwegs für eine DSL (Domain Specific Language) entschieden. 
+
+Starten wir mit einem trivialen Beispiel. Gegeben ist folgendes Datenmodell:
+
+[source,interlis,linenums]
+----
+INTERLIS 2.4;
+
+MODEL HelloDemo (en)
+  AT "https://transformer.interlis.guru" VERSION "2026-06-22" =
+  TOPIC Persons =
+    BASKET OID AS INTERLIS.UUIDOID;
+    OID AS INTERLIS.UUIDOID;
+
+    CLASS Source =
+      Name: MANDATORY TEXT*60;
+      Anzahl: 0 .. 9999;
+      Aktiv: BOOLEAN;
+    END Source;
+
+    CLASS Target =
+      Label: MANDATORY TEXT*60;
+      LabelGross: TEXT*60;
+      Anzahl: 0 .. 9999;
+      Aktiv: BOOLEAN;
+    END Target;
+
+  END Persons;
+END HelloDemo.
+----
+
+
+
 
 - werde wahrscheinlich die DSL noch klein wenig anpassen. siehe beispiel
 - einen wirklich modellbewusste Transformation
