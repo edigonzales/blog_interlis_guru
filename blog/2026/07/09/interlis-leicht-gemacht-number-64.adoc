@@ -4,11 +4,11 @@ Stefan Ziegler
 2026-07-09
 :thoth-type: post
 :thoth-status: published
-:thoth-tags: java, iox, iox-ili, etl, transformation
+:thoth-tags: interlis, java, iox, iox-ili, etl, transformation
 :idprefix:
 ---
 
-Ich weiss nicht mehr recht, was zuerst war: das Huhn oder das Ei. In diesem Kontext heisst das: der Wunsch ein Werkzeug zu haben mit dem ich relativ einfache Daten in einem Modell in ein anderes Modell umwandeln kann oder das konkrete Bedürfnis Daten vom DM01 in das neue DMAV (und umgekehrt) zu transformieren. Letzteres hatte ich schon ein paar mal versucht aber ich war nie wirklich glücklich geworden. Einerseits weil es ohne PostgreSQL/PostGIS nicht wirklich ging (h2gis unterstützt keine Kreisbogen, GeoPackage mangelt es an GIS-Funktionalität) und andererseits weil schon nur irgendeine mögliche Konfiguration des Mappings einen Heidenaufwand bedeuten würde.
+Ich weiss nicht mehr recht, was zuerst war: das Huhn oder das Ei. In diesem Kontext heisst das: der Wunsch ein Werkzeug zu haben mit dem ich relativ einfach Daten von einem Modell in ein anderes Modell umwandeln kann oder das konkrete Bedürfnis Daten vom DM01 in das neue DMAV (und umgekehrt) zu transformieren. Letzteres hatte ich schon ein paar mal versucht aber ich war nie wirklich glücklich geworden. Einerseits weil es ohne PostgreSQL/PostGIS nicht wirklich ging (h2gis unterstützt keine Kreisbogen, GeoPackage mangelt es an GIS-Funktionalität) und andererseits weil schon nur irgendeine mögliche Konfiguration des Mappings einen Heidenaufwand bedeuten würde.
 
 Es gibt den Ansatz Daten im minimalen Geodatenmodell in das ÖREB-Rahmenmodell (Transferstruktur) mittels XSLT zu transformieren. Der Vorteil hier ist, dass man - solange die Geometrien nicht angefasst werden - die physische Datenstruktur nicht verändert: Die Daten werden in eine interne Datenstruktur (XDM) gelesen, transformiert und serialisiert. Damit tauchen keine Fragen auf, ob ein Zwischensystem Kreisbogen unterstützt oder ähnliches unterstützt, es bleibt im Prinzip immer XML. Die Idee ist gut, mir gefiel aber - auch als grosser und treuer Freund von https://blog.interlis.guru/tags/xslt/[XSLT] - die Umsetzung nicht wirklich. Irgendwie fand ich, dass das noch besser geht. 
 
@@ -45,107 +45,141 @@ MODEL HelloDemo (en)
 END HelloDemo.
 ----
 
+Ich denke, man erkennt es bereits an den Klassennamen, war wir nun vorhaben. Wir haben eine Transferdatei mit Objekten der Klasse `Source`. Diese wollen wir umwandeln in Objekte der Klasse `Target`, wobei aus `Name` das Attribut `Label` wird und zusätzlich gibt es noch das Attribut `LabelGross`, das den Namen in Grossbuchstaben beinhalten soll.
 
-
-
-- werde wahrscheinlich die DSL noch klein wenig anpassen. siehe beispiel
-- einen wirklich modellbewusste Transformation
-
-
-
-
-Mit Vibe-Coding schiessen neue INTERLIS-Werkzeuge wie Pilze aus dem Boden. Vielleicht sollte man es nicht allzu sehr verteufeln und LLM sind am Ende noch die Rettung für das INTERLIS-Ökosystem. We'll see. "next" -> json. "datenportal" -> Xtf (weil nicht von mensch) -> wie prüfen? natürlich gibt es ili2duckdb etc. ilivalidator aber vielleicht gibt es noch eine andere variante, nämlich direkt aus duckdb heraus ...
-
-
-
-link:../../../2026/05/03/interlis-leicht-gemacht-number-62.adoc[Beim Reanimieren] des https://docs.interlis.guru/userhb/main/[INTERLIS Benutzerhandbuches] wollte ich zu Beginn gleich die ganze Sache auf INTERLIS 2.4 migrieren. Aber wenn ich mehr als bloss ein Soft-Update gemacht hätte (also in der ersten Zeile `2.3` mit `2.4` ausgetauscht), wäre der Aufwand doch beträchtlich gewesen und lieber eine Sache nach der anderen erledigen. Und je mehr ich vom Benuterhandbuch migrierte, desto weniger wollte ich einfach die Modelle und Transferdateien updaten. Es müsste alles viel interaktiver sein. Und nochmals ein wenig später, kam mir wieder ein interessantes Projekt in den Sinn: https://cheerpj.com/[CheerpJ]. Mit CheerpJ kann man Java-Anwendungen im Browser laufen lassen. 
-
-Ich habe es vor link:../../../2025/07/20/interlis-leicht-gemacht-number-51.adoc[geraumer Zeit] bereits ausprobiert und eine Browser-only-ilivalidator-Lösung gemacht. Die Herausforderung ist/war meines Erachtens die Performance bei grösseren Transferdateien. Wenn es aber nur um das Kompilieren von Modellen geht, ist das wurscht. Die JavaScript-WebAssembly-JVM darf für Open Source Projekte gratis verwendet werden. Einziger Nachteil ist, dass man sie nicht selber hosten kann.
-
-Die Idee war, dass wir eine Web Component programmieren und diese in https://github.com/edigonzales/thoth/[Thoth Biblios] verwenden können. Somit haben wir einerseits die Dynamik, die wir brauchen, verbunden mit einer angenehmen Redaktion des restlichen Inhaltes und das Deployment einer statischen Webseite.
-
-In einem ersten Wurf sieht die Komponente wie folgt aus:
-
-image::interlis-lab01.png[alt="INTERLIS Lab", align="center"]
-
-Wenn ich die Aufgabe vermeintlich gelöst habe und &laquo;Compile&raquo; klicke, wird die JavaScript-WebAssembly-JVM heruntergeladen und mein Modell wird geprüft:
-
-image::interlis-lab02.png[alt="INTERLIS Lab", align="center"]
-
-Wenn ich nicht mehr weiter weiss, kann ich mir die Musterlösung anzeigen lassen:
-
-image::interlis-lab03.png[alt="INTERLIS Lab", align="center"]
-
-Wie definiere und steuere ich das? In purem HTML so:
-
-[source,html,linenums]
+[source,xml,linenums]
 ----
-  <body>
-    <main>
-      <h1>INTERLIS Lab Demo</h1>
-      <interlis-lab
-        src="./lessons/erste-klasse.json"
-        runner="cheerpj"
-        storage-key="interlis-lab-demo-erste-klasse"
-      ></interlis-lab>
-    </main>
-  </body>
+<?xml version="1.0" encoding="UTF-8"?>
+<ili:transfer
+	xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
+	xmlns:HelloDemo="http://www.interlis.ch/xtf/2.4/HelloDemo">
+	<ili:headersection>
+		<ili:models>
+			<ili:model>HelloDemo</ili:model>
+		</ili:models>
+		<ili:sender>demo</ili:sender>
+	</ili:headersection>
+	<ili:datasection>
+		<HelloDemo:Persons ili:bid="00000000-0000-0000-0000-0000000000b1">
+			<HelloDemo:Source ili:tid="00000000-0000-0000-0000-000000000001">
+				<HelloDemo:Name>  Alice Mueller  </HelloDemo:Name>
+				<HelloDemo:Anzahl>42</HelloDemo:Anzahl>
+				<HelloDemo:Aktiv>true</HelloDemo:Aktiv>
+			</HelloDemo:Source>
+			<HelloDemo:Source ili:tid="00000000-0000-0000-0000-000000000002">
+				<HelloDemo:Name>Bob Meier</HelloDemo:Name>
+				<HelloDemo:Anzahl>7</HelloDemo:Anzahl>
+				<HelloDemo:Aktiv>false</HelloDemo:Aktiv>
+			</HelloDemo:Source>
+		</HelloDemo:Persons>
+	</ili:datasection>
+</ili:transfer>
 ----
 
-Wobei vieles auch in der erste-klasse.json-Datei steckt:
+Meine Transformations-Konfiguration sieht wie folgt aus:
 
-[source,json,linenums]
+[source,ilimap,linenums]
 ----
-{
-  "id": "erste-klasse",
-  "title": "Deine erste Klasse",
-  "type": "guided",
-  "level": "beginner",
-  "goal": "Du kannst in einem TOPIC eine CLASS mit einem einfachen Attribut definieren.",
-  "explanation": "Eine CLASS beschreibt gleichartige Objekte. Attribute beschreiben Eigenschaften dieser Objekte.",
-  "task": "Ergänze in der Klasse Building ein Attribut Name vom Typ TEXT*100.",
-  "initialCode": "INTERLIS 2.3;\n\nMODEL Simple (de) AT \"https://example.com\" VERSION \"2026-05-11\" =\n  TOPIC Data =\n    CLASS Building =\n      !! TODO: Attribut ergänzen\n    END Building;\n  END Data;\nEND Simple.\n",
-  "hints": [
-    { "text": "Attribute stehen innerhalb einer CLASS." },
-    { "text": "Die Syntax ist: Attributname : Typ;" },
-    { "text": "Der gesuchte Typ ist TEXT*100." }
-  ],
-  "solution": "INTERLIS 2.3;\n\nMODEL Simple (de) AT \"https://example.com\" VERSION \"2026-05-11\" =\n  TOPIC Data =\n    CLASS Building =\n      Name : TEXT*100;\n    END Building;\n  END Data;\nEND Simple.\n",
-  "checks": [
-    { "type": "ili2c-compiles" },
-    {
-      "type": "contains-text",
-      "text": "Name : TEXT*100",
-      "message": "Das Attribut Name vom Typ TEXT*100 sollte vorhanden sein."
+mapping v2 "demo-01-hello-copy" {
+  job {
+    description "1:1-Kopie mit skalaren Attributen und einfachen String-Expressions";
+    modeldir "models/";
+  }
+
+  input src {
+    path "data/input.xtf";
+    model "HelloDemo";
+  }
+
+  output tgt {
+    path "output.xtf";
+    model "HelloDemo";
+  }
+
+  oid {
+    strategy uuid;
+  }
+
+  rule copy {
+    target tgt class "HelloDemo.Persons.Target";
+    source s from src class "HelloDemo.Persons.Source";
+
+    assign {
+      Label = trim(s.Name);
+      LabelGross = upper(trim(s.Name));
+      Anzahl = s.Anzahl;
+      Aktiv = s.Aktiv;
     }
-  ],
-  "reflection": {
-    "question": "Ist das Attribut Name in diesem Modell obligatorisch oder optional?"
   }
 }
 ----
 
-Es gibt in der JSON-Datei mehr Informationen als in der Webkomponente gerendert werden, z.B. Hinweise, Zusatztests oder Reflexionen. Das fehlt, weil ich noch nicht weiss, wie ich das sinnvoll im GUI anordne.
+Bis und mit Zeile 15 bedarf es wohl keiner Erklärung. Spannend wird es aber Zeile 17. Der `oid`-Block bedeutet, dass für jedes Target-Objekt eine neue zufällige UUID erzeugt und verwendet wird. Es gibt neben `uuid` noch andere https://docs.interlis.guru/ilitransformer/main/#_oid_strategien[Strategien]. Weiter geht es mit den Zeilen 21ff: Es wird eine Regel definiert. Die Regel schreibt ein Objekt der Klasse HelloDemo.Persons.Target in das Zielmodell, das über den Alias tgt angesprochen wird. Bei source funktioniert es ähnlich: Dort wird festgelegt, aus welcher Quellklasse die Objekte gelesen werden. Da ein Mapping mehrere Eingaben haben kann, braucht die source-Deklaration eine zusätzliche Ebene: Sie benennt nicht nur die Klasse, sondern auch den konkreten Input, hier src. Im `assign`-Block werden den Target-Objekt-Attributen die Werte zugewiesen. Es stehen https://docs.interlis.guru/ilitransformer/main/#_ausdruckssprache_referenz[verschiedene Funktionen] zur Verfügung, um die Input-Werte zu verändern.
 
-Der Java-INTERLIS-Compiler wird als Fat Jar in die Web Component gepackt.
+Vor der Transformation der Daten können wir die .ilimap-Datei validieren:
 
-In Thoth-Biblios will ich Asciidoc schreiben und nicht HTML pur. Damit ich die Webkomponente einsetzen kann, gibt es ein Makro:
-
-[source,adoc,linenums]
+[source,bash,linenums]
 ----
-= Übung 1: Deine erste Klasse
-:doctype: book
-
-Der Einstieg beginnt bewusst klein: eine einzelne Klasse mit genau einem Attribut.
-
-interlis-lab::labs/01-erste-klasse.json[storage-key=demo-ili-lab-01-erste-klasse,title="Übung 1: Deine erste Klasse"]
+./bin/ilitransformer validate-mapping \
+  --mapping=./demo/01-hello-copy/profile.ilimap
 ----
 
-Das wäre es eigentlich auch schon. Viel mehr Magie ist nicht. Der Appetit kommt bekanntlich mit dem Essen: Spannend wäre, wenn wir das mit ili2db kombinieren könnten. Einiges davon könnte z.B. mit duckdb-wasm funktionieren, anderes wahrscheinlich nicht. JDBC wird nicht funktionieren im Browser. Somit weiss ich nicht wie z.B. eine ganze Transferdatei importiert werden könnte.
+Achtung: Es ist bis jetzt eine reine Syntax-Prüfung. Es wird nicht überprüft, ob z.B. die verwendeten INTERLIS-Klassen existieren.
 
-Links:
+Die Transformation macht man mit diesem Aufruf:
 
-- https://learn.interlis.guru (warten auf DNS...)
-- https://codeberg.org/edigonzales/interlis-lab-web-component
+[source,bash,linenums]
+----
+./bin/ilitransformer transform \
+  --mapping=./demo/01-hello-copy/profile.ilimap \
+  --modeldir=./demo/01-hello-copy/models
+----
 
-image::geostandardsch-do-something.jpeg[alt="geoständärds.ch do something", align="center"]
+Die `--modeldir`-Option wird benötigt, weil das INTERLIS-Datenmodell nicht in einem Standard-Repository ist, sondern nur lokal vorliegt. Funktioniert die Transformation, erscheint ein kleine Statistik in der Konsole:
+
+[source,bash,linenums]
+----
+Transform summary: 2 source records read, 0 filtered, 2 targets created, 2 written (0 errors, 0 warnings) [OID: UUID, Basket: PRESERVE]
+Metrics: 2 read, 0 filtered, 2 targets created, 2 written, 0 joins, 0 bags, 2 rule matches in 11 ms
+Output committed successfully.
+----
+
+Die Output-Datei sieht tiptop aus:
+
+[source,xml,linenums]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<ili:transfer
+	xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
+	xmlns:geom="http://www.interlis.ch/geometry/1.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:HelloDemo="http://www.interlis.ch/xtf/2.4/HelloDemo">
+	<ili:headersection>
+		<ili:models>
+			<ili:model>HelloDemo</ili:model>
+		</ili:models>
+		<ili:sender>ilitransformer-0.1.0-SNAPSHOT-63bb61806353b6b7d5101c5f4b6c76e8889d3885</ili:sender>
+	</ili:headersection>
+	<ili:datasection>
+		<HelloDemo:Persons ili:bid="00000000-0000-0000-0000-0000000000b1">
+			<HelloDemo:Target ili:tid="227c5401-4e99-49b3-b410-c0167e4383d5">
+				<HelloDemo:Label>Alice Mueller</HelloDemo:Label>
+				<HelloDemo:LabelGross>ALICE MUELLER</HelloDemo:LabelGross>
+				<HelloDemo:Anzahl>42</HelloDemo:Anzahl>
+				<HelloDemo:Aktiv>true</HelloDemo:Aktiv>
+			</HelloDemo:Target>
+			<HelloDemo:Target ili:tid="dafc7063-e456-44da-8356-6fe32da41b3f">
+				<HelloDemo:Label>Bob Meier</HelloDemo:Label>
+				<HelloDemo:LabelGross>BOB MEIER</HelloDemo:LabelGross>
+				<HelloDemo:Anzahl>7</HelloDemo:Anzahl>
+				<HelloDemo:Aktiv>false</HelloDemo:Aktiv>
+			</HelloDemo:Target>
+		</HelloDemo:Persons>
+	</ili:datasection>
+</ili:transfer>
+----
+
+Man beachte auch das Wirken der Funktionen `trim()` und `upper()`.
+
+Die `ilimap`-Konfiguration kann schnell umfangreicher werden, wenn wir nicht bloss eine 1:1-Transformation machen. Das und weitere spannende Features zu einem späteren Zeitpunkt. Eine Snapshot-Version von ilitransformer könnt ihr https://jars.interlis.guru/#/snapshots/guru/interlis/ilitransformer/0.1.0-SNAPSHOT[hier] herunterladen. Die automatisierte Referenzdokumentation -- die definitiv noch bereinigt werden muss -- findet man https://docs.interlis.guru/ilitransformer/main/[hier]. Oder schaut euch die https://transformer.interlis.guru[Projektwebseite] an.
+
