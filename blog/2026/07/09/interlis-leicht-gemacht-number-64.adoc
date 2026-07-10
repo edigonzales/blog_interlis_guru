@@ -8,13 +8,13 @@ Stefan Ziegler
 :idprefix:
 ---
 
-Ich weiss nicht mehr recht, was zuerst war: das Huhn oder das Ei. In diesem Kontext heisst das: der Wunsch ein Werkzeug zu haben mit dem ich relativ einfach Daten von einem Modell in ein anderes Modell umwandeln kann oder das konkrete Bedürfnis Daten vom DM01 in das neue DMAV (und umgekehrt) zu transformieren. Letzteres hatte ich schon ein paar mal versucht aber ich war nie wirklich glücklich geworden. Einerseits weil es ohne PostgreSQL/PostGIS nicht wirklich ging (h2gis unterstützt keine Kreisbogen, GeoPackage mangelt es an GIS-Funktionalität) und andererseits weil schon nur irgendeine mögliche Konfiguration des Mappings einen Heidenaufwand bedeuten würde.
+Ich weiss nicht mehr recht, was zuerst da war: das Huhn oder das Ei. In diesem Kontext heisst das: der Wunsch ein Werkzeug zu haben mit dem ich relativ einfach Daten von einem Modell in ein anderes Modell umwandeln kann oder das konkrete Bedürfnis Daten vom DM01 in das neue DMAV (und umgekehrt) zu transformieren. Letzteres hatte ich schon ein paar mal versucht aber ich bin nie wirklich glücklich geworden. Einerseits weil es ohne PostgreSQL/PostGIS nicht smooth ging (h2gis unterstützt keine Kreisbogen, GeoPackage mangelt es an GIS-Funktionalität) und andererseits weil schon nur das Herstellen irgendeiner möglichen Konfiguration des Mappings einen Heidenaufwand bedeuten würde.
 
-Es gibt den Ansatz Daten im minimalen Geodatenmodell in das ÖREB-Rahmenmodell (Transferstruktur) mittels XSLT zu transformieren. Der Vorteil hier ist, dass man - solange die Geometrien nicht angefasst werden - die physische Datenstruktur nicht verändert: Die Daten werden in eine interne Datenstruktur (XDM) gelesen, transformiert und serialisiert. Damit tauchen keine Fragen auf, ob ein Zwischensystem Kreisbogen unterstützt oder ähnliches unterstützt, es bleibt im Prinzip immer XML. Die Idee ist gut, mir gefiel aber - auch als grosser und treuer Freund von https://blog.interlis.guru/tags/xslt/[XSLT] - die Umsetzung nicht wirklich. Irgendwie fand ich, dass das noch besser geht. 
+Es gibt den Ansatz Daten im minimalen Geodatenmodell in das ÖREB-Rahmenmodell (Transferstruktur) mittels XSLT zu transformieren. Der Vorteil hier ist, dass man - solange die Geometrien nicht angefasst werden - die physische Datenstruktur nicht verändert: Die Daten werden in eine interne Datenstruktur (XDM) gelesen, transformiert und serialisiert. Damit tauchen keine Fragen auf, ob ein Zwischensystem Kreisbogen oder ähnliches unterstützt, es bleibt im Prinzip immer XML. Die Idee ist gut, mir gefiel aber - auch als sehr grosser und treuer Freund von https://blog.interlis.guru/tags/xslt/[XSLT] - die Umsetzung nicht wirklich. Irgendwie fand ich, dass das noch besser geht. 
 
-Wenn unsere liebgewonnen INTERLIS-Werkzeuge Transferdateien lesen oder schreiben, machen sie das mit einer `IoxReader`- oder `IoxWriter`-Klasse. Jedes INTERLIS-Objekt landet beim Lesen in einem `IomObject`. Dieses kann von einem `IoxWriter` wieder geschrieben werden (klein wenig vereinfacht ausformuliert). Der Clou an der ganzen Sache ist folgender: Man kann für verschiedene Formate einen `IoxReader` und/oder `IoxWriter` implementieren. Macht man das, bekommt man z.B. einen Validator für dieses Format praktisch (auf Basis ilivalidator) geschenkt. Wir machen das so in https://gretl.app[GRETL] für Shapefiles, GeoPackage und JSON. Für unseren ilitransformer heisst das, dass wir für die Herstellung von XTF-Dateien als Input auch z.B. Shapefiles anzapfen können.
+Wenn unsere liebgewonnen INTERLIS-Werkzeuge Transferdateien lesen oder schreiben, machen sie das mit einer `IoxReader`- oder `IoxWriter`-Klasse. Jedes INTERLIS-Objekt landet beim Lesen in einem `IomObject`. Dieses kann von einem `IoxWriter` wieder geschrieben werden (klein wenig vereinfacht ausgedrückt). Der Clou an der ganzen Sache ist folgender: Man kann für verschiedene Formate einen `IoxReader` und/oder `IoxWriter` implementieren. Macht man das, bekommt man z.B. einen Validator für dieses Format praktisch (auf Basis ilivalidator) geschenkt. Wir machen das so in https://gretl.app[GRETL] für Shapefiles, GeoPackage und JSON. Für unseren ilitransformer heisst das, dass wir für die Herstellung von XTF-Dateien als Input auch z.B. Shapefiles anzapfen können.
 
-Die Grundidee war also wie immer sehr einfach: Bisschen YAML-Konfiguration mit Input- und Output-Datei, bisschen Mapping zwischen Klassen und sicher noch ein paar Funktionen (z.B. Substring und ähnliches). Ja, so war das angedacht aber natürlich war es schon ein wenig mehr, um wirklich ernsthaft damit arbeiten zu können. Anstelle von YAML habe ich mich unterwegs für eine DSL (Domain Specific Language) entschieden. 
+Die Grundidee war wie immer sehr einfach: Bisschen YAML-Konfiguration mit Input- und Output-Datei, bisschen Mapping zwischen Klassen und sicher noch ein paar Funktionen (z.B. Substring und ähnliches). Ja, so war das angedacht aber natürlich war es schon ein wenig mehr, um wirklich ernsthaft damit arbeiten zu können. Anstelle von YAML habe ich mich unterwegs für eine DSL (Domain Specific Language) entschieden. 
 
 Starten wir mit einem trivialen Beispiel. Gegeben ist folgendes Datenmodell:
 
@@ -45,7 +45,9 @@ MODEL HelloDemo (en)
 END HelloDemo.
 ----
 
-Ich denke, man erkennt es bereits an den Klassennamen, war wir nun vorhaben. Wir haben eine Transferdatei mit Objekten der Klasse `Source`. Diese wollen wir umwandeln in Objekte der Klasse `Target`, wobei aus `Name` das Attribut `Label` wird und zusätzlich gibt es noch das Attribut `LabelGross`, das den Namen in Grossbuchstaben beinhalten soll.
+Ich denke, man erkennt es bereits an den Klassennamen, was wir vorhaben. Wir haben eine Transferdatei mit Objekten der Klasse `Source`. Diese wollen wir umwandeln in Objekte der Klasse `Target`, wobei aus `Name` das Attribut `Label` wird und zusätzlich gibt es noch das Attribut `LabelGross`, das den Namen in Grossbuchstaben beinhalten soll.
+
+Die Input-Datei:
 
 [source,xml,linenums]
 ----
@@ -114,7 +116,7 @@ mapping v2 "demo-01-hello-copy" {
 }
 ----
 
-Bis und mit Zeile 15 bedarf es wohl keiner Erklärung. Spannend wird es aber Zeile 17. Der `oid`-Block bedeutet, dass für jedes Target-Objekt eine neue zufällige UUID erzeugt und verwendet wird. Es gibt neben `uuid` noch andere https://docs.interlis.guru/ilitransformer/main/#_oid_strategien[Strategien]. Weiter geht es mit den Zeilen 21ff: Es wird eine Regel definiert. Die Regel schreibt ein Objekt der Klasse HelloDemo.Persons.Target in das Zielmodell, das über den Alias tgt angesprochen wird. Bei source funktioniert es ähnlich: Dort wird festgelegt, aus welcher Quellklasse die Objekte gelesen werden. Da ein Mapping mehrere Eingaben haben kann, braucht die source-Deklaration eine zusätzliche Ebene: Sie benennt nicht nur die Klasse, sondern auch den konkreten Input, hier src. Im `assign`-Block werden den Target-Objekt-Attributen die Werte zugewiesen. Es stehen https://docs.interlis.guru/ilitransformer/main/#_ausdruckssprache_referenz[verschiedene Funktionen] zur Verfügung, um die Input-Werte zu verändern.
+Bis und mit Zeile 15 bedarf es wohl keiner Erklärung. Spannend wird es aber auf Zeile 17. Der `oid`-Block bedeutet, dass für jedes Target-Objekt eine neue zufällige UUID erzeugt und verwendet wird. Es gibt neben `uuid` noch andere https://docs.interlis.guru/ilitransformer/main/#_oid_strategien[Strategien]. Weiter geht es mit den Zeilen 21ff: Es wird eine Regel definiert. Die Regel schreibt ein Objekt der Klasse &laquo;HelloDemo.Persons.Target&raquo; in das Zielmodell, das über den Alias `tgt` angesprochen wird. Bei `source` funktioniert es ähnlich: Dort wird festgelegt, aus welcher Quellklasse die Objekte gelesen werden. Da ein Mapping mehrere Eingaben haben kann, braucht die `source`-Deklaration eine zusätzliche Ebene: Sie benennt nicht nur die Klasse, sondern auch den konkreten Input, hier `src` (Ich bin mir noch nicht sicher, ob mir die DSL hier wirklich gefällt oder ob ich sie noch ändern werde.) Im `assign`-Block werden den Target-Objekt-Attributen die Werte zugewiesen. Es stehen https://docs.interlis.guru/ilitransformer/main/#_ausdruckssprache_referenz[verschiedene Funktionen] zur Verfügung, um die Input-Werte zu verändern.
 
 Vor der Transformation der Daten können wir die .ilimap-Datei validieren:
 
@@ -135,7 +137,7 @@ Die Transformation macht man mit diesem Aufruf:
   --modeldir=./demo/01-hello-copy/models
 ----
 
-Die `--modeldir`-Option wird benötigt, weil das INTERLIS-Datenmodell nicht in einem Standard-Repository ist, sondern nur lokal vorliegt. Funktioniert die Transformation, erscheint ein kleine Statistik in der Konsole:
+Die `--modeldir`-Option wird benötigt, weil das INTERLIS-Datenmodell nicht in einem Standard-Repository ist, sondern nur lokal vorliegt. Funktioniert die Transformation, erscheint eine kleine Statistik in der Konsole:
 
 [source,bash,linenums]
 ----
