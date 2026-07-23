@@ -1,0 +1,150 @@
+---
+= INTERLIS leicht gemacht #65 - INTERLIS goes SQL
+Stefan Ziegler
+2026-07-23
+:thoth-type: post
+:thoth-status: published
+:thoth-tags: graalvm, java, INTERLIS, sql, duckdb 
+:idprefix:
+---
+
+Mit Vibe-Coding schiessen neue INTERLIS-Werkzeuge (haha, more to come...) wie Pilze aus dem Boden. Vielleicht sollte man es nicht allzu sehr verteufeln und LLM sind am Ende noch die Rettung für das INTERLIS-Ökosystem. We'll see. Und manche Dinge macht man einfach nur weil sie technisch machbar sind und vielleicht erst später einen wirklichen Nutzen bringen. So wie das hier:
+
+Ganz ohne eine mögliche Anforderung im Kopf zu haben, ist dieses Experiment trotzdem nicht entstanden. Wir stellen unsere Konfigurationsmaschinerie komplett auf file-basiert um. Also keine GUI mehr, wo wir definiert, welche Datenbanktabelle zu welchem WMS-Layer wird etc. Zuerst wollten wir das tatsächlich von Hand mit INTERLIS schreiben. Nun ja... Wir haben gemerkt, dass XML halt XML bleibt und es schnell mühsam wird und sind - Überraschung - umgeschwenkt auf JSON. Der nächste Schritt in der Konfigurations-Pipeline sieht folgendes vor: Wir verarbeiten die JSON-Dateien mit DuckDB. D.h. wir bauen um, validieren den Content und exportieren die Daten in gewünschte Formate und Strukturen für die verschiedenen Anwendungen. DuckDB hat sehr mächtige JSON-Funktionen und kombiniert mit ili2duckdb kann man nette Dinge anstellen. Man kann z.B. direkt JSON-Dateien einlesen (inkl. Globbing) und die Daten in ein mit ili2duckdb vorbereitetes Schema kopieren und in eine valide XTF-Datei exportieren. Piece of cake.  
+
+Schön wäre - blieben wir bei der Idee alles mit XTF-Dateien zu machen - wenn wir wie mit XTF gleich wie mit den JSON-Dateien arbeiten könnten. Oder zumindest ähnlich. Die Herausforderung von INTERLIS-XTF ist, dass eine einzige Funktion `SELECT * FROM read_xtf('data.xtf');` der [.line-through]#Komplexität# Mächtigkeit von INTERLIS nicht gerecht wird. Eine XTF-Datei ist keine einfache Tabelle. Sie enthält Baskets, Objekte verschiedener Klassen, Strukturen, Referenzen und Assoziationen. 
+
+Eine DuckDB-Extension soll verschiedene Sichten auf die Daten anbieten. Für eine konkrete Klasse könnte beispielsweise eine typisierte Tabelle zurückgegeben werden:
+
+```sql
+SELECT *
+FROM read_xtf_class(
+    'data.xtf',
+    'MyModel.MyTopic.Building'
+);
+```
+
+Das Resultat verhält sich anschliessend wie jede andere DuckDB-Tabelle.
+
+```sql
+SELECT
+    municipality,
+    count(*) AS buildings
+FROM read_xtf_class(
+    'data.xtf',
+    'MyModel.MyTopic.Building'
+)
+GROUP BY municipality
+ORDER BY buildings DESC;
+```
+
+Daneben können generischere Funktionen Zugriff auf die technische Struktur einer Transferdatei geben. Denkbar sind beispielsweise:
+
+[source,sql]
+----
+SELECT * FROM read_xtf_structures('data.xtf');
+
+SELECT * FROM read_xtf_objects('data.xtf');
+
+SELECT * FROM read_xtf_association('data.xtf');
+----
+
+
+
+
+
+
+"next" -> json. "datenportal" -> Xtf (weil nicht von mensch) -> wie prüfen? natürlich gibt es ili2duckdb etc. ilivalidator aber vielleicht gibt es noch eine andere variante, nämlich direkt aus duckdb heraus ...
+
+
+link:../../../2026/05/03/interlis-leicht-gemacht-number-62.adoc[Beim Reanimieren] des https://docs.interlis.guru/userhb/main/[INTERLIS Benutzerhandbuches] wollte ich zu Beginn gleich die ganze Sache auf INTERLIS 2.4 migrieren. Aber wenn ich mehr als bloss ein Soft-Update gemacht hätte (also in der ersten Zeile `2.3` mit `2.4` ausgetauscht), wäre der Aufwand doch beträchtlich gewesen und lieber eine Sache nach der anderen erledigen. Und je mehr ich vom Benuterhandbuch migrierte, desto weniger wollte ich einfach die Modelle und Transferdateien updaten. Es müsste alles viel interaktiver sein. Und nochmals ein wenig später, kam mir wieder ein interessantes Projekt in den Sinn: https://cheerpj.com/[CheerpJ]. Mit CheerpJ kann man Java-Anwendungen im Browser laufen lassen. 
+
+Ich habe es vor link:../../../2025/07/20/interlis-leicht-gemacht-number-51.adoc[geraumer Zeit] bereits ausprobiert und eine Browser-only-ilivalidator-Lösung gemacht. Die Herausforderung ist/war meines Erachtens die Performance bei grösseren Transferdateien. Wenn es aber nur um das Kompilieren von Modellen geht, ist das wurscht. Die JavaScript-WebAssembly-JVM darf für Open Source Projekte gratis verwendet werden. Einziger Nachteil ist, dass man sie nicht selber hosten kann.
+
+Die Idee war, dass wir eine Web Component programmieren und diese in https://github.com/edigonzales/thoth/[Thoth Biblios] verwenden können. Somit haben wir einerseits die Dynamik, die wir brauchen, verbunden mit einer angenehmen Redaktion des restlichen Inhaltes und das Deployment einer statischen Webseite.
+
+In einem ersten Wurf sieht die Komponente wie folgt aus:
+
+image::interlis-lab01.png[alt="INTERLIS Lab", align="center"]
+
+Wenn ich die Aufgabe vermeintlich gelöst habe und &laquo;Compile&raquo; klicke, wird die JavaScript-WebAssembly-JVM heruntergeladen und mein Modell wird geprüft:
+
+image::interlis-lab02.png[alt="INTERLIS Lab", align="center"]
+
+Wenn ich nicht mehr weiter weiss, kann ich mir die Musterlösung anzeigen lassen:
+
+image::interlis-lab03.png[alt="INTERLIS Lab", align="center"]
+
+Wie definiere und steuere ich das? In purem HTML so:
+
+[source,html,linenums]
+----
+  <body>
+    <main>
+      <h1>INTERLIS Lab Demo</h1>
+      <interlis-lab
+        src="./lessons/erste-klasse.json"
+        runner="cheerpj"
+        storage-key="interlis-lab-demo-erste-klasse"
+      ></interlis-lab>
+    </main>
+  </body>
+----
+
+Wobei vieles auch in der erste-klasse.json-Datei steckt:
+
+[source,json,linenums]
+----
+{
+  "id": "erste-klasse",
+  "title": "Deine erste Klasse",
+  "type": "guided",
+  "level": "beginner",
+  "goal": "Du kannst in einem TOPIC eine CLASS mit einem einfachen Attribut definieren.",
+  "explanation": "Eine CLASS beschreibt gleichartige Objekte. Attribute beschreiben Eigenschaften dieser Objekte.",
+  "task": "Ergänze in der Klasse Building ein Attribut Name vom Typ TEXT*100.",
+  "initialCode": "INTERLIS 2.3;\n\nMODEL Simple (de) AT \"https://example.com\" VERSION \"2026-05-11\" =\n  TOPIC Data =\n    CLASS Building =\n      !! TODO: Attribut ergänzen\n    END Building;\n  END Data;\nEND Simple.\n",
+  "hints": [
+    { "text": "Attribute stehen innerhalb einer CLASS." },
+    { "text": "Die Syntax ist: Attributname : Typ;" },
+    { "text": "Der gesuchte Typ ist TEXT*100." }
+  ],
+  "solution": "INTERLIS 2.3;\n\nMODEL Simple (de) AT \"https://example.com\" VERSION \"2026-05-11\" =\n  TOPIC Data =\n    CLASS Building =\n      Name : TEXT*100;\n    END Building;\n  END Data;\nEND Simple.\n",
+  "checks": [
+    { "type": "ili2c-compiles" },
+    {
+      "type": "contains-text",
+      "text": "Name : TEXT*100",
+      "message": "Das Attribut Name vom Typ TEXT*100 sollte vorhanden sein."
+    }
+  ],
+  "reflection": {
+    "question": "Ist das Attribut Name in diesem Modell obligatorisch oder optional?"
+  }
+}
+----
+
+Es gibt in der JSON-Datei mehr Informationen als in der Webkomponente gerendert werden, z.B. Hinweise, Zusatztests oder Reflexionen. Das fehlt, weil ich noch nicht weiss, wie ich das sinnvoll im GUI anordne.
+
+Der Java-INTERLIS-Compiler wird als Fat Jar in die Web Component gepackt.
+
+In Thoth-Biblios will ich Asciidoc schreiben und nicht HTML pur. Damit ich die Webkomponente einsetzen kann, gibt es ein Makro:
+
+[source,adoc,linenums]
+----
+= Übung 1: Deine erste Klasse
+:doctype: book
+
+Der Einstieg beginnt bewusst klein: eine einzelne Klasse mit genau einem Attribut.
+
+interlis-lab::labs/01-erste-klasse.json[storage-key=demo-ili-lab-01-erste-klasse,title="Übung 1: Deine erste Klasse"]
+----
+
+Das wäre es eigentlich auch schon. Viel mehr Magie ist nicht. Der Appetit kommt bekanntlich mit dem Essen: Spannend wäre, wenn wir das mit ili2db kombinieren könnten. Einiges davon könnte z.B. mit duckdb-wasm funktionieren, anderes wahrscheinlich nicht. JDBC wird nicht funktionieren im Browser. Somit weiss ich nicht wie z.B. eine ganze Transferdatei importiert werden könnte.
+
+Links:
+
+- https://learn.interlis.guru (warten auf DNS...)
+- https://codeberg.org/edigonzales/interlis-lab-web-component
+
+image::geostandardsch-do-something.jpeg[alt="geoständärds.ch do something", align="center"]
