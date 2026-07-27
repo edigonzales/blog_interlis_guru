@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ÖREB-Kataster richtig gemacht #4 - ÖREB-WMS | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">ÖREB-Kataster richtig gemacht #4 - ÖREB-WMS</h1>
+  <p class="post-date">2022-04-23</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Als WMS-Server verwenden wir QGIS-Server. Für die (Nicht-)Anforderungen des ÖREB-Katasters ginge aber wohl jeder halbwegs konforme WMS-Server. Als erstes müssen wir die Layer unserer Daten konfigurieren. Die Datenquelle ist die Datenbank aus <a href="http://blog.sogeo.services/blog/2022/04/18/oereb-kataster-richtig-gemacht-2.html">Teil 2</a>, die wir im <a href="http://blog.sogeo.services/blog/2022/04/19/oereb-kataster-richtig-gemacht-3.html">Teil 3</a> mit Daten befüllt haben. Es gibt in der Datenbank die Schemen <code>stage_wms</code> und <code>live_wms</code>. Ersteres dient zur Verifikation, der in die Katasterstruktur importieren Daten. Das zweite Schema ist das eigentliche Produktionsschema. Damit die QGIS-Projektdatei aber unabhängig vom Schemennamen aufgebaut werden kann, verwenden wir nicht direkt Datenbankverbindungsparameter (Host, DB-Name, User, Passwort), sondern das sogenannte <a href="https://www.postgresql.org/docs/current/libpq-pgservice.html">Connection Service File</a>. Mit grosser Wahrscheinlichkeit werden mindestens zwei benötigt. Eines für das lokale Arbeiten und eines für den Betrieb, da sich die Verbindungsparameter unterscheiden werden. Das Service-File für das lokale Arbeiten sieht bei mir so aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>[oereb]
+host=localhost
+port=54323
+dbname=oereb
+user=gretl
+password=gretl
+sslmode=disable
+options=-c search_path=public,live_wms</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>QGIS-Desktop muss man das Service-File bekannt machen, indem man unter <code>Preferences</code> - <code>System</code> - <code>Environment</code> eine <code>PGSERVICEFILE</code>-Variable mit dem Pfad zur Datei setzt. Die erste Zeile des Service-Files ist der Name der Verbindung. In QGIS-Desktop muss man im Datenbank-Connection-Fenster einzig dieser Name eintippen:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2022/04/24/qgis_pg_connection.png" alt="qgis pg connection">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die letzte Zeile (<code>options=</code>) bestimmt den Suchpfad von Datenbanktabellen. Weil wir wollen, dass in der QGIS-Projektdatei nur die Tabellennamen stehen aber keine Schemennamen, definieren wir einen sogenannten Suchpfad. Dieser bestimmt in welchen Schemen die Tabelle gesucht wird, wenn das QGIS-Projekt geladen wird. Wenn ich mich aber richtig erinnere, musste ich beim Zusammenstöpseln des QGIS-Projektes nachträglich im Texteditor die Schemennamen rauslöschen, weil der <code>search_path</code> nur beim Lesen des Projektes greift, wenn die Tabelle kein Schemennamen im Projekt definiert hat.</p>
+</div>
+<div class="paragraph">
+ <p>Wenn man keinen Validierungsschritt verwenden will, ist das alles unnötig und die Schemennamen dürfen im Projektfile stehen.</p>
+</div>
+<div class="paragraph">
+ <p>Nach bisschen Fleissarbeit sieht es bei mir so aus:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2022/04/24/qgis_layers.png" alt="qgis layers">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Mindestens die vorgebenen Themen hat jeder Kanton. Dazu kommen kantonale ÖREB-Themen. Bei uns z.B. das Thema Einzelschutz.</p>
+</div>
+<div class="paragraph">
+ <p>Nun geht es um das Verpacken des ÖREB-WMS in ein Docker-Image. Als Basis-Image verwende ich <a href="https://github.com/sogis-oereb/docker-qgis-server">unser</a> <a href="https://hub.docker.com/repository/docker/sogis/qgis-server-base">QGIS-Server-3.16-Image</a>. Wir betreiben QGIS-Server in Kombination mit <em>Apache Webserver</em> und nicht mit nginx. Super glücklich sind wir mit dem Image nicht. Ob aber die Kombination mit nginx besser ist, ist uns auch nicht klar. Es scheint als scheiden sich hier die Geister. Uns stört aber vor allem, dass unser Image als <code>root</code> laufen muss, eine stattliche Grösse aufweist und dass niemand wirklich weiss in welcher Konfiguration man das Teil unter grosser Last in einem Kubernetes-Cluster laufen lassen soll. Aber andere Baustelle…​</p>
+</div>
+<div class="paragraph">
+ <p>Auf dem Basis-Image aufbauend, müssen wir für den ÖREB-WMS nicht mehr grosse Handstände machen. Es müssen lediglich die QGIS-Projektdatei und das Servicefile reinkopiert werden. Das Servicefile in dieser Form würde man in einer Produktionsumgebung nicht reinbrennen oder dann das Image nicht öffentlich publizieren oder die Credentials mit Umgebungsvariablen injizieren.</p>
+</div>
+<div class="paragraph">
+ <p>Das <a href="https://github.com/oereb/oereb-wms/blob/main/Dockerfile.qgisserver">Dockerfile</a>:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">FROM sogis/qgis-server-base:3.16
+
+LABEL maintainer="Amt fuer Geoinformation Kanton Solothurn &lt;agi@bd.so.ch&gt;"
+
+# copy .qgs
+COPY qgis /data
+
+RUN chown -R www-data:www-data /data
+
+#pg_service.conf File
+COPY conf/pg_service.conf /etc/postgresql-common/pg_service.conf
+ENV PGSERVICEFILE="/etc/postgresql-common/pg_service.conf"
+
+#sed command to change URL rewrite
+RUN sed -i 's/\^\/qgis\//\^\/wms\//g' /etc/apache2/sites-enabled/qgis-server.conf
+
+#tell apache/qgis-server where to find the pg_service.conf file
+RUN echo 'SetEnv PGSERVICEFILE "/etc/postgresql-common/pg_service.conf"' &gt; /etc/apache2/mods-enabled/env.conf
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s CMD curl http://localhost</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Erstellt wird das Image in einer Github Action und wird via <a href="https://github.com/oereb/oereb-wms/pkgs/container/oereb-wms">Github Container Registry publiziert</a>. Wie bei der <a href="https://github.com/oereb/oereb-db">ÖREB-Datenbank</a> wird sowohl ein Image für <code>linux/amd64</code> wie auch für <code>linux/arm64</code> erstellt. Weil es jedoch das Ubuntugis-Repo nur für <code>linux/amd64</code> gibt (?), wird im ARM-Image die QGIS-Version aus dem normalen Ubuntu-Repository (3.10) installiert. Für das lokale Entwickeln soweit kein Problem. Möchte man QGIS 3.16 auf auch ARM-Rechner verwenden, muss man es wohl selber kompilieren.</p>
+</div>
+<div class="paragraph">
+ <p>Zusammen mit der ÖREB-Datenbank haben wir nun schon zwei Komponenten des ÖREB-Katasters. In einem weiteren <a href="https://github.com/oereb/oereb-stack">Github-Repository</a> beginne ich mit einer <a href="https://github.com/oereb/oereb-stack/blob/main/docker-compose.yml">docker-compose-Datei</a> mit der man die Komponenten zusammen starten kann:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>docker-compose up</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wichtig ist, dass der Name des Datenbank-Services im <a href="https://github.com/oereb/oereb-stack/blob/main/docker-compose.yml">docker-compose-File</a> gleich heisst, wie der host-Name im Service-File (<code>db</code>), das wir in das WMS-Image reingebrannt haben. Sonst kann sich der WMS-Server nicht mit der Datenbank verbinden. Funktioniert alles, liefert der Server ein <a href="http://localhost:8083/wms/oereb?SERVICE=WMS&amp;REQUEST=GetCapabilities">GetCapabilities-Dokument</a> zurück. Schlägt z.B. die Verbindung zur Datenbank fehl, erscheint im Browser die Fehlermeldung <code>Layer(s) not valid</code>. Daten sind aber noch keine in der Datenbank. Mit den Gretl-Jobs aus <a href="http://blog.sogeo.services/blog/2022/04/19/oereb-kataster-richtig-gemacht-3.html">Teil 3</a> können wir Daten einfach importieren:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">export ORG_GRADLE_PROJECT_dbUriOerebV2="jdbc:postgresql://db/oereb"
+export ORG_GRADLE_PROJECT_dbUserOerebV2="gretl"
+export ORG_GRADLE_PROJECT_dbPwdOerebV2="gretl"
+export ORG_GRADLE_PROJECT_geoservicesUrl="http://localhost/wms/oereb"</code></pre>
+ </div>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>./start-gretl.sh --docker-image sogis/gretl:latest --docker-network oereb-stack_default --job-directory $PWD motherOfAllTasks</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Man beachte den anderen Docker-Netzwerk-Namen und bei den «magischen» Umgebungsvariablen für Gretl die leicht andere Datenbank-Url. Auch hier musste der Hostname der Datenbank angepasst werden.</p>
+</div>
+<div class="paragraph">
+ <p>Ein paar Minuten später kann man das Werk in QGIS-Desktop anschauen:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2022/04/24/qgis_wms.png" alt="qgis wms">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Der WMS ist momentan unter der URL <a href="http://localhost:8083/wms/oereb">http://localhost:8083/wms/oereb</a> erreichbar. Die URL des Darstellungsdienstes ist Bestandteil der Geobasisdaten und steht auch im XML-Auszug. Sie kann verwendet werden, um z.B. die Bilder für das PDF herzustellen. Wenn der Darstellungsdienst nicht von einer anderen Stelle bereitgestellt wird, sondern direkt aus der ÖREB-Datenbank publiziert wird, führt das zum Umstand, dass ich je nach Umgebung (lokal, Test, Integration, Produktion) die URL des Darstellungsdienst anpassen muss. Die URL anpassen, heisst die Daten verändern. So gesehen müsste der URL eher eine Konfiguration des Katastersystems sein und nicht Inhalt der Geobasisdaten.</p>
+</div>
+<div class="paragraph">
+ <p>Im nächsten Teil geht es um den ÖREB-Webservice (DATA-Extract und statischer Auszug).</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/oereb/index.html">#ÖREB</a> 
+      <a href="/tags/oereb-kataster/index.html">#ÖREB-Kataster</a> 
+      <a href="/tags/postgresql/index.html">#PostgreSQL</a> 
+      <a href="/tags/postgis/index.html">#PostGIS</a> 
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/gretl/index.html">#Gretl</a> 
+      <a href="/tags/gradle/index.html">#Gradle</a> 
+      <a href="/tags/ili2pg/index.html">#ili2pg</a> 
+      <a href="/tags/ili2db/index.html">#ili2db</a> 
+      <a href="/tags/ilivalidator/index.html">#ilivalidator</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

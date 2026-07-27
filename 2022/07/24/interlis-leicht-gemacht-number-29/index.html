@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTERLIS leicht gemacht #29 - REST-API für ilivalidator-web-service | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">INTERLIS leicht gemacht #29 - REST-API für ilivalidator-web-service</h1>
+  <p class="post-date">2022-07-24</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Unser <a href="https://github.com/sogis/ilivalidator-web-service">ilivalidator-web-service</a> hat einige Neuerungen spendiert bekommen, unter anderem:</p>
+</div>
+<div class="paragraph">
+ <p><strong>Konfiguration</strong></p>
+</div>
+<div class="paragraph">
+ <p>Es ist möglich eigene Konfigurationen (aka <em>toml</em>- resp. <em>ini</em>-Dateien und zusätzliche INTERLIS-Modelle) zu verwenden. Der Webservice berücksichtigt zwei Verzeichnisse (<code>config/toml/</code> und <code>config/ili</code>) während der Prüfung einer INTERLIS-Transferdatei. Es werden standardmässig einige Solothurner Konfigurationen reinkopiert, was jedoch unterbunden werden kann. Das <code>config</code>-Verzeichnis und die beiden Unterverzeichnisse werden im Webservice via URL <a href="http://localhost:8080/config" class="bare">http://localhost:8080/config</a> exponiert. Damit wird für die Benutzer die Prüfung transparenter, da sie eine allfällige zusätzliche Konfiguration sehen:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2022/07/24/config01.png" alt="config01">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Siehe: <a href="https://github.com/sogis/ilivalidator-web-service#configuration-and-running" class="bare">https://github.com/sogis/ilivalidator-web-service#configuration-and-running</a></p>
+</div>
+<div class="paragraph">
+ <p><strong>REST-API</strong></p>
+</div>
+<div class="paragraph">
+ <p>Es gibt neben dem GUI neu eine REST-API für eine M2M-Kommunikation. Da es sich um <em>long running tasks</em> handelt, kann kein synchroner Prozessablauf gewählt werden, d.h. man kann nicht eine Datei hochladen und die Verbindung zum Server bleibt offen, bis die Prüfung durch ist. Im GUI wird aus diesem Grund auf das Websocket-Protokoll gesetzt. Bei der REST-API verwenden wir jedoch «nur» HTTP.</p>
+</div>
+<div class="paragraph">
+ <p>Wenn man eine Datei hochlädt, erhält man als Antwort den Statuscode <code>202 ACCEPTED</code> und den Header <code>Operation-Location</code>, der auf eine Ressource zeigt.</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">curl -i -X POST -F file=@254900.itf http://localhost:8080/rest/jobs</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>liefert:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">HTTP/1.1 202
+Operation-Location: http://localhost:8080/rest/jobs/4d4aa583-6575-4200-a39c-621a5190d36d
+Content-Length: 0
+Date: Sat, 23 Jul 2022 16:40:50 GMT</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Ressource <code>/rest/jobs/4d4aa583-6575-4200-a39c-621a5190d36d</code> liefert mir Informationen über den Stand der Validierung meiner Datei:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">curl -i -X GET http://localhost:8080/rest/jobs/4d4aa583-6575-4200-a39c-621a5190d36d</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>liefert:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">HTTP/1.1 200
+Retry-After: 30
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 23 Jul 2022 16:43:12 GMT
+
+{"createdAt":"2022-07-23T16:42:15.68317767","updatedAt":"2022-07-23T16:42:15.68317767","status":"PROCESSING"}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Es gibt einen <code>Retry-Header</code>, der Clients anweist, 30 Sekunden zu warten bis zur nächsten Abfrage. Ist die Validierung abgeschlossen, enthält die Antwort Links zu den Logdateien:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 23 Jul 2022 16:43:29 GMT
+
+{"createdAt":"2022-07-23T16:42:15.68317767","updatedAt":"2022-07-23T16:43:16.011457796","status":"SUCCEEDED","logFileLocation":"http://localhost:8080/logs/ilivalidator_8148789347157812698/254900.itf.log","xtfLogFileLocation":"http://localhost:8080/logs/ilivalidator_8148789347157812698/254900.itf.log.xtf"}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Siehe: <a href="https://github.com/sogis/ilivalidator-web-service/blob/master/docs/rest-api-de.md" class="bare">https://github.com/sogis/ilivalidator-web-service/blob/master/docs/rest-api-de.md</a></p>
+</div>
+<div class="paragraph">
+ <p>Die Joborchestrierung ist mit <a href="https://jobrunr.io">JobRunr</a> umgesetzt. Eine Bibliothek für verteiltes Background Processing. Die Persistierung wird über eine Datenbank gemacht. JobRunr hat viele Features und Einstellungsmöglichkeiten, ist aber trotzdem sehr einfach in der Handhabung. Ein interessantes Feature ist der Umgang mit nicht beendeten Jobs, z.B. bei einem Server-Absturz. Diese werden nach einem Restart nochmals ausgeführt. Es geht also nichts verloren. Verteile Prozessierung bedeutet in diesem Fall über die Grenzen der JVM und über die Grenzen von Servern hinweg, solange die «Arbeitstiere» Zugriff auf die gemeinsame Datenbank haben. Im absolut einfachsten Fall gibt es aber nur einen Webservice, dieser fungiert als Schnittstellenserver als auch als Validierungsserver und verwendet eine In-Memory-Datenbank.</p>
+</div>
+<div class="paragraph">
+ <p><strong>ilivalidator Cluster</strong></p>
+</div>
+<div class="paragraph">
+ <p>Was kann man mit der neuen REST-API und deren Umsetzung mit JobRunr machen? Zum Beispiel einen ilivalidator Cluster mit 15 Worker. Dazu reicht eine einfache <code>docker-compose</code>-Konfiguration:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-yaml line-numbers"><code class="language-yaml">version: '3'
+services:
+  frontend:
+    image: sogis/ilivalidator-web-service:2
+    environment:
+      TZ: Europe/Zurich
+    ports:
+      - 8080:8080
+      - 8000:8000
+    volumes:
+      - type: bind
+        source: /tmp/docbase
+        target: /docbase
+      - type: bind
+        source: /tmp/work
+        target: /work
+  worker:
+    image: sogis/ilivalidator-web-service:2
+    deploy:
+      replicas: 15
+    environment:
+      TZ: Europe/Zurich
+      JOBRUNR_DASHBOARD_ENABLED: "false"
+      REST_API_ENABLED: "false"
+      UNPACK_CONFIG_FILES: "false"
+      CLEANER_ENABLED: "false"
+    volumes:
+      - type: bind
+        source: /tmp/docbase
+        target: /docbase
+      - type: bind
+        source: /tmp/work
+        target: /work</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Es wird ein (1) Frontend-Schnittstellen-Service gestartet, welcher die Uploads entgegennimmt. Es wird ein worker-Service mit 15 Replicas gestartet, die als JobRunr-Backgroundserver arbeiten. Beide Services verwenden das gleiche Dockerimage. Beim worker-Service werden einige Funktionalitäten ausgeschaltet, da diese nicht benötigt werden. Zudem ist der worker-Service von aussen nicht erreichbar. Sauberer wäre natürlich, wenn man Ressource-Limiten (RAM, CPU) setzt. Dies ist im Nicht-Swarm-Mode mit der Version 3 für die CPU nicht möglich und darum wird darauf verzichtet. Das sollte für unseren Test egal sein.</p>
+</div>
+<div class="paragraph">
+ <p>Nun benötigt man genügend Server-Ressourcen, d.h. man mietet sich bei Digitalocean einen 40vCPU-Server mit 160GB RAM. Man sollte ihn einfach nicht vergessen zu löschen, da das Teil monatlich mit $1260.00 zu Buche schlägt.</p>
+</div>
+<div class="paragraph">
+ <p>Als Testdaten verwende ich die AV-Daten des Kantons Bern, die ich via <a href="https://geodienste.ch/services/av">geodienste.ch</a> heruntergeladen habe. Es handelt sich um 339 Gemeinden. Ein <a href="https://github.com/edigonzales/ilivalidator-cluster-test/blob/main/sendFiles.java">simples Jbang-Skript</a> lädt mir die Daten via REST-API zum Server hoch. Nun geht die Post ab. Nachfolgend ein Screenshot des JobRunr-Dashboards und eine <code>docker stats</code>-Ausgabe:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2022/07/24/jobrunr01.png" alt="jobrunr01">
+ </div>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2022/07/24/dockerstats01.png" alt="dockerstats01">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Sämtliche 339 Gemeinden konnten innerhalb von circa 17 Minuten geprüft werden. Limitierender Faktor war zu guter Letzt die Gemeinde Bern, welche 8 Minuten benötigt, wobei 2 davon als einzige Gemeinde. Diese sollte also möglichst zu Beginn hochgeladen werden.</p>
+</div>
+<div class="paragraph">
+ <p>Anschliessend versuchte ich 29 Worker zu verwenden, was aber nicht erfolgreich funktionierte. Ein Drittel der Dockercontainer wurden wieder runtergefahren. Der Grund war mir auf die Schnelle nicht klar (Hinweis: Ressourcen setzen!). Eventuell wird unter gewissen Umständen der I/O zum Problem, wenn 30+ Replicas grossen Traffic verursachen.</p>
+</div>
+<div class="paragraph">
+ <p>Im Grunde genommen kann man den ilivalidator-web-service so einfachst beliebig horizontal skalieren. Aus Gründen sollten die Worker nicht auf dem gleichen Server laufen und Ressourcen (<code>limits</code> und <code>reservations</code> oder äquivalente Einstellungen) gesetzt werden.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/ilivalidator/index.html">#ilivalidator</a> 
+      <a href="/tags/jobrunr/index.html">#jobrunr</a> 
+      <a href="/tags/java/index.html">#Java</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

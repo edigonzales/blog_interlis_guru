@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenflüsse mit Gradle #1 | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">Datenflüsse mit Gradle #1</h1>
+  <p class="post-date">2017-01-19</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Datenflüsse sind ja <a href="http://blog.sogeo.services/blog/2016/12/29/kgdi-the-next-generation-2.html">momentan bei uns</a> ein wichtiges Thema. Bereits heute schieben wir tagein tagaus viele Daten umher. Importieren sie und unsere Datenbank, bauen sie um und exportieren sie auch wieder. Und in Zukunft werden Datenflüsse für uns noch zentraler werden. Aus diesem Grund wollen und brauchen wir etwas Generisches und Rock-solides.</p>
+</div>
+<div class="paragraph">
+ <p>Schaut man sich unsere heutigen Anwendungsfälle an, sieht man viele Gemeinsamkeiten:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Herunterladen / Umherkopieren von Dateien (INTERLIS, Shapefiles, CSV)</p>
+  </li>
+  <li>
+   <p>Import der Dateien in die PostgreSQL-Datenbank</p>
+  </li>
+  <li>
+   <p>Umbauen der Daten mit einer SQL-Query in der Datenbank</p>
+  </li>
+  <li>
+   <p>Daten aus - juhee - einer Oracle-Datenbank in unsere PostgreSQL-Datenbank importieren.</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Das heisst, wir brauchen nicht die eierlegende Wollmilchsau, sondern können uns beschränken auf:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>eine geringe Anzahl an zu unterstützenden Datenformaten.</p>
+  </li>
+  <li>
+   <p>einen Datenumbau in der Datenbank (SQL to the rescue).</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Weil wir in Zukunft verschiedene Datenbanken für die verschiedenen Zwecke verwenden wollen, kann der Datenumbau zwar mit SQL in der Quell-Datenbank stattfinden, trotzdem müssen anschliessend die Daten in die Ziel-Datenbank transportiert werden.</p>
+</div>
+<div class="paragraph">
+ <p>An einer höchst konstruktiven Brainstormingsitzung mit <a href="http://eisenhutinformatik.ch/">Claude Eisenhut</a> haben wir über diese ganze generische Datenfluss/-integrationsgeschichte noch weiter räsoniert und versucht solche Prozesse weiter «auseinanderzubeinlen»:</p>
+</div>
+<div class="paragraph">
+ <p>Der ganze Prozess ist ein <em>Job</em>. Ein <em>Job</em> kann aus mehreren <em>Steps</em> bestehen. Ein <em>Step</em> ist z.B. das Herunterladen von Dateien <strong>oder</strong> das Importieren einer Datei in die Datenbank etc. Ziel sollte es sein, möglichst wiederverwendbare <em>Steps</em> zu haben, die man nur noch aneinanderzureihen hat, um eine zuverlässige Datenintegration inkl. Datenumbau zu erhalten. Der AGI-Mitarbeiter muss also nicht mehr das hundertste Individualskript mit <em>php4</em> oder Python schreiben, sondern muss nur noch <em>Steps</em> zusammenstöpseln und die gewünschten Parameter eintragen.</p>
+</div>
+<div class="paragraph">
+ <p>Für den Datenimport bräuchten wir als <em>Steps</em> ein paar robuste 1:1-Transformatoren, wie z.B. CSV in die Datenbank oder INTERLIS in die Datenbank. Für den Datenumbau braucht es einen DB2DB-Step, dem man einfach SQL übergeben kann und anschliessend das Resultat der Query in die Ziel-Datenbank schreibt.</p>
+</div>
+<div class="paragraph">
+ <p>Es war schon Aufbruchstimmung als die Diskussion auf das Thema «Ausführen eines <em>Jobs</em>» kam. Und da fiel das Zauberwort von Claude: «Ihr könnt auch <a href="http://ant.apache.org/"><em>ant</em></a> verwenden.» Ein Build-Tool. Das macht ja genau das, was wir wollen. Es hat (voneinander abhängige) einzelne Schritte, die ausgeführt werden, z.B.:</p>
+</div>
+<div class="olist arabic">
+ <ol class="arabic">
+  <li>
+   <p>Quellcode kompilieren</p>
+  </li>
+  <li>
+   <p>Kompilierte Klassen zu einem Paket/Programm schnüren.</p>
+  </li>
+  <li>
+   <p>Das Programm irgendwo hinkopieren.</p>
+  </li>
+ </ol>
+</div>
+<div class="paragraph">
+ <p>Falls das Kompilieren Fehler wirft, wird das Paketieren und Kopieren gar nicht erst ausgeführt. Analog dazu soll bei uns der Importschritt nicht stattfinden, falls beim Herunterladen der Datei ein Fehler auftaucht ist.</p>
+</div>
+<div class="paragraph">
+ <p>Anstelle von <em>ant</em> habe ich mich zum Ausprobieren aber für <a href="https://gradle.org/">Gradle</a> entschieden. Was bekommt sonst noch «gratis»:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Steps (<em>Tasks</em> in Gradle) können einzeln angestossen werden.</p>
+  </li>
+  <li>
+   <p>Ein Job (<em>Project</em>) - also ein Build - kann auch innerhalb eines <a href="http://www.groovy-lang.org/"><em>Groovy</em></a>-Skript ausgeführt werden und nicht nur auf der Konsole.</p>
+  </li>
+  <li>
+   <p>Eigene <em>Tasks</em> sind einfach selber in <em>Groovy</em> oder Java programmierbar.</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Als kleiner Teaser hier ein Build-Skript, das eine INTERLIS-Datei kopiert und anschliessend mit <a href="https://github.com/claeis/ilivalidator"><code>ilivalidator</code></a> prüft:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">import ch.ehi.basics.settings.Settings
+import org.interlis2.validator.Validator
+import ch.ehi.basics.logging.EhiLogger
+
+buildscript {
+    repositories {
+        mavenCentral()
+        maven {
+            url "http://www.catais.org/maven/repository/release/"
+        }
+    }
+    dependencies {
+        classpath group: 'org.interlis2', name: 'ilivalidator', version: '0.9.0'
+    }
+}
+
+// Copy file
+task copyFile(type: Copy) {
+    from("/Users/stefan/Projekte/agi-data-integrator/data/ch_254900.itf")
+    into("/opt/tmp/")
+}
+
+// Validate INTERLIS file
+task validate(type: IlivalidatorTask, dependsOn: 'copyFile') {
+    fileName = "/opt/tmp/ch_254900.itf"
+}
+
+// Custom Task
+class IlivalidatorTask extends DefaultTask {
+    @Input String fileName
+
+    Boolean success
+
+    @TaskAction
+    def validate() {
+        def settings = new ch.ehi.basics.settings.Settings()
+        settings.setValue(Validator.SETTING_ILIDIRS, Validator.SETTING_DEFAULT_ILIDIRS)
+        success = Validator.runValidation(fileName, settings)
+        if (!success) {
+            throw new GradleException("INTERLIS validation failed.")
+        }
+    }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das Beispiel ist natürlich nicht sonderlich sinnvoll, aber es zeigt ein paar Grundprinzipien ganz gut. Ausführen muss man den Build auf der Konsole mit <code>gradle validate</code>, um das ITF zuerst zu kopieren und anschliessend zu validieren. Will man nur validieren ohne vorgänging zu kopieren, kann man den copy-Task auch ausschliessen: <code>gradle validate -x copyFile</code>.</p>
+</div>
+<div class="paragraph">
+ <p>Falls die INTERLIS-Datei fehlerfrei ist, wird der Build erfolgreich beendet: <code>BUILD SUCCESSFUL</code>. Falls sich Fehler in der INTERLIS-Datei eingeschlichen haben, wird der Build mit <code>BUILD FAILED</code> und weiteren Fehlermeldungen beendet:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2017/01/19/build_failed.png" alt="BUILD FAILED">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die selber geschriebenen <em>Tasks</em> (hier <em>IlivalidatorTask</em>) kann man natürlich noch auf verschiedene Weisen auslagern und so wiederverwenden. So würden dann auch noch ein Zeilen zu Beginn des Skripts wegfallen und es blieben die beiden <em>Tasks</em> übrig (7 Zeilen).</p>
+</div>
+<div class="paragraph">
+ <p>Das Ganze ist momentan noch nicht mehr als eine Spielerei. Ob weitere unserer Anforderungen so einfach abgedeckt werden können, muss sich noch zeigen.</p>
+</div>
+<div class="paragraph">
+ <p>Stay tuned for more gradle data integration magic.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/kgdi/index.html">#KGDI</a> 
+      <a href="/tags/gdi/index.html">#GDI</a> 
+      <a href="/tags/gradle/index.html">#Gradle</a> 
+      <a href="/tags/groovy/index.html">#Groovy</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/datenintegration/index.html">#Datenintegration</a> 
+      <a href="/tags/know-your-gdi/index.html">#know your gdi</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KGDI - The next generation #1 | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">KGDI - The next generation #1</h1>
+  <p class="post-date">2016-12-24</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p><a href="https://www.so.ch/verwaltung/bau-und-justizdepartement/amt-fuer-geoinformation/geoportal/">Unsere</a> Geodateninfrastruktur ist circa 16-jährig. So weit, so gut. Das heisst aber auch, dass viele der Komponenten und Prozesse ebenfalls etliche Jahre auf dem Buckel haben. Zu viele Jahre. Die Bedürfnisse und Anforderungen an eine GDI haben sich in diesen 16 Jahren stark verändert. Ein WebGIS-Client sieht heute anders aus und hat andere Funktionen und die Leute sind es sich gewohnt mit solchen exotischen Tools umzugehen. Auch die GIS-Kenntnisse in den Dienststellen ausserhalb einer GIS-Fachstelle sind gewachsen. Und zu guter Letzt darf man langsam zur Einsicht kommen, dass viele Herausforderungen in einer GDI nichts mit «GIS» zu tun haben, sondern pure IT ist und dementsprechend nicht durch den GIS-Spezialisten/-Informatiker/-Projektleiter (whatever…​) gelöst werden müssen.</p>
+</div>
+<div class="paragraph">
+ <p>Wenn im Kontext der GDI der <a href="https://www.so.ch/verwaltung/bau-und-justizdepartement/amt-fuer-geoinformation/lv95/">Bezugsrahmenwechsel</a> etwas gebracht hat, dann die Einsicht, dass sich in diesen 16 Jahren sehr viel angesammelt. Bei dieser Ansammlung von selbst geschriebener Software, Schnittstellen, Daten etc. fehlt uns oft die Übersicht. Wer braucht noch was? Warum liegt diese Datei hier? Bei vielen eingesetzten Tools, Skripts und dergleichen darf oder muss man getrost sagen: «End of Life».</p>
+</div>
+<div class="paragraph">
+ <p>Während dieser GIS-Pionierzeit endeten viele Entwicklungen (gefühlt einmal mit jeder Programmiersprache, die es gibt) als Individualkomponente. Das Rad wurde immer und immer wieder neu erfunden. Das macht als Entwickler natürlich Spass, ist aber für den Betrieb so ziemlich unangenehm. Oder wenn für den Bezugsrahmenwechsel jede dieser Individualkomponente geprüft und allenfalls angepasst werden muss. Zudem müssen mit diesem Approach immer mehr Ressourcen in die Aufrechterhaltung des Betriebes gesteckt werden. Interessanterweise wurde auch nie irgendetwas abgekündigt. Es läuft und läuft und läuft. Und es kam/kommt immer mehr.</p>
+</div>
+<div class="paragraph">
+ <p>Mit ein paar kleinen kosmetischen Anpassungen kommt man da nicht mehr raus. Das «Übel» muss an der Wurzel gepackt werden. Aus diesem Grund haben wir das Projekt SO!GIS 2.0 gestartet.</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2016/12/24/sogis_next_generation.png" alt="SO!GIS The Next Generation">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Es hat unter anderem zum Ziel:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Reduktion der Anzahl und der Heterogenität der GDI-Komponenten</p>
+  </li>
+  <li>
+   <p>Erneuerung der veralteten GDI-Komponenten</p>
+  </li>
+  <li>
+   <p>Schaffung der Prozesse zur nachhaltigen Weiterentwicklung der GDI</p>
+  </li>
+  <li>
+   <p>Definition der konzeptionellen Systemarchitektur für die anschliessenden Umsetzungsprojekte</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Einige Fragestellungen werden bereits kräftig bearbeitet oder aber sind zumindest gedanklich ziemlich gediehen. Ein paar Kernideen werden in loser Folge hier beschrieben.</p>
+</div>
+<div class="paragraph">
+ <p>Ein grosses Thema, das uns absolut beschäftigt, kann man in drei Wörtern zusammenfassen: <strong>«Know your GDI»</strong>. Uns ist zwar seit geraumer Zeit bekannt, dass wir die GDI eben nicht genau kennen, aber das Maximum der Unkenntnis wurde - wie erwähnt - beim Bezugsrahmenwechsel erreicht.</p>
+</div>
+<div class="paragraph">
+ <p>Da liegen auf einem Server ein paar Dutzend MapServer-Mapfiles herum aber niemand weiss, ob es die noch braucht und falls ja, für was genau. Oder der gern gesehene Klassiker: «Wie schreibt jetzt die Fremdapplikation in unserer Datenbank?». Bis heute haben wir das nicht herausgefunden. Fairerweise muss man dazu sagen, dass der Softwarehersteller der Fremdapplikation auch nicht mehr weiss, wie seine Software in unsere Datenbank schreibt…​ WMS-/WFS-Dienste gibt es en masse. Weil wir aber nicht wissen, wer die intern noch braucht, können wir die massig vorhandenen Redundanzen nicht abbauen. Das zieht dann Fäden: Tabellen und Views, die in den Mapfiles referenziert werden, können auch nicht bearbeitet oder gelöscht werden, weil irgend eine asbach-uralt Software diesen bestimmten WMS-Layer verwendet. Individualkomponente lässt grüssen.</p>
+</div>
+<div class="paragraph">
+ <p>Im Rahmen des Ablösungsprojektes unseres WebGIS-Clients (inkl. Backend) haben wir ein Metamodell entwickelt:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2016/12/24/metamodell.jpg" alt="Metamodell">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Aus dem Teilmodell <em>GDI-Knoten</em> wird es eine Implementierung in Form einer Webanwendung geben. In dieser Webanwendung wird man Tabellen, Views, Dateien, Dienste etc. erfassen müssen. Einerseits damit sie überhaupt z.B im WMS-Dienst erscheinen und andererseits damit wir wissen wie/was/wo verwendet wird. Kurz zusammengefasst: Was im Metamodell nicht registriert wird, existiert nicht in unserer GDI (und kann gelöscht werden). Detailliertere Informationen gibt es hoffentlich an der nächsten <a href="https://fossgis-konferenz.de/2017">FOSSGIS-Konferenz</a>. Oliver Jeker (als eigentlicher Vater des Metamodelles) hat einen Abstract eingereicht.</p>
+</div>
+<div class="paragraph">
+ <p>Das Metamodell ist also ein erster, unverzichtbarer Schritt, um die GDI zu kennen und zu beherrschen.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/kgdi/index.html">#KGDI</a> 
+      <a href="/tags/gdi/index.html">#GDI</a> 
+      <a href="/tags/metamodell/index.html">#Metamodell</a> 
+      <a href="/tags/know-your-gdi/index.html">#know your gdi</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

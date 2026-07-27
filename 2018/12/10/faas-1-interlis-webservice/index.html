@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Function as a Service #1 - Der kleinstmögliche INTERLIS-Webservice | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">Function as a Service #1 - Der kleinstmögliche INTERLIS-Webservice</h1>
+  <p class="post-date">2018-12-10</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Lange Zeit hatte ich überhaupt keinen Plan was genau eigentlich Serverless und/oder Function as as Service (FaaS) genau bringen soll. Serverless ist vielleicht auch ein doofer Begriff, da ja trotzdem irgendwo Server laufen müssen. Nur, dass ich mich genau nicht um Server kümmern muss, sondern ich sie als gegeben betrachten kann. FaaS deutet es dann besser an: Es geht um die Funktion. Also um die eigentliche Businesslogik. Zu guter Letzt heisst das für mich, dass ich mich nur noch darum kümmern brauche. Nicht mehr um (virtualiserte) Server, nicht mehr um Webserver in der meine Anwendung läuft, sondern nur noch um die reine Businesslogik. Was auch das Deployment vereinfachen kann.</p>
+</div>
+<div class="paragraph">
+ <p>Hat man das so halbwegs geschnallt (hoffe ich wenigstens), sucht man sich natürlich Aufgaben, die damit gelöst werden könnten. Interessanterweise gibt es tatsächlich einiges, das man so relativ elegant umsetzen kann. Ein kleines Beispiel ist ein INTERLIS-Webservice mit <a href="https://github.com/claeis/ilivalidator"><code>ilivalidator</code></a>. Momentan stellen wir für die Büros, welche die Nutzungsplanung für uns digitalisieren, einen <a href="https://github.com/sogis/ilivalidator-web-service">Webservice</a> auf Basis von <a href="https://spring.io/projects/spring-boot">Spring Boot</a> zur Verfügung. Die Anwendung wird gedockert und läuft zukünftig in der OpenShift-Umgebung des Kantons. Das Verhältnis zwischen eigentlicher Businesslogik und dem Rest ist krass: Die Prüfung der INTERLIS-Transferdatei sind bloss ein paar Zeilen Code, alles andere das x-fache.</p>
+</div>
+<div class="paragraph">
+ <p>Der Ablauf der Prüfung ist sehr einfach:</p>
+</div>
+<div class="olist arabic">
+ <ol class="arabic">
+  <li>
+   <p>Benutzer lädt die INTERLIS-Transferdatei hoch.</p>
+  </li>
+  <li>
+   <p>Die Datei wird lokal gespeichert.</p>
+  </li>
+  <li>
+   <p><code>ilivalidator</code> prüft die Datei und speichert das Logfile.</p>
+  </li>
+  <li>
+   <p>Das Logfile wird an den Benutzer zurückgesendet.</p>
+  </li>
+ </ol>
+</div>
+<div class="paragraph">
+ <p>Sowohl <a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html">Amazon</a>, wie auch <a href="https://cloud.google.com/functions/">Google</a> und <a href="https://azure.microsoft.com/en-us/services/functions/">Microsoft</a> bieten auf ihren Plattformen FaaS an. Google ist raus, weil sie zur Zeit kein Java unterstützen. Amazon ist wohl am ältesten resp. erfahrensten, ist mir aber sogar noch unsympathischer als Microsoft…​ Ausschlaggebend war aber, dass ich auf die Schnelle besser verstanden habe, wie man Dateien hochladen kann. Das scheint nicht ganz so der Fokus dieser FaaS-Implementierungen zu sein. Oder aber es wird davon ausgegangen, dass die Daten in einen S3-Bucket (AWS) oder Blob-Storage (Azure?) hochgeladen werden und die Funktion dann durch den Upload getriggert wird. Das schien mir zum Ausprobieren dann doch arg kompliziert, auch wenn es vielleicht die nachhaltigere Variante wäre. Oracle hat mit <a href="https://github.com/fnproject">Fn Project</a> auch was am Start aber noch nicht live verfügbar, daher viel auch das weg. Bei Fn Project wird stark auf Docker gesetzt, was beim Entwicklen zur einer Docker-Image-Orgie ausartet. Die Fehlersuche dünkt mich so auch schwieriger, weil alles nur einem Container läuft.</p>
+</div>
+<div class="paragraph">
+ <p>Als erstes habe ich mir mit <a href="https://www.vagrantup.com/">Vagrant</a> eine <a href="https://github.com/edigonzales/azure-functions-test/blob/master/Vagrantfile">virtuelle Maschine</a> mit all den <a href="https://docs.microsoft.com/en-us/azure/azure-functions/functions-create-first-java-maven">benötigten lokalen Azure-Tools</a> gebastelt. Die lokale Entwicklungsumgebung von Azure hört auf dem Port 7071, d.h. man darf die Portweiterleitung für die virtuelle Maschine nicht vergessen. Läuft alles einwandfrei, kann die erste Java-Funktion entwickelt werden. Java für Azure Functions ist immer noch im sogenannten «Preview»-Status, d.h. im Gegensatz zu anderen Sprachen ist die funktionale Unterstützung eher bescheiden.</p>
+</div>
+<div class="paragraph">
+ <p>Mit <a href="https://maven.apache.org/">Maven</a> kann man sich ein Beispielprojekt erstellen lassen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">mvn archetype:generate -DarchetypeGroupId=com.microsoft.azure -DarchetypeArtifactId=azure-functions-archetype</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wenn nach der Region gefragt wird, wo die Funktion rattern soll, muss man auf Anhieb die richtige wählen. So wie ich es verstanden habe, kann man das nachträglich nicht mehr so einfach ändern. In der IDE der Wahl importiert man anschliessend das Maven-Projekt. Im einfachsten Fall schreibt man wirklich nur eine einzige Funktion. Der INTERLIS-Webservice sieht so aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">public class Function {
+    /**
+     * This function listens at endpoint "/api/validate". Invoke it using "curl" command in bash:
+     * _ curl --request POST --header "Content-Type:application/octet-stream" --data-binary @ch_254900.itf http://localhost:7071/api/validate&amp;code={your function key}
+     * Function Key is not needed when running locally, to invoke HttpTrigger deployed to Azure, see here(https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-http-webhook#authorization-keys) on how to get function key for your app.
+     */
+    @FunctionName("validate")
+    public String run(
+            @HttpTrigger(name = "req", methods = {HttpMethod.POST}, authLevel = AuthorizationLevel.FUNCTION, dataType="binary") HttpRequestMessage&lt;Byte[]&gt; req,
+            final ExecutionContext context) {
+
+        System.setProperty("user.home", "/tmp");
+
+        try {
+            byte[] byteFile = ArrayUtils.toPrimitive(req.getBody());
+            File uploadedFile = File.createTempFile("upload", ".interlis");
+            FileUtils.writeByteArrayToFile(uploadedFile, byteFile);
+
+            String logFileName = uploadedFile.getAbsolutePath() + ".log";
+
+            Settings settings = new Settings();
+            settings.setValue(Validator.SETTING_ILIDIRS, Validator.SETTING_DEFAULT_ILIDIRS);
+            settings.setValue(Validator.SETTING_LOGFILE, logFileName);
+
+            Validator.runValidation(uploadedFile.getAbsolutePath(), settings);
+
+            String logFileContent = new String(Files.readAllBytes(Paths.get(logFileName)));
+            return logFileContent;
+        } catch (Exception e) {
+            e.printStackTrace();
+            context.getLogger().info(e.getMessage());
+            return e.getMessage();
+        }
+    }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p><strong>Zeile 7:</strong> Mit dieser Annotation wird Name der Funktion, wie sie von Aussen aufrufbar ist, definiert.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeile 9:</strong> Mit <code>HttpTrigger</code> wird bestimmt, dass die Funktion durch einen HTTP-Aufruf getriggert wird. Es stehen noch andere Trigger zur <a href="https://docs.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings#supported-bindings">Verfügung</a>, z.B. eben Blobstorage oder Timer (was dann etwas wie einem Cronjob entspräche). <code>authLevel</code> definiert wie ich mich authorisieren muss. <code>AuthorizationLevel.FUNCTION</code> bedeutet, dass ich mich mit einem Token (aka «Function key») authorisieren muss, der an den Funktionsaufruf als GET-Parameter angehängt wird. <code>HttpRequestMessage&lt;Byte[]&gt; req</code> definiert die Input Bindings. In meinem Fall erwarte ich ein Byte-Array, weil ich eine Datei hochladen will. Hier wird es mit Java schon mal knifflig. Irgendwie ist hier noch nicht alles so wie es sein sollte oder wie ich es möchte. Einerseits sind noch spezifische Java-Bugs vorhanden und andererseits ist mir nicht ganz klar, warum man nicht Multipart-File-Uploads unterstützt. Vielleicht es es nur noch nicht umgesetzt oder aber man will es nicht unterstützen.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeile 12:</strong> <code>ilivalidator</code> resp. der INTERLIS-Compiler versucht einen lokalen Cache der benötigten Modelle im User-Home-Verzeichnis anzulegen. In der lokalen Entwicklungsumgebung hat das auch wunderbar funktioniert. War die Funktion aber auf Azure deployed, kam eine Fehlermeldung, dass das Verzeichnis nicht angelegt werden könne. Lustigerweise zeigt <code>"user.home"</code> auf Azure auf das <code>C:\</code>-Laufwerk. Workaround ist das Verändern des Properties. Ganz <a href="https://github.com/claeis/ili2c/blob/b7d6ed2ab3ace4a4c4f1a980cf831ae6fd53ea29/src/ch/interlis/ilirepository/impl/RepositoryAccess.java#L70">neu</a> kann man im INTERLIS-Compiler (unreleased, resp. nur Snapshots) das Cache-Verzeichnis via ENV-Variable setzen.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeile 15 - 17:</strong> Das Speichern des Request-Bodies in einer Datei hat mich einiges an Zeit gekostet. Probleme machten natürlich wieder einmal die Umlaute. So scheint es jedenfalls zu funktionieren. Mit einem Multipart-File-Upload hat das nie solche Probleme gemacht.</p>
+</div>
+<div class="paragraph">
+ <p>Der Rest ist altbekannt und nicht Azure-relevant.</p>
+</div>
+<div class="paragraph">
+ <p>Lokal builden und starten kann ich die Funktion mit folgendem Befehl:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">mvn clean package &amp;&amp; mvn azure-functions:run</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Mit <code>curl</code> kann ich die Funktion testen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">curl --request POST --header "Content-Type:application/octet-stream" --data-binary @ch_254900.itf http://localhost:7071/api/validate</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Einen ordinären Mulitpart-Form-File-Upload würde ich mit <code>-F file=@ch_254900.itf</code> anstelle von <code>--data-binary @ch_254900.itf</code> machen. Wenn ich das - auch mit korrektem Header - probiere, schaffe ich das Parsen den Request-Bodies nicht und die Umlaute funktionieren auch nicht. Vielleicht geht das schon, wenn man in dieser Thematik versierter ist.</p>
+</div>
+<div class="paragraph">
+ <p>Das Resultat des <code>curl</code>-Aufrufes ist der Inhalt der ilivalidator-Logdatei.</p>
+</div>
+<div class="paragraph">
+ <p>Wenn ich die Funktion nun auf Azure deployen will, muss ich mich zuerst auf der Konsole mit <code>az login</code> einloggen. Komischerweise öffnet sich ein Browser, wo man anschliessend die Credentials eintippen muss. Ich gehe davon, dass das auch ohne GUI geht. Deployen geht mit Maven:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">mvn azure-functions:deploy</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Beim allerersten Mal dauert das relativ lange, weil komplett alles angelegt werden muss. Redeployments gehen viel schneller. Wenn die Funktion mit einem Function key (den man im Azure Web-Portal findet) geschützt ist, sieht der Aufruf so aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">curl --request POST --header "Content-Type:application/octet-stream" --data-binary @ch_254900.itf https://ilivalidator-functions-20181205142252080.azurewebsites.net/api/validate?code=&lt;my function key&gt;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das Schöne an den Azure Functions ist, dass man nur <a href="https://azure.microsoft.com/en-us/pricing/details/functions/">bezahlt</a> wenn sie wirklich aufgerufen werden. Man zahlt etwas pro Aufruf und für die Ausführungsdauer. Es gibt auch einen «Free Grant» pro Monat, der gemäss unserer Benutzerstatistik völlig ausreichen würde. Hier sieht man bereits einen Vorteil von FaaS.</p>
+</div>
+<div class="paragraph">
+ <p>Wo Licht ist, ist auch Schatten:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Man kann niemandem zumuten, dass man mit <code>curl</code> die Daten hochladen muss. Es fehlt ein einfaches GUI resp. eine einfache Webseite zum Hochladen der Dateien. Vielleicht kann man die Webseite sogar in einem Storage auf Azure hosten, dann wäre man wieder fein raus.</p>
+  </li>
+  <li>
+   <p>Es gibt sowohl Limits was die <a href="https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-http-webhook#trigger---limits">Uploadgrösse wie auch die Ausführungszeit</a> betrifft. Dauert die Ausführung länger oder will man grössere Dateien hochladen, muss man andere Wege mit Azure finden.</p>
+  </li>
+  <li>
+   <p>Performance ist auf den ersten Blick so lala. <a href="https://www.azurefromthetrenches.com/azure-functions-vs-aws-lambda-scaling-face-off/">Vergleiche</a> mit AWS Lambda zeigen, dass da tatsächlich noch Aufholbedarf ist. Wie matchentscheidend das ist, kommt natürlich auf den Use Case an.</p>
+  </li>
+ </ul>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/azure/index.html">#Azure</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/faas/index.html">#FaaS</a> 
+      <a href="/tags/serverless/index.html">#Serverless</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

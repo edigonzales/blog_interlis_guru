@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring Boot - Durch dick und dünn, von dünn zu dick | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">Spring Boot - Durch dick und dünn, von dünn zu dick</h1>
+  <p class="post-date">2026-05-15</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Wir sind momentan daran einen Piloten für den zukünftigen, standardisierten AV-Webservice umzusetzen. Das wird sowas ähnliches wie der ÖREB-DATA-Extract. D.h. es gibt einen XML-Auszug und einen PDF-Auszug, der sich direkt und vollständig aus der XML-Datei ableiten lässt. Der AV-Webservice liefert Information aus der amtlichen Vermessung <em>pro</em> Grundstück (und nicht ganze Gemeinden). Wie beim ÖREB-Kataster lassen wir den Service durch eine externe Firma entwickeln. Von uns kommt «nur» noch die Bibliothek, die für die Umwandlung der XML-Datei in die PDF-Datei verantwortlich ist. Das machen wir state-of-the-art mit <a href="/2018/12/31/xslt-xslfo-2-pdf4oereb/">XSLT und XSL-FO</a>.</p>
+</div>
+<div class="paragraph">
+ <p>Wir haben abgemacht, dass zuerst der Webservice mit XML-only-Output entwickelt wird und ich anschliessend die PDF-Umwandlung mache. Der hauptsächliche Grund dafür ist, dass ich mir so viele verschiedene XML-Beispiele einfach generieren lassen kann. Die Anwendung wird mit <a href="https://spring.io/projects/spring-boot">Spring Boot</a> entwickelt. Was das Ganze interessant macht, ist unsere unterschiedlich Ansicht, wie man die Spring Boot Anwendung publiziert. Ich bin der Meinung, dass man die Fat Jar Datei publiziert. In dieser Jar-Datei ist die gesamte Anwendung verpackt: Business-Logik, Spring Boot Framework und Applikationsserver (z.B. Apache Tomcat). Der Lieferant publiziert aber lieber nur die reine (von ihm programmierte) Business-Logik in einer <a href="https://jars.umleditor.org/ch/ehi/avwebservice/av-web-service/1.0.0-SNAPSHOT/">Thin Jar Datei</a>. Im Gegensatz zur circa 50 MB grossen Fat Jar Datei, ist diese nur 132 KB gross. Im Kern mag ich diesen Thin Jar Ansatz enorm und finde ihn super sexy: Wenn man an die grossen und umfassenden JavaEE-/JakartaEE-Anwendungsserver denkt, ist dieser Ansatz ziemlich genial. Weil diese Anwendungsserver als Runtime bereits sehr viel bieten (Datenbank-Kommunikation, verschiedene Frontend-Möglichkeiten, …​), bleibt am Schluss wirklich nur ein kleiner Artefakt übrig, den man publizieren und auch deployen muss. Das ist sogar in Zeiten von Docker noch sehr aktuell. Kleinere, sich veränderte Artefakte, bedeuten schnellere Deployments etc. Nun ist es aber m.E. in Spring Boot so, dass man genau diesen Ansatz <em>nicht</em> verfolgt hat, als man Spring Boot «erfunden» hat. Man wollte eine sich selbst genügende Jar-Datei mit allen Abhängigkeiten inkl. Applikationsserver.</p>
+</div>
+<div class="paragraph">
+ <p>Mein Problem war nun, dass ich aus dieser Thin Jar Datei irgendwie eine lauffähige Spring Boot Anwendung machen musste, damit ich mit ihr meine XML-Beispiele für die PDF-Konversion herstellen konnte. Dieses Unterfangen stellte sich als sehr einfach mit <a href="https://www.jbang.dev/">JBang</a> heraus. Ich muss nur eine einzige Klasse erstellen und die Thin Jar als Abhängigkeit definieren und schon funktionierte es:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">///usr/bin/env jbang "$0" "$@" ; exit $?
+//JAVA 21
+//REPOS central
+//REPOS guru=https://jars.interlis.guru/snapshots
+//REPOS umleditor=https://jars.umleditor.org/
+//REPOS interlis=https://jars.interlis.ch/
+//DEPS ch.ehi.avwebservice:av-web-service:1.0.0-SNAPSHOT
+
+import org.springframework.boot.SpringApplication;
+
+public class avws {
+    public static void main(String[] args) throws Exception {
+        String mainClass = System.getProperty(
+            "mainClass",
+            "ch.ehi.av.webservice.Application"
+        );
+
+        SpringApplication.run(Class.forName(mainClass), args);
+    }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das funktioniert, weil die <a href="https://jars.umleditor.org/ch/ehi/avwebservice/av-web-service/1.0.0-SNAPSHOT/av-web-service-1.0.0-20260513.112449-30.pom">pom.xml-Datei</a> des AV-Webservices vollständig alle Dependencies auflistet (inkl. Spring Boot) und JBang für das Dependency Management <a href="https://maven.apache.org/">Maven</a> verwendet.</p>
+</div>
+<div class="paragraph">
+ <p>Die Spring Boot Anwendung lässt sich wie folgt starten:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">jbang run avws.java --server.port=8080 \
+  --spring.datasource.url=jdbc:postgresql://localhost:54321/edit \
+  --spring.datasource.username=ddluser \
+  --spring.datasource.password=ddluser \
+  --spring.datasource.driver-class-name=org.postgresql.Driver \
+  --logging.level.ch.ehi.av.webservice=DEBUG \
+  --logging.level.org.springframework=INFO \
+  --logging.level.org.springframework.jdbc.core.JdbcTemplate=DEBUG \
+  --avws.dbschema=stage \
+  --avws.tmpdir=/tmp \
+  --avws.cadastreAuthorityUrl=https://agi.so.ch \
+  --avws.webAppUrl="https://geo.so.ch/map/?oereb_egrid=" \
+  --avws.subUnitOfLandRegisterDesignation=GB-Gemeinde \
+  --avws.planForMainPage="https://geodienste.ch/db/av_situationsplan_0/deu?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;FORMAT=image%2Fpng&amp;TRANSPARENT=true&amp;LAYERS=daten&amp;STYLES=&amp;SRS=EPSG%3A2056&amp;CRS=EPSG%3A2056&amp;TILED=false&amp;MAP_RESOLUTION=100&amp;DPI=96&amp;OPACITIES=255&amp;t=675&amp;WIDTH=1920&amp;HEIGHT=710&amp;BBOX=2607051.2375,1228517.0374999999,2608067.2375,1228892.7458333333" \
+  --avws.planForLandDescription="https://geodienste.ch/db/av_situationsplan_0/deu?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;FORMAT=image%2Fpng&amp;TRANSPARENT=true&amp;LAYERS=daten&amp;STYLES=&amp;SRS=EPSG%3A2056&amp;CRS=EPSG%3A2056&amp;TILED=false&amp;MAP_RESOLUTION=100&amp;DPI=96&amp;OPACITIES=255&amp;t=675&amp;WIDTH=1920&amp;HEIGHT=710&amp;BBOX=2607051.2375,1228517.0374999999,2608067.2375,1228892.7458333333" \
+  --avws.planForProjectedObjects="https://geodienste.ch/db/av_situationsplan_0/deu?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;FORMAT=image%2Fpng&amp;TRANSPARENT=true&amp;LAYERS=daten&amp;STYLES=&amp;SRS=EPSG%3A2056&amp;CRS=EPSG%3A2056&amp;TILED=false&amp;MAP_RESOLUTION=100&amp;DPI=96&amp;OPACITIES=255&amp;t=675&amp;WIDTH=1920&amp;HEIGHT=710&amp;BBOX=2607051.2375,1228517.0374999999,2608067.2375,1228892.7458333333"</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Letzten Endes läuft das Teil bei uns in einem Dockercontainer und da wollte ich nicht zwingend noch JBang als Abhängigkeit drin haben. D.h. ich muss aus der Thin Jar Datei eine lauffähige Fat Jar Spring Boot Anwendung machen. JBang kennt einen <code>export</code>-Befehl mit verschiedenen Optionen, z.B. <code>fatjar</code>. Folgender Befehl macht aus meiner JBang-Anwendung mit 20 Zeilen eine fixfertige Spring Boot App:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">jbang export fatjar --output avws-all.jar avws.java</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Einen kleinen Nachteil hat diese Fat Jar Datei. Intern ist sie nicht «gelayered». Spring Boot macht beim Herstellen der Fat Jar verschiedene Layer damit beim Herstellen des Dockerimages besser gecached werden kann und nicht immer die ganzen circa 50MB neu kopiert etc. werden müssen (siehe oben).</p>
+</div>
+<div class="paragraph">
+ <p>Nachdem ich meine <a href="https://github.com/edigonzales/pdf4av">pdf4av-Library</a> erstmalig <a href="https://jars.interlis.guru/snapshots/ch/so/agi/pdf4av">publiziert</a> habe, konnte sie in den AV-Webservice als Abhängigkeit integriert werden. Im <a href="https://github.com/claeis/av-web-service/blob/e33f9ac10710775a4ea3a31334bde0588d9e33a6/build.gradle#L70">build.gradle</a> des AV-Webservices ist die Abhängigkeit mit der Version <code>0.0.1+</code> definiert. Das führt leider zum Problem, dass JBang diese beim Exportieren nicht findet. Diese Plus-Syntax scheint etwas von Gradle zu sein, das Maven nicht versteht. Aber - Alhamdulillah - hat JBang auch für das eine Lösung: Man kann Dependencies überschreiben:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">jbang export fatjar --repos "https://jars.interlis.guru/" --deps "ch.so.agi:pdf4av:0.0.1-SNAPSHOT" --output avws-all.jar avws.java</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>JBang kennt nicht nur einen <code>fatjar</code>-Export, sondern kann auch ein Gradle Build-Skript erstellen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">jbang export gradle --group ch.so.agi --artifact av-web-service --version 0.0.1-SNAPSHOT --repos https://jars.interlis.guru --deps ch.so.agi:pdf4av:0.0.1-SNAPSHOT avws.java</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wenn wir ein Gradle-Projekt haben, haben wir noch mehr Möglichkeiten einzugreifen und auch die Möglichtkeit eine layered Fat Jar Datei zu erstellen. Das von JBang erstellte build.gradle-File ist jedoch nicht ganz perfekt, z.B. fehlt das Spring Boot Plugin:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">plugins {
+    id 'java'
+    id 'application'
+    id 'org.springframework.boot' version '3.5.9'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = uri('https://jars.interlis.guru/')
+    }
+    maven {
+        url = uri('https://jars.umleditor.org/')
+    }
+    maven {
+        url = uri('https://jars.interlis.ch/')
+    }
+    mavenLocal()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+dependencies {
+    implementation platform('org.springframework.boot:spring-boot-dependencies:3.5.9')
+    implementation('ch.ehi.avwebservice:av-web-service:1.0.0-SNAPSHOT') {
+        exclude group: 'ch.so.agi', module: 'pdf4av'
+    }
+    implementation 'ch.so.agi:pdf4av:0.0.1-SNAPSHOT'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+}
+
+application {
+    mainClass = 'avws'
+    applicationDefaultJvmArgs = []
+}
+
+compileJava {
+    options.compilerArgs += ['-g', '-parameters']
+}
+
+tasks.named('bootJar') {
+    mainClass = 'avws'
+}
+
+tasks.named('jar') {
+    enabled = false
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Weil ein einfacher Client nur mehr oder weniger einen guten Prompt entfernt ist, habe ich mit <a href="https://www.kimi.com/ai-models/kimi-k2-6">Kimi-2.6</a> und <a href="https://opencode.ai/">OpenCode</a> (via <a href="https://www.infomaniak.com/de/hosting/ai-services">Infomaniak</a>) ein kleines Frontend gemäss Ideen der Grundstückinformations-Arbeitsgruppe machen lassen. Damit ich diese JavaScript-Anwendung nicht noch separat deployen muss, dachte ich mir: Warum kopiere ich diese nicht in die Spring Boot Applikation als statische Ressource?</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">tasks.register('buildFrontend', Exec) {
+    workingDir = file('frontend')
+    commandLine 'npm', 'run', 'build'
+}
+
+tasks.register('copyFrontend', Copy) {
+    dependsOn 'buildFrontend'
+
+    from 'frontend/dist'
+    into layout.buildDirectory.dir('resources/main/static/app')
+}
+
+tasks.named('processResources') {
+    dependsOn 'copyFrontend'
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Damit sich Spring Boot und das Frontend nicht in die Quere kommen, müssen wir a) das Frontend in einen Pfad kopieren, wo wir garantiert keinen gleichnamigen Kontroller haben und b) dies auch noch im Code definieren:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">import org.springframework.boot.SpringApplication;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+public class avws {
+    public static void main(String[] args) throws Exception {
+        String mainClass = System.getProperty(
+                "mainClass",
+                "ch.ehi.av.webservice.Application"
+        );
+
+        SpringApplication.run(
+                new Class&lt;?&gt;[] {
+                        Class.forName(mainClass),
+                        SpaConfig.class
+                },
+                args
+        );
+    }
+
+    @Configuration
+    static class SpaConfig {
+
+        @Controller
+        static class SpaForwardController {
+
+            @GetMapping({
+                    "/app",
+                    "/app/"
+            })
+            public String appRoot() {
+                return "forward:/app/index.html";
+            }
+
+            @GetMapping({
+                    "/app/{path:^(?!assets$|config$|favicon\\.ico$|vite\\.svg$)[^\\.]*$}",
+                    "/app/{path:^(?!assets$|config$)[^\\.]*$}/**"
+            })
+            public String appRoute() {
+                return "forward:/app/index.html";
+            }
+        }
+    }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Zusätzlich muss man (leider) dem Frontend noch mitteilen, dass es hinter einem Pfad installiert wurde, indem man in vite.config.ts die Base-Url definiert:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-javascript line-numbers"><code class="language-javascript">import { defineConfig } from 'vite';
+
+export default defineConfig({
+  base: "/app/",
+  define: {
+    'import.meta.env.VITE_MOCK_XML_BASE_PATH': JSON.stringify('/mock-data'),
+  },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    include: ['src/**/*.test.ts'],
+    setupFiles: ['src/test/setup.ts'],
+  },
+});</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Voilà: Ich kann mir mit <code>./gradlew build</code> eine «all inklusive» Jar-Datei erstellen inkl. AV-Webservice <em>und</em> Frontend. Gestartet wird mit <code>java -jar avws.jar &lt;viele Optionen&gt;</code>:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2026/05/15/frontend01.png" alt="Frontend">
+ </div>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2026/05/15/frontend02.png" alt="Frontend">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Links:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p><a href="https://avws.sogeo.services/getegrid/?EN=2588160,1226285.3873989827&amp;GEOMETRY=true" class="bare">https://avws.sogeo.services/getegrid/?EN=2588160,1226285.3873989827&amp;GEOMETRY=true</a></p>
+  </li>
+  <li>
+   <p><a href="https://avws.sogeo.services/extract/xml/?EGRID=CH994641443597&amp;GEOMETRY=true&amp;LANG=de" class="bare">https://avws.sogeo.services/extract/xml/?EGRID=CH994641443597&amp;GEOMETRY=true&amp;LANG=de</a></p>
+  </li>
+  <li>
+   <p><a href="https://avws.sogeo.services/app" class="bare">https://avws.sogeo.services/app</a></p>
+  </li>
+ </ul>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/spring-boot/index.html">#spring boot</a> 
+      <a href="/tags/java/index.html">#java</a> 
+      <a href="/tags/jar/index.html">#jar</a> 
+      <a href="/tags/jbang/index.html">#jbang</a> 
+      <a href="/tags/grundstueckinformation/index.html">#grundstückinformation</a> 
+      <a href="/tags/grundstuecksinformation/index.html">#grundstücksinformation</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

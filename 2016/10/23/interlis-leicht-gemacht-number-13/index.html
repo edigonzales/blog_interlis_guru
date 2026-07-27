@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interlis leicht gemacht #13 | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">Interlis leicht gemacht #13</h1>
+  <p class="post-date">2016-10-23</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Von den letzten Wochen sind mir zwei frustrierende INTERLIS-Erlebnisse in Erinnerung geblieben. Nicht wegen INTERLIS selbst, nicht wegen der investierten Zeit, sondern viel mehr wegen der mangelnden Datenhygienie resp. der mangelnde technischen Datenqualität. INTERLIS = gute Datenqualität. Stimmt so nicht. Und das ist dann doch erstaunlich nach über 20 Jahren INTERLIS…​</p>
+</div>
+<div class="paragraph">
+ <p>Wenn man versucht mit <a href="http://www.eisenhutinformatik.ch/interlis/ili2pg/"><code>ili2pg</code></a> diese Daten in die Datenbank zu importieren, kommt es zu Fehlermeldungen. Schlimmstenfalls gibt es eine <code>java.lang.NullPointException</code>, was so nicht wirklich aussagekräftig ist und definitiv nicht der Weisheit letzter Schluss ist. Das Verhalten der Software in diesen Situationen resp. die Fehlermeldung werden in Zukunft sicher noch besser werden (müssen).</p>
+</div>
+<div class="paragraph">
+ <p>Das Tüpfelchen auf dem Frustrations-i war aber die Aussage (wobei ich die Aussage voll und ganz nachvollziehen kann):</p>
+</div>
+<div class="paragraph">
+ <p><em>«I’m a bit puzzled…​I spent quite some time on trying a new procedure to integrate cadastral data. I wanted to use interlis, but it seems not possible at the moment, what a pity.»</em></p>
+</div>
+<div class="paragraph">
+ <p>Nun denn, um nicht nur rumzufrustrieren, im Folgenden ein paar konstruktive Tipps und Tricks zur Fehlersuche in den Daten.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Fehlermeldung lesen</strong></p>
+</div>
+<div class="paragraph">
+ <p>Klingt blöd, ist aber so. Unter Umständen ist die Fehlermeldung relativ lang und der interessante Teil steht ganz zu Beginn:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">Error: Object 12216773 at (line 6751147,col 0)
+Error:   ERROR: duplicate key value violates unique constraint "pipelines_linear_element_posname_pkey"
+  Detail: Key (t_id)=(1100350) already exists.
+Error: Object 12216773 at (line 6751148,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751149,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751150,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751151,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751152,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751153,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751154,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751155,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751156,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751157,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751158,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751159,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751160,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751161,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751162,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751163,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751164,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751165,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751166,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751167,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751168,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751169,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751170,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751171,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751172,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751173,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751174,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751175,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751176,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: Object 12216773 at (line 6751177,col 0)
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: failed to query av_mopublic.t_ili2db_seq
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error: org.postgresql.util.PSQLException: ERROR: current transaction is aborted, commands ignored until end of transaction block
+Error:   ERROR: current transaction is aborted, commands ignored until end of transaction block</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die zweite Zeile sagt bereits alles aus: irgendetwas mit einem <code>duplicate key</code>. In der ersten Zeile schreibt <code>ili2pg</code> netterweise sogar die Transfer-ID und die Zeile dieses Objektes in der Transferdatei. Schaut man sich diese Zeile an, wird sofort ersichtlich, was das Problem ist:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java"><code class="language-java">TABL Linear_element_PosName
+OBJE 12216771 8294270 IWB 2614693.048 1268727.154 186.0 1 2 2703
+OBJE 12216772 8294270 IWB 2614676.986 1268794.383 175.7 1 2 2703
+OBJE 12216773 8294324 IWB 2616025.963 1270865.401 28.1 1 2 2703
+OBJE 12216773 8294359 IWB 2616025.963 1270865.401 28.1 1 2 2703
+OBJE 12216773 8294390 IWB 2616025.963 1270865.401 28.1 1 2 2703
+OBJE 12216773 8294397 IWB 2616025.963 1270865.401 28.1 1 2 2703
+...</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ein bestimmtes Objekt ist mehrfach in der Transferdatei vorhanden. Was aber das Hauptproblem ist, ist die mehrfach verwendete Transfer-ID (12216773). Das kann so natürlich nicht funktionieren. Da es sich um das <a href="http://www.cadastre.ch/internet/kataster/de/home/manuel-av/service/mopublic.html"> <em>MOpublic</em></a>-Datenmodell handelt, liegt der Verdacht nahe, dass es sich um einen Fehler beim Datenumbau handelt. Insbesondere wenn man sich vergegenwärtigt, wie diese Tabelle entsteht und aus welchen Tabellen des <em>DM01</em>-Datenmodells zusammengebastelt wird.</p>
+</div>
+<div class="paragraph">
+ <p><strong>ili2pg-Optionen</strong></p>
+</div>
+<div class="paragraph">
+ <p><code>ili2pg</code> hat die Option <code>--trace</code>, die während des Imports zusätzliche Informationen in die Konsole schreibt. In Kombination mit der Option <code>--log fubar.log</code>, die diese Meldungen in eine Datei schreibt, hat man eine gute Ausgangslage für die Fehlersuche. Ohne <code>--trace</code> meldet <code>ili2pg</code> folgendes:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">Info: ilifile &lt;./NG_NaturgefahrenLV95.ili&gt;
+Info: create table structure...
+Info: process data file...
+Info: data &lt;naturgefahren.itf&gt;
+Info: Basket NG_NaturgefahrenLV95.Gefahrengebiet(oid itf0)...
+java.lang.NullPointerException</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Mit <code>--trace</code> erfolgt dieser Output:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">Info: buildSurfaces(): build surfaces..._itf_geom_Gefahrengebiet, maxOverlaps 0.0 (ItfSurfaceLinetable2Polygon.java:217)
+Error: java.lang.NullPointerException
+Error:     ch.interlis.iom_j.itf.impl.ItfSurfaceLinetable2Polygon.removeValidSelfIntersections(ItfSurfaceLinetable2Polygon.java:392)
+Error:     ch.interlis.iom_j.itf.impl.ItfSurfaceLinetable2Polygon.buildSurfaces(ItfSurfaceLinetable2Polygon.java:230)
+Error:     ch.interlis.iom_j.itf.ItfReader2.read(ItfReader2.java:313)
+Error:     ch.ehi.ili2db.fromxtf.TransferFromXtf.doit(TransferFromXtf.java:389)
+Error:     ch.ehi.ili2db.base.Ili2db.transferFromXtf(Ili2db.java:1786)
+Error:     ch.ehi.ili2db.base.Ili2db.runUpdate(Ili2db.java:598)
+Error:     ch.ehi.ili2db.base.Ili2db.runImport(Ili2db.java:195)
+Error:     ch.ehi.ili2db.base.Ili2db.run(Ili2db.java:175)
+Error:     ch.ehi.ili2db.AbstractMain.domain(AbstractMain.java:367)
+Error:     ch.ehi.ili2pg.PgMain.main(PgMain.java:71)</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Immerhin weiss ich jetzt, dass es beim Prozess der Flächenbildung und beim Löschen der <a href="http://blog.sogeo.services/blog/2015/10/03/interlis-leicht-gemacht-number-5.html">validen Self-Intersections</a> Probleme gab. Diese validen Self-Intersections sind wahrscheinlich die Nemesis eines jeden Programmierers: INTERLIS lässt ja bekanntlich unter gewissen Voraussetzungen Self-Intersections zu. In der Datenbank möchte man aber keine nicht-konformen Simple-Feature-Geometrien. Das unter einen Hut zu bringen ist schwierig.</p>
+</div>
+<div class="paragraph">
+ <p>Falls es sich wirklich um ein Problem bei der Flächenbildung / Self-Intersections-Bereinigung handelt, weiss ich aber immer noch nicht <strong>wo</strong> (also geografisch) das Problem liegt. In diesem Moment hilft mir die Option <code>--skipPolygonBuilding</code>. Sie verhindert die Flächenbildung und importiert somit nur die Linien, wie sie in der ITF-Datei kodiert sind. Somit kann ich die Daten immerhin in die Datenbank importieren und in einem Desktop-GIS anschauen und prüfen. In <a href="http://www.qgis.org">QGIS</a> gibt es dafür das <a href="https://www.qgis.ch/de/ressourcen/anwendertreffen/2015/geometry-cleaning-plugins">Geometry</a> <a href="https://docs.qgis.org/2.14/en/docs/user_manual/plugins/plugins_geometry_checker.html">Checker</a> Plugin:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2016/10/23/overlap_00.png" alt="Geometry Checker Plugin">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Im Moment bin ich nur an den Self-Intersections interessiert. Sämtliche anderen Prüfungen lasse ich links liegen. Das Resultat liefert mir dann die Liniengeometrien mit Self-Intersections. Sind diese zu gross, kann <code>ili2pg</code> nicht mehr damit umgehen und auch kein Polygon daraus bilden. Einer der Fehler, die das Plugin aufgedeckt hat:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2016/10/23/overlap_01.png" alt="Self-Intersection Resultat">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ein weiterer häufig auftretender Fehler in (INTERLIS-)Daten sind doppelte Stützpunkte. Auch diese lassen sich im Geometry Checker Plugin entdecken.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Selber coden</strong></p>
+</div>
+<div class="paragraph">
+ <p>Bei anderen Daten wurde der Import mit dieser Fehlermeldung verweigert:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">Info: Basket MD01MOCH24MN95F.Points_fixesCategorie1(oid itf0)...
+Info: Basket MD01MOCH24MN95F.Points_fixesCategorie2(oid itf1)...
+Info: Basket MD01MOCH24MN95F.Points_fixesCategorie3(oid itf2)...
+Error: failed to build polygons of MD01MOCH24MN95F.Points_fixesCategorie3.Mise_a_jourPFP3.Perimetre
+Error:   no polygon
+Info: Basket MD01MOCH24MN95F.Couverture_du_sol(oid itf3)...
+java.lang.NullPointerException</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Mit <code>--trace</code> sieht die Fehlermeldung so aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">Info: buildSurfaces(): build surfaces..._itf_geom_Mise_a_jourCS, maxOverlaps 0.05 (ItfSurfaceLinetable2Polygon.java:217)
+Info: removeValidSelfIntersections(): valoverlap Intersection overlap 8.527947694197402E-4, coord1 (2559588.499, 1144173.854, NaN), coord2 (2559591.1405376485, 1144172.0968293739, NaN), tid1 4955, tid2 4955, idx1 0, idx2 1, seg1 CIRCULARSTRING (2559591.251 1144171.994, 2559589.951 1144173.036, 2559588.499 1144173.854), seg2 CIRCULARSTRING (2559588.499 1144173.854, 2559589.948 1144173.037, 2559591.247 1144171.998) (ItfSurfaceLinetable2Polygon.java:397)
+Info: removeValidSelfIntersections(): valoverlap Intersection overlap 3.728486693480781E-4, coord1 (2556237.844, 1145424.429, NaN), coord2 (2556240.125186811, 1145424.724616642, NaN), tid1 7439, tid2 7439, idx1 2, idx2 0, seg1 CIRCULARSTRING (2556240.715 1145424.465, 2556239.274 1145424.847, 2556237.844 1145424.429), seg2 CIRCULARSTRING (2556237.844 1145424.429, 2556239.38 1145424.846, 2556240.893 1145424.352) (ItfSurfaceLinetable2Polygon.java:397)
+Info: removeValidSelfIntersections(): valoverlap Intersection overlap 8.527947694197402E-4, coord1 (2559588.499, 1144173.854, NaN), coord2 (2559591.1405376485, 1144172.0968293739, NaN), tid1 4199, tid2 4199, idx1 0, idx2 1, seg1 CIRCULARSTRING (2559591.251 1144171.994, 2559589.951 1144173.036, 2559588.499 1144173.854), seg2 CIRCULARSTRING (2559588.499 1144173.854, 2559589.948 1144173.037, 2559591.247 1144171.998) (ItfSurfaceLinetable2Polygon.java:397)
+java.lang.NullPointerException
+    ch.interlis.iom_j.itf.impl.LineSet.buildBoundaries(LineSet.java:51)
+    ch.interlis.iom_j.itf.impl.ItfSurfaceLinetable2Polygon.buildSurfaces(ItfSurfaceLinetable2Polygon.java:228)
+    ch.interlis.iom_j.itf.ItfReader2.read(ItfReader2.java:313)
+    ch.ehi.ili2db.fromxtf.TransferFromXtf.doit(TransferFromXtf.java:389)
+    ch.ehi.ili2db.base.Ili2db.transferFromXtf(Ili2db.java:1786)
+    ch.ehi.ili2db.base.Ili2db.runUpdate(Ili2db.java:598)
+    ch.ehi.ili2db.base.Ili2db.runImport(Ili2db.java:195)
+    ch.ehi.ili2db.base.Ili2db.run(Ili2db.java:175)
+    ch.ehi.ili2db.AbstractMain.domain(AbstractMain.java:367)
+    ch.ehi.ili2pg.PgMain.main(PgMain.java:71)</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Also irgendwie wieder bei der Flächenbildung aber nicht mehr beim Löschen der Overlaps, sondern beim «Erstellen der Grenze/Kanten.» (buildBoundaries) in der Klasse <code>LineSet</code>. Der Trick mit <code>--skipPolygonBuilding</code> funktioniert hier leider nicht, da weitere Fehler auftauchen und kein Import möglich ist. Was machen? Weil der Quellcode ja öffentlich und frei verfügbar ist, kann ich mir den Code anschauen und vielleicht eine zusätzliche Meldung reinbasteln, die mir sagt, bei welchem Objekt genau das Problem auftaucht.</p>
+</div>
+<div class="paragraph">
+ <p>Besagte Klasse ist nicht im Code von <code>ili2pg</code>, sondern sie ist Bestandteil der Bibliothek <a href="https://github.com/claeis/iox-ili/">iox-ili</a>. <code>ili2pg</code> wiederum verwendet diese Bibliothek. Das geklonte Projekt ist ruckzuck in <a href="https://www.eclipse.org">Eclipse</a> importiert. Falls ich was ändere, kann ich die notwendige Jar-Datei mit <code>ant jar</code> neu erzeugen und in das <code>libs</code>-Verzeichnis von <code>ili2pg</code> kopieren.</p>
+</div>
+<div class="paragraph">
+ <p>Dank der Fehlermeldung weiss man, dass bei <a href="https://github.com/claeis/iox-ili/blob/master/src/main/java/ch/interlis/iom_j/itf/impl/LineSet.java#L51">Zeile 51</a> der Hund begraben sein muss. In Zeile 51 wird die Methode <code>getattrobj</code> aufgerufen. Das Problem liegt also wahrscheinlich beim Objekt <code>polyline</code>. Dieses wiederum entsteht ein paar Zeilen weiter oben auf <a href="https://github.com/claeis/iox-ili/blob/master/src/main/java/ch/interlis/iom_j/itf/impl/LineSet.java#L48">Zeile 48</a>. Mit ein paar sinnvollen Debugmeldungen vor- und nachher ist man um einiges schlauer:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">EhiLogger.debug("t_id: " + line_tid);
+IomObject polyline=lines.get(line_tid).getattrobj(helperTableGeomAttrName, 0);
+EhiLogger.debug("IomObject (polyline): " + polyline);</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ein erneuter Aufruf von <code>ili2pg</code> liefert neu zusätzlichen Output:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">Info: buildBoundaries(): t_id: 98624113 (LineSet.java:49)
+Info: buildBoundaries(): IomObject (polyline): null (LineSet.java:51)
+java.lang.NullPointerException
+    ch.interlis.iom_j.itf.impl.LineSet.buildBoundaries(LineSet.java:55)
+    ch.interlis.iom_j.itf.impl.ItfSurfaceLinetable2Polygon.buildSurfaces(ItfSurfaceLinetable2Polygon.java:228)
+    ch.interlis.iom_j.itf.ItfReader2.read(ItfReader2.java:313)
+    ch.ehi.ili2db.fromxtf.TransferFromXtf.doit(TransferFromXtf.java:389)
+    ch.ehi.ili2db.base.Ili2db.transferFromXtf(Ili2db.java:1786)
+    ch.ehi.ili2db.base.Ili2db.runUpdate(Ili2db.java:598)
+    ch.ehi.ili2db.base.Ili2db.runImport(Ili2db.java:195)
+    ch.ehi.ili2db.base.Ili2db.run(Ili2db.java:175)
+    ch.ehi.ili2db.AbstractMain.domain(AbstractMain.java:367)
+    ch.ehi.ili2pg.PgMain.main(PgMain.java:71)</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wie vermutet, ist das <code>polyline</code>-Objekt <code>null</code>. In der Transferdatei muss man sich jetzt nur das Objekt mit der <code>t_id</code> 98624113 anschauen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java"><code class="language-java">OBJE 98624113 98624113
+ELIN</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Eine Linie ohne Stützpunkte. Mit dem kann <code>ili2pg</code> nicht umgehen und wirft daher eine <code>java.lang.NullPointerException</code>. Auch nach dem Löschen dieser leeren Linie hat der Import leider nicht funktioniert. Zu viele andere Modellfehler.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Was ich mir wünsche</strong></p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Bessere Datenqualität</p>
+  </li>
+  <li>
+   <p>Bessere Fehlermeldungen und besserer Umgang mit Fehlern. Das heisst nicht, dass jeder Mumpitz importiert werden soll. Aber diese NullPointerException sind unschön.</p>
+  </li>
+  <li>
+   <p>In Zukunft <strong>vor</strong> einer Datenabgabe die Daten z.B. mit <a href="https://github.com/claeis/ilivalidator"><code>ilivalidator</code></a> prüfen <strong>und</strong> anschliessend bereinigen.</p>
+  </li>
+ </ul>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/ili2db/index.html">#ili2db</a> 
+      <a href="/tags/ili2pg/index.html">#ili2pg</a> 
+      <a href="/tags/ili2gpkg/index.html">#ili2gpkg</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

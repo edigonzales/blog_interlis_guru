@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTERLIS leicht gemacht #45 - INTERLIS goes OLAP | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">INTERLIS leicht gemacht #45 - INTERLIS goes OLAP</h1>
+  <p class="post-date">2024-12-27</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>So, ich habe nochmals ein paar Stunden in den <a href="/2024/01/15/interlis-leicht-gemacht-number-40/">ili2duckdb-Flavor</a> <a href="https://github.com/edigonzales/ili2db/commits/duckdb/">investiert</a> und schlussendlich einen <a href="https://github.com/claeis/ili2db/pull/556">Pull-Request</a> gemacht. Wenn/falls er gemerget wird, gibt es <a href="https://github.com/claeis/ili2db/"><code>ili2db</code></a> nun auch für eine OLAP-Datenbank. Interessanterweise ist mein erster Einsatzzweck nicht mal per se eine Analyse, sondern eher klassisches Geoprocessing (wobei: wo genau hört das eine auf und beginnt das andere?). Zuerst aber ein paar Worte zur Umsetzung von <code>ili2duckdb</code>:</p>
+</div>
+<div class="paragraph">
+ <p>Wie im ersten <a href="/2024/01/15/interlis-leicht-gemacht-number-40/">Beitrag</a> zu <code>ili2duckdb</code> erwähnt, ist die Umsetzung relativ straight forward nach dem Motto: Wo ein JDBC-Treiber, da auch ein ili2xy. Notfalls muss/kann man sich sogar einen eigenen JDBC-Treiber (oder Wrapper) schreiben (siehe <a href="https://github.com/claeis/ili2db/tree/master/ili2fgdb/src/ch/ehi/ili2fgdb/jdbc"><em>ili2fgdb</em></a>). Im Regelfall reicht es, wenn man fünf abstrakte Klassen erweitert resp. Interfaces implementiert und schon hat man seinen ili2db-Flavor. Ili2db ist eben nicht bloss ein Werkzeug, sondern auch ein Framework, um weitere Flavors umzusetzen. Die Arbeiten mit diesem Framework gestalten sich meiner Meinung nach als angenehm und man durchschaut relativ schnell, wo man was anpassen muss. So gibt es z.B. eine zu implementierende Methode, die sich darum kümmert wie aus einem IOM-Koordinaten-Objekt ein Java-Objekt gemacht wird, welches anschliessend mit einer Geofunktion der Datenbank in die Datenbank geschrieben wird.</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">@Override
+public Object fromIomCoord(IomObject value, int srid, boolean is3D)
+  throws SQLException, ConverterException {
+  if (value!=null) {
+      Iox2wkb conv=new Iox2wkb(2, ByteOrder.BIG_ENDIAN, false);
+      try {
+        return conv.coord2wkb(value);
+      } catch (Iox2wkbException ex) {
+        throw new ConverterException(ex);
+      }
+    }
+  return null;
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die dazugehörige Geofunktion muss ebenfalls definiert werden, indem man folgende Methode implementiert (resp. überschreibt):</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">@Override
+public String getInsertValueWrapperCoord(String wkfValue, int srid) {
+  return "ST_GeomFromWKB("+wkfValue+"::blob)";
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das explizite Casten nach <code>blob</code> ist meines Erachtens eine/ein <a href="https://github.com/duckdb/duckdb-spatial/issues/471">Unschönheit/Bug</a> von DuckDB Spatial. Btw: Das Variable-Naming als <code>wkfValue</code> finde ich unlogisch und ungünstig (oder ich steh' auf dem Schlauch…​ es wird nicht der WKF-Wert geliefert und es ist ein Prepared-Statement, d.h. der String ist nichts anderes als ein Fragezeichen).</p>
+</div>
+<div class="paragraph">
+ <p>Die <code>fromIomCoord</code>-Methode kann für jeden Flavor völlig anders funktionieren. Für <code>ili2gpkg</code> muss eine andere Methode für die Umwandlung nach WKB verwendet werden, weil GeoPackage ein leicht anderes WKB-Format verwendet. Das sieht so aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">@Override
+public java.lang.Object fromIomCoord(IomObject value, int srsid, boolean is3D)
+  throws SQLException, ConverterException {
+  if (value!=null) {
+      Iox2gpkg conv=new Iox2gpkg(is3D?3:2);
+    try {
+      return conv.coord2wkb(value,srsid);
+    } catch (Iox2wkbException ex) {
+      throw new ConverterException(ex);
+    }
+  }
+  return null;
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>So geht das nun weiter für mehr oder weniger sämtliche möglichen Datentypen (nicht nur Geometrien), wie z.B. Date, UUID etc. pp. Auch muss ein ID-Generator implementiert werden, weil nicht zwingend jede Datenbank Sequenzen gleich unterstützt.</p>
+</div>
+<div class="paragraph">
+ <p>Und das Coole ist, dass ich mich um alles andere nicht zu kümmern brauche. Jede der gefühlt 1000 ili2db-Optionen funktioniert mit jedem neuen Flavor. Ein super Fundament wurde hier geschaffen.</p>
+</div>
+<div class="paragraph">
+ <p>Es wäre natürlich zu einfach und gelogen, wenn es nicht doch noch einen kleinen Stolperstein (oder auch zwei) gegeben hätte. Als ich als erstes die DuckDB-Version von 0.9.2 auf die aktuelle Version 1.1.3 upgedatet habe und einen Testrun machte, hing sich <code>ili2duckdb</code> auf. Während des Testruns ging plötzlich nichts mehr. Es stellte sich heraus, dass es einen <a href="https://github.com/duckdb/duckdb-java/issues/101">Bug</a> (?) gibt. In meinem Fall war nicht die zweite Connection das Problem, sondern ein zweites Statement, ohne das erste zu schliessen. Es dürfte sich aber wohl um den gleichen Bug handeln. Das gleiche Problem tauchte beim Erstellen des Schemas auf. Hier wird die <a href="https://github.com/claeis/ehisqlgen/">ehisqlgen-Bibliothek</a> verwendet und muss deshalb <a href="https://github.com/claeis/ehisqlgen/pull/5">gefixed</a> werden. Der zweite kleine Stolperstein, der es nötig machte den Kern-Testcode an der einen oder anderen Stelle anzupassen, ist die Besonderheit, dass DuckDB nur eine schreibende Connection erlaubt oder mehrere nur-lesende. Das war es aber auch schon.</p>
+</div>
+<div class="paragraph">
+ <p>Erwähnenswert sind ebenfalls Dinge, die wegen DuckDB nicht gehen:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>3D-Geometrien werden nicht unterstützt und werden nach 2D-Geometrien umgewandelt.</p>
+  </li>
+  <li>
+   <p>Kreisbögen werden nicht unterstützt.</p>
+  </li>
+  <li>
+   <p>SRID wird bei Geometrien nicht unterstützt.</p>
+  </li>
+  <li>
+   <p>Die <code>ADD CONSTRAINT</code>-Syntax wird noch nicht unterstützt. Das führt zu fast keinen Constraints auf der Datenbank.</p>
+  </li>
+  <li>
+   <p>Der Geometrie-Index ist zwar vorhanden, jedoch - soweit ich es verstehe - nicht wirklich brauchbar, da z.B. bei <code>ST_Intersects()</code> ein Wert zur Planning Time bekannt sein muss.</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Was ist nun mein Einsatzzweck? Exemplarisch ein Projekt des Amtes für Raumplanung (ARP). Sie möchten für jede Gemeinde auf Knopfdruck wissen, von welchen raumplanerisch relevanten Themen die Gemeinde betroffen ist. Ihre Idee war es diese Information pro Gemeinde händisch nachzuführen. Obwohl ich mich mit der Grundidee (also sicher nicht mit der händischen Nachführung) anfreunden kann, hadere ich mit dem Glauben, dass das in Realität wirklich gut kommt. Sie haben jetzt schon eine Liste mit über 70 Themen und da es nicht für einen ganz konkreten Anwendungfall gelten soll, sondern für Raumplanung als solches, ist die Antwort dann vielleicht zu allgemein. Naja…​ Viele der benötigten Daten liegen natürlich in unserer zentralen Datenbank vor. Unter den 70 Themen sind aber auch viele Bundesinventare. Diese Daten importieren wir nicht, sondern zeigen nur den WMS des Bundes im Web GIS Client an. Wie finde ich nun heraus, ob die Gemeinde Solothurn vom Bundesinventar Amphibienlaichgebiete betroffen ist?</p>
+</div>
+<div class="paragraph">
+ <p>Eine erste Idee war den REST-Service anzuzapfen und die JSON-Antwort als Datei zu speichern. Diese in die PostgreSQL-Datenbank zu importieren und dann mit den JSON-Funktionen von PostgreSQL bisschen Geo-Magic zu machen. Das alles ginge heute bereits mit <a href="https://gretl.app/">GRETL</a> problemlos. Wenn ich den REST-Service aber richtig verstehe, werden nur 200 Objekte zurückgeliefert (dokumentiert sind 50, was falsch zu sein scheint). Weil ich ja nicht sicher sein kann, dass ich nie mehr als 200 habe, müsste ich mehrere Requests (Offsets werden unterstützt) machen. Das fand ich dann bisschen zu workaroundig/handgestrickt. Eine andere Möglichkeit, die wir im Angebot haben, ist das Hochfahren einer temporären PostgreSQL-Datenbank. In diese wird dann mit GRETL die angebotene Shapedatei der Amphibienlaichgebiete importiert. Das Setup ist aber so, dass wir zur Shapedatei ein «Dummy-INTERLIS-Modell» schreiben müssen, um die Tabellen in der DB zu erstellen. Finde ich immer bisschen aufwändig für etwas, was eigentlich nicht von dauerndem Interesse ist. Und genau hier kommt eben <code>ili2duckdb</code> ins Spiel.</p>
+</div>
+<div class="paragraph">
+ <p>DuckDB Spatial hat eine <a href="https://duckdb.org/docs/extensions/spatial/functions#st_read"><code>ST_Read()</code></a>-Funktion im Angebot, die ein Wrapper um OGR ist. D.h. ich kann mit dieser Funktion jedes von OGR unterstützte Format via SQL in DuckDB ansprechen und verwenden:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-sql line-numbers"><code class="language-sql">SELECT
+  *
+FROM
+  ST_Read('amphibLaichgebiet.shp', spatial_filter_box={min_x: 2590925, min_y: 1212325, max_x: 2645288, max_y: 1263441}::BOX_2D)</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das Tüpfelchen auf dem I wäre, wenn die von Swisstopo angebotenen Zip-Dateien so gepackt wären, dass man GDALs Virtual File System verwenden könnte. Dann müsste man die Dateien nicht mal mehr herunterladen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">ogrinfo -ro -al -so /vsizip/vsicurl/https://data.geo.admin.ch/ch.bafu.bundesinventare-amphibien/data.zip</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Als Beweis, dass das gehen würde:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">ogrinfo -ro -al -so /vsizip/vsicurl/https://files.geo.so.ch/ch.so.afu.abbaustellen/aktuell/ch.so.afu.abbaustellen.shp.zip</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das Ultra-Tüpfelchen wären natürlich Cloud Native Formate…​</p>
+</div>
+<div class="paragraph">
+ <p>Zusammengefasst heisst das: Ich habe mit DuckDB eine dateibasierte Datenbank, die Geoprocessing und INTERLIS unterstützt. Es gibt mit dieser Variante viel weniger Overhead und Komplexität: kein Datenmodell für Wegwerf-Daten, kein Dockercontainer, der gestartet werden muss.</p>
+</div>
+<div class="paragraph">
+ <p>Ein kleines INTERLIS-Datenmodell wird benötigt, um das Wissen zu speichern, welche Gemeinde von welchem Thema betroffen ist. Ad hoc sieht das etwa so aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">INTERLIS 2.3;
+
+/** !!------------------------------------------------------------------------------
+ *  !! Version    | wer | Änderung
+ *  !!------------------------------------------------------------------------------
+ *  !! 2024-12-27 | sz  | Initialerstellung
+ *  !!==============================================================================
+ */
+!!@ technicalContact=mailto:agi@bd.so.ch
+!!@ furtherInformation=https://geo.so.ch/models/ARP/SO_ARP_SEin_Konfiguration_20241227.uml
+!!@ shortDescription="Datenmodell für die (Teil-)Konfiguration der SEin-App"
+!!@ title="SEin-App Konfiguration"
+MODEL SO_ARP_SEin_Konfiguration_20241217 (de)
+AT "https://arp.so.ch"
+VERSION "2024-12-27"  =
+
+  TOPIC SEin =
+
+    CLASS Gruppe =
+      Name : MANDATORY TEXT*500;
+    END Gruppe;
+
+    CLASS Thema =
+      Name : MANDATORY TEXT*500;
+      Karte : TEXT*500; !! Eigentlich Layer-ID
+      !! TODO: Transparenz
+    END Thema;
+
+    CLASS Gemeinde =
+      Name : MANDATORY TEXT*200;
+      BFSNr : MANDATORY 2000 .. 3000;
+      UNIQUE BFSNr;
+    END Gemeinde;
+
+    ASSOCIATION Gruppe_Thema =
+      Gruppe_R -- {1} Gruppe;
+      Thema_R -- {0..*} Thema;
+    END Gruppe_Thema;
+
+    ASSOCIATION Thema_Gemeinde =
+      Thema_R -- {0..*} Thema;
+      Gemeinde_R -- {0..*} Gemeinde;
+      ist_betroffen : BOOLEAN;
+    END Thema_Gemeinde;
+
+  END SEin;
+
+END SO_ARP_SEin_Konfiguration_20241217.</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Der Prozess (aka GRETL-Job) sieht circa so aus:</p>
+</div>
+<div class="olist arabic">
+ <ol class="arabic">
+  <li>
+   <p>DuckDB-Datei mit Konfigurations-INTERLIS-Datenmodell erstellen.</p>
+  </li>
+  <li>
+   <p>Hoheitsgrenzen importieren (z.B. von <a href="https://files.geo.so.ch/ch.so.agi.av.hoheitsgrenzen/aktuell/">hier</a>)</p>
+  </li>
+  <li>
+   <p>Pro Gemeinde einen Eintrag in der Klasse Gemeinde erstellen.</p>
+  </li>
+  <li>
+   <p>Loop über alle Gemeinden und prüfen, ob ein Amphibienlaichgebiet innerhalb der Gemeinde liegt und Eintrag in die Beziehungstabelle (Thema_Gemeinde) erstellen.</p>
+  </li>
+ </ol>
+</div>
+<div class="paragraph">
+ <p>Der relevante Teil des GRETL-Jobs sieht wie folgt aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">tasks.register('downloadAmphibien', Download) {
+    src "https://data.geo.admin.ch/ch.bafu.bundesinventare-amphibien/data.zip"
+    dest pathToTempFolder
+    overwrite true
+}
+
+tasks.register('unzipAmphibien', Copy) {
+    dependsOn 'downloadAmphibien'
+    from zipTree(Paths.get(pathToTempFolder, "data.zip"))
+    into file("$rootDir")
+    include "*LV95*/*.shp"
+    include "*LV95*/*.dbf"
+    include "*LV95*/*.shx"
+}
+
+tasks.register('processInit', SqlExecutor) {
+    database = [dbUri, dbUser, dbPwd]
+    sqlFiles = ["delete.sql"]
+}
+
+def gemeinden = [2401,2402,2403,2404,2405,2406,2407,2408,2421,2422,2424,2425,2426,2427,2428,2430,2445,2455,2457,2461,2463,2464,2465,2471,2472,2473,2474,2475,2476,2477,2478,2479,2480,2481,2491,2492,2493,2495,2497,2499,2500,2501,2502,2503,2511,2513,2514,2516,2517,2518,2519,2520,2523,2524,2525,2526,2527,2528,2529,2530,2532,2534,2535,2541,2542,2543,2544,2545,2546,2547,2548,2549,2550,2551,2553,2554,2555,2556,2571,2572,2573,2574,2575,2576,2578,2579,2580,2581,2582,2583,2584,2585,2586,2601,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622]
+
+gemeinden.each { gemeinde -&gt;
+    tasks.register("processGemeinde_$gemeinde", SqlExecutor) {
+        dependsOn 'processInit'
+        database = [dbUri, dbUser, dbPwd]
+        sqlFiles = ["gemeinde.sql", "amphibien.sql"]
+        sqlParameters = [bfsnr: gemeinde as String]
+    }
+}
+
+task processAll() {
+    description = "Sql aggregation task."
+    dependsOn {
+        tasks.findAll { task -&gt; task.name.startsWith('processGemeinde_') }
+    }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die eigentliche Businesslogik (Ist die Gemeinde betroffen? Abfüllen der Konfig-Tabellen.) passiert in SQL:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-sql line-numbers"><code class="language-sql">LOAD spatial;
+
+CREATE TEMP TABLE t_betroffen AS
+WITH gemeinde AS
+(
+    SELECT
+        g2.t_id AS gemeinde_t_id,
+        gemeindename,
+        bfs_gemeindenummer,
+        geometrie
+    FROM
+        agi_hoheitsgrenzen_pub.hoheitsgrenzen_gemeindegrenze AS g1
+        INNER JOIN sein_konfig.sein_gemeinde AS g2
+        ON g1.bfs_gemeindenummer = g2.bfsnr
+    WHERE
+        bfs_gemeindenummer = ${bfsnr}
+)
+,
+themadaten AS
+(
+    SELECT
+        ST_Multi(geom) AS geom
+    FROM
+    ST_Read('Amphibien_LV95/amphibLaichgebiet.shp', spatial_filter_box={min_x: 2590925, min_y: 1212325, max_x: 2645288, max_y: 1263441}::BOX_2D)
+
+)
+,
+thema AS
+(
+    SELECT
+        t_id AS thema_t_id
+    FROM
+        sein_konfig.sein_thema
+    WHERE
+        karte = 'ch.bafu.bundesinventare-amphibien'
+)
+,
+betroffen AS
+(
+    SELECT
+        gemeinde.gemeinde_t_id,
+        gemeinde.gemeindename,
+        gemeinde.bfs_gemeindenummer,
+        ist_betroffen,
+        thema.thema_t_id
+    FROM
+    (
+        SELECT
+            count(*) &gt; 0 AS ist_betroffen
+        FROM
+            gemeinde
+            INNER JOIN themadaten
+            ON ST_Overlaps(gemeinde.geometrie, themadaten.geom)
+    ) AS foo
+    LEFT JOIN gemeinde
+    ON 1=1
+    LEFT JOIN thema
+    ON 1=1
+)
+SELECT
+    *
+FROM
+    betroffen
+;
+
+INSERT INTO sein_konfig.sein_thema_gemeinde
+(
+    thema_r,
+    gemeinde_r,
+    ist_betroffen
+)
+SELECT
+    thema_t_id,
+    gemeinde_t_id,
+    ist_betroffen
+FROM
+    t_betroffen
+;
+
+DROP TABLE
+    t_betroffen
+;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Idee ist, dass die Klassen «Gruppe» und «Thema» durch das Fachamt in der zentralen Datenbank nachgeführt werden. Der GRETL-Job exportiert die Daten aus der zentralen Datenbank und importiert sie in die DuckDB-Datei (siehe Punkt 1 oben). Natürlich muss das SQL angepasst werden oder der GRETL-Job, wenn z.B. ein neues Thema hinzukommt. Übrigens: Eleganter wäre, wenn wir die Klassen in unterschiedliche Topics packen würden. Dann kann ich beim Re-Import nur das «Gemeinde»-Topic berücksichtigen.</p>
+</div>
+<div class="paragraph">
+ <p>Es gibt mit DuckDB vielleicht sogar noch eine weniger aufwändige Variante. Man kann aus DuckDB PostgreSQL <a href="https://duckdb.org/docs/extensions/postgres.html">direkt ansprechen</a> und auch Daten zurückschreiben. Somit müsste ich nicht einmal das INTERLIS-Modell in DuckDB erstellen, sondern könnte direkt mit PostgreSQL kommunizieren.</p>
+</div>
+<div class="paragraph">
+ <p>DuckDB, the next big thing, das FME-Boomer alt aussehen lässt.</p>
+</div>
+<div class="paragraph">
+ <p>Links:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p><a href="https://drive.google.com/file/d/15T6FgsRXoN9-KNUIG60nScpLG24UWJ89/view?usp=sharing">ili2duckdb-5.2.2-SNAPSHOT.zip</a></p>
+  </li>
+ </ul>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/ili2db/index.html">#ili2db</a> 
+      <a href="/tags/duckdb/index.html">#DuckDB</a> 
+      <a href="/tags/olap/index.html">#OLAP</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

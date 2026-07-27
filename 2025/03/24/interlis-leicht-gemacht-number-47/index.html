@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTERLIS leicht gemacht #47 - INTERLIS, das bessere JSON-Schema? | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">INTERLIS leicht gemacht #47 - INTERLIS, das bessere JSON-Schema?</h1>
+  <p class="post-date">2025-03-24</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Ich hätte ja gerne ein Ausrufezeichen im Titel verwendet. Nur so allgemeingültig ist die Aussage wohl nicht. Jedoch für uns könnte sie passen. Im <a href="/2025/02/09/interlis-leicht-gemacht-number-46/">letzten Blogbeitrag</a> habe ich geschrieben, dass bei uns viel Konfiguration anfällt. Ein Teil wird (zukünftig) originär in JSON von Mitarbeitern erfasst. Die Konfiguration der vielen Microservices im Umfeld des Web GIS Clients ist ebenfalls JSON. Diese ist teilweise sehr umfangreich und wird in der Regel nicht mehr von Hand erstellt. Zu jeder dieser Microservice-Konfiguration gibt es ein JSON-Schema, das die Konfiguration definiert. Im Fall des <a href="https://github.com/qwc-services/qwc-elevation-service">«elevation»-Services</a> ist die Konfiguration maximal simpel:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">{
+  "$schema": "https://github.com/qwc-services/qwc-elevation-service/raw/master/schemas/qwc-elevation-service.json",
+  "service": "elevation",
+  "config": {
+    "elevation_dataset": "/data/geodata/ch.so.agi.lidar_2014.dtm/ch.so.agi.lidar_2014.dtm.tif"
+  }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Der Service hat zwei Funktionen: eine liefert für eine Koordinate einen Höhenwert zurück, die zweite Funktion liefert Höhenwerte entlang eines Linestrings als Antwort.</p>
+</div>
+<div class="paragraph">
+ <p>Das dazugehörige Schema ist schon um einiges umfangreicher:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/qwc-services/qwc-elevation-service/master/schemas/qwc-elevation-service.json",
+  "title": "QWC Elevation Service",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "title": "JSON Schema",
+      "description": "Reference to JSON schema of this config",
+      "type": "string",
+      "format": "uri",
+      "default": "https://raw.githubusercontent.com/qwc-services/qwc-elevation-service/master/schemas/qwc-elevation-service.json"
+    },
+    "service": {
+      "title": "Service name",
+      "type": "string",
+      "const": "elevation"
+    },
+    "config": {
+      "title": "Config options",
+      "type": "object",
+      "properties": {
+        "elevation_dataset": {
+          "description": "Elevation dataset (file or URL). Example: https://data.sourcepole.com/srtm_1km_3857.tif",
+          "type": "string"
+        }
+      },
+      "required": [
+        "elevation_dataset"
+      ]
+    }
+  },
+  "required": [
+    "service",
+    "config"
+  ]
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Für JSON-Liebhaber mag das Kunst sein, für mich sieht es eher leicht chaotisch aus. Inhaltlich dürfte so ein Schema wohl viele Anforderungen abdecken. Man kann z.B. Konstanten oder Default-Werte definieren. Irgendwie noch schick. Oder auch URL verlangen. Wobei man anscheinend zwei Aussagen dazu braucht: Das URL-Attribut muss vom Typ «string» sein und gemäss einer «uri» formatiert sein. Scheint mir irgendwie umständlich. Was wäre aber, wenn wir das JSON-Schema als einfach lesbares INTERLIS-Modell definieren könnten?</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">INTERLIS 2.4;
+
+MODEL Elevation (de) AT "mailto:edigonzales@localhost" VERSION "20250324" =
+
+    TOPIC Elevation =
+
+        STRUCTURE Config_ =
+            elevation_dataset : TEXT*100;
+        END Config_;
+
+        CLASS Configuration =
+            service : TEXT*100;
+            config : Config_;
+        END Configuration;
+
+    END Elevation;
+
+END Elevation.</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Und ja, im Modell fehlen die Kommentare («description»), die im JSON-Schema vorhanden sind. Ebenfalls können keine Default-Werte und Konstanten gesetzt werden. Für beide Fragestellungen könnten z.B. Constraints verwenden werden. Und die Sache mit Modell → Topic → Class macht es auf den ersten Blick auch ziemlich <em>verbose</em>. Und trotzdem: Auch wenn wir Kommentare und Constraints noch einpflegen würden, dünkt es mich klarer, aussagekräftiger und sauberer strukturiert. Schlichtweg eleganter. Aber dazu gibt es wahrscheinlich auch gegenteilige Meinungen.</p>
+</div>
+<div class="paragraph">
+ <p>Die zum INTERLIS-Modell passende JSON-Datei sieht wie folgt aus / muss wie folgt aussehen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">[
+    {
+      "@type": "Elevation.Elevation.Configuration",
+      "@id": "o1",
+      "@bid": "bid1",
+      "@topic": "Elevation.Elevation",
+      "service": "elevation",
+      "config": {
+        "@type": "Elevation.Elevation.Config_",
+        "elevation_dataset" : "/data/geodata/ch.so.agi.lidar_2014.dtm/ch.so.agi.lidar_2014.dtm.tif"
+      }
+    }
+]</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>«Boah, wird ja immer komplizierter und hässlicher!» hört man sie sagen. Aber das hat alles schon seine Richtigkeit und Notwendigkeit. Aber der Reihe nach:</p>
+</div>
+<div class="paragraph">
+ <p>Bereits mit der ersten Version von <a href="https://gretl.app">GRETL</a> wollten wir neben INTERLIS-Dateien auch CSV- und Shapedateien validieren können. GeoPackage ist im Laufe der Zeit noch hinzugekommen. Zur Validierung von Shapedateien habe ich vor Jahren <a href="/2018/02/19/interlis-leicht-gemacht-number-18/">was geschrieben</a>. Im Prinzip geht das fast für jedes beliebige Format: man muss «nur» einen <a href="https://github.com/claeis/iox-api/blob/master/src/ch/interlis/iox/IoxReader.java">IoxReader</a> <a href="https://github.com/claeis/iox-wkf/blob/master/src/main/java/ch/interlis/ioxwkf/shp/ShapeReader.java">implementieren</a>. Anschliessend muss man einen <a href="https://github.com/claeis/ilivalidator/blob/master/src/org/interlis2/validator/Validator.java">Validator</a> <a href="https://github.com/sogis/gretl/blob/main/gretl/src/main/java/ch/so/agi/gretl/tasks/impl/ShpValidatorImpl.java">erweitern</a> und schon hat man seinen Custom-Format-Validator mit der Mächtigkeit von INTERLIS und <code>ilivalidator</code>.</p>
+</div>
+<div class="paragraph">
+ <p>Vor einiger Zeit haben wir ebensolche <a href="https://github.com/claeis/iox-wkf/tree/master/src/main/java/ch/interlis/ioxwkf/json">JsonReader und GeoJsonReader</a> programmieren lassen. Jetzt ist die Zeit gekommen diese in Wert zu setzen und sie als Basis für einen JsonValidator zu verwenden. Der JsonValidator wird als <a href="https://github.com/sogis/gretl/blob/V3_1_ili2duckdb/gretl/src/main/java/ch/so/agi/gretl/tasks/JsonValidator.java">GRETL-Task</a> umgesetzt. Ein Standalone-Werkzeug wäre aber mit minimalen Aufwand auch möglich.</p>
+</div>
+<div class="paragraph">
+ <p>Zurück zum hässlichen «INTERLIS-JSON»: Um möglichst viel von der Sprache INTERLIS verwenden zu können und Daten in JSON transportieren zu können, braucht es diese Metaattribute in der JSON-Datei. Man muss wissen welcher Basket geliefert wird, um welchen Klassentyp es sich beim konkreten Objekt handelt etc. pp. Für unseren momentanen Anwendungsfall/Spezialfall ist aber nur das Attribut <code>@type</code> notwendig. D.h. ich möchte die JSON-Datei nicht unnötig aufblasen. Das löse ich, indem ich fehlende Metaattribute vor der Validierung <a href="https://github.com/sogis/gretl/blob/V3_1_ili2duckdb/gretl/src/main/java/ch/so/agi/gretl/tasks/impl/JsonValidatorImpl.java#L70">hinzufüge</a>. Ebenso ein allfällig fehlendes Toplevel-Array. Den JsonReader lasse ich so sein, wie er ist. Unsere Konfigurationsdatei sieht abgespeckt so aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">{
+    "@type": "Elevation.Elevation.Configuration",
+    "service": "elevation",
+    "config": {
+        "@type": "Elevation.Elevation.Config_",
+        "elevation_dataset" : "/data/geodata/ch.so.agi.lidar_2014.dtm/ch.so.agi.lidar_2014.dtm.tif"
+    }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Eine Unschönheit besteht/bestand noch: Ein JSON-Array mit z.B. Strings konnte nicht modelliert werden resp. nur über den Umweg mit INTERLIS-Strukturen. Das ist natürlich sehr umständlich. Weil mit INTERLIS 2.4 auch <code>LIST</code> und <code>BAG</code> mit einfachen Datentypen möglich ist, musste der JsonReader angepasst werden. <a href="https://github.com/claeis/iox-wkf/pull/53">Pullrequest</a> ist gemacht.</p>
+</div>
+<div class="paragraph">
+ <p>Der JsonReader unterstützt auch Geometrien im Format von WKT. Ich kann z.B. folgendes Modell schreiben:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">INTERLIS 2.4;
+
+MODEL Test2 (de) AT "mailto:edigonzales@localhost" VERSION "20250324" =
+
+    DOMAIN
+        Coord2 = COORD
+        2460000.000 .. 2870000.000,
+        1045000.000 .. 1310000.000,
+        ROTATION 2 -&gt; 1;
+
+    TOPIC Topic2 =
+
+        CLASS ClassA =
+            attrText : TEXT*60;
+            attrArea : AREA WITH (STRAIGHTS, ARCS) VERTEX Coord2 WITHOUT OVERLAPS &gt; 0.001;
+        END ClassA;
+
+    END Topic2;
+
+END Test2.</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Der JsonValidator überprüft problemlos die Area-Bedingung für folgende JSON-Datei (und findet die Überlappung):</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">[
+    {
+      "@type": "Test2.Topic2.ClassA",
+      "attrText" : "line0",
+      "attrArea" : "POLYGON ((2460000 1045000, 2460001 1045000, 2460001 1045001, 2460000 1045001, 2460000 1045000))"
+    },
+    {
+      "@type": "Test2.Topic2.ClassA",
+      "attrText" : "line1",
+      "attrArea" : "POLYGON ((2460000.5 1045000, 2460002 1045000, 2460002 1045001, 2460001 1045001, 2460000.5 1045000))"
+    }
+]</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ist INTERLIS das bessere JSON-Schema? Für uns glaub schon. Wir müssen uns nicht in eine neue Spezifikation kämpfen und können auch weiterhin die gleichen Werkzeuge und die gleiche Sprache verwenden. Zudem die Werkzeuge und Sprache sehr mächtig sind. Ein weiterer interessanter Aspekt ist, dass die Formatfrage so mehr und mehr in den Hintergrund rückt, weil das Format abstrahiert wird.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/json/index.html">#JSON</a> 
+      <a href="/tags/iox/index.html">#iox</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/ilivalidator/index.html">#ilivalidator</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

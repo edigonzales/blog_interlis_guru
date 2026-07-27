@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraalVM #1 - INTERLIS polyglot gemacht | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">GraalVM #1 - INTERLIS polyglot gemacht</h1>
+  <p class="post-date">2019-02-23</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>GraalVM? Was ist das? Eine «High-performance polyglot VM». Fazit: Wirklich sowas wie der Heilige Gral. Oder gemäss <a href="https://www.graalvm.org/">Homepage</a>:</p>
+</div>
+<div class="paragraph">
+ <p>"" GraalVM is a universal virtual machine for running applications written in JavaScript, Python, Ruby, R, JVM-based languages like Java, Scala, Kotlin, Clojure, and LLVM-based languages such as C and C++.</p>
+</div>
+<div class="paragraph">
+ <p>GraalVM removes the isolation between programming languages and enables interoperability in a shared runtime. It can run either standalone or in the context of OpenJDK, Node.js, Oracle Database, or MySQL. ""</p>
+</div>
+<div class="paragraph">
+ <p>Das erste Mal bin ich darübergestolpert als Oracle eine Open Source Community Version veröffentlicht hat und das sicher den üblichen Kanälen eine Nachricht wert war. Vor kurzem habe ich wieder was darüber gelesen, als ich was mit <a href="http://blog.sogeo.services/blog/2018/12/10/faas-1-interlis-webservice.html"><em>Project Fn</em></a> machen wollte. Das Problem mit Java sind bei FaaS-Geschichten die «cold start times». Das <a href="https://medium.com/criciumadev/serverless-native-java-functions-using-graalvm-and-fn-project-c9b10a4a4859">soll mit GraalVM</a> besser sein. Ein wenig rumgegoogelt und eine <a href="https://chrisseaton.com/truffleruby/tenthings/">höchst interessante Zusammenstellung</a> der Möglichkeiten von GraalVM gefunden. Ganz abgefahren wird es bei Punkt 8 «Java code as native library».</p>
+</div>
+<div class="paragraph">
+ <p>Man kann mit <em>Graal</em> Java-Code zu <em>native executables</em> kompilieren. Damit wird eine JVM für die Ausführung des Programmes unnötig. Es funktioniert jedoch nicht nur mit kompletten Programmen, sondern auch mit Bibliotheken, die anschliessend z.B. in einem C-Pogramm als <em>shared libraries</em> eingebunden werden können. Ganz so einfach oder perfekt wie man sich das jetzt vielleicht vorstellt, ist es natürlich nicht. Es gibt verschiedene <a href="https://github.com/oracle/graal/blob/master/substratevm/RESOURCES.md">Bedingungen</a> und <a href="https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md">Einschränkungen</a>, die leider (noch) viel zu schnell auftreten.</p>
+</div>
+<div class="paragraph">
+ <p>So ein kleines Programm wie im verlinkten Blog geht natürlich problemlos. Funktioniert aber auch was grösseres wie z.B. <a href="https://github.com/claeis/ilivalidator"><code>ilivalidator</code></a>?</p>
+</div>
+<div class="paragraph">
+ <p>Als erstes besorgt man sich GraalVM von <a href="https://github.com/oracle/graal/releases">Github</a>. Ich habe bei mir die Umgebungsvariable <code>GRAALVM_HOME</code> gesetzt, die auf das Verzeichnis <code>/Users/stefan/apps/graalvm-ce-1.0.0-rc12/Contents/Home</code> zeigt. Unter Linux kann das z.B. so ausssehen: <code>/home/vagrant/graalvm-ce-1.0.0-rc12</code>. Die <code>JAVA_HOME</code>-Umgebungsvariable zeigt ebenfalls auf dieses Verzeichnis.</p>
+</div>
+<div class="paragraph">
+ <p><code>java -version</code> liefert bei mir folgenden Output:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">openjdk version "1.8.0_192"
+OpenJDK Runtime Environment (build 1.8.0_192-20181024123616.buildslave.jdk8u-src-tar--b12)
+GraalVM 1.0.0-rc12 (build 25.192-b12-jvmci-0.54, mixed mode)</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Als nächstes wird der ilivalidator-Quellcode heruntergeladen und mit Gradle kompiliert: <code>gradle clean build bindist -x test</code>. Einige der Tests laufen bei mir nicht durch, darum das <code>-x</code>. <code>bindist</code> erstellt eine Zipdatei mit der ilivalidator.jar-Datei und den benötigten Bibliotheken (iox-ili, ili2c, …​). Am besten hängt man folgende Befehle zusammen, da die Zip-Datei sowieso immer ausgepackt werden muss:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">gradle clean build bindist -x test &amp;&amp; unzip dist/ilivalidator-1.10.1-SNAPSHOT.zip -d dist/ilivalidator</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Mit dem Programm <code>$GRAALVM_HOME/bin/native-image</code> kann <code>ilivalidator</code> in eine <em>native executable</em> kompiliert werden, die keine virtuelle Maschine mehr benötigt. So plusminus aus ein wenig Anleitung und Internet der erste Versuch:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">$GRAALVM_HOME/bin/native-image --verbose --no-server -cp "libs/antlr-2.7.6.jar:libs/ehibasics-1.2.0.jar:libs/ili2c-core-4.7.10.jar:libs/ili2c-tool-4.7.10.jar:libs/iox-api-1.0.3.jar:libs/iox-ili-1.20.10.jar:libs/jts-core-1.14.0.jar:ilivalidator-1.10.1-SNAPSHOT.jar" org.interlis2.validator.Main</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Läuft nicht durch. Es gibt Fehler bezüglich java2d- und awt-Klassen:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2019/02/23/graalvm_01.png" alt="graalvm_01">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Hier entschied ich mich alles GUI-Zeugs aus <code>ilivalidator</code> zu entfernen. Gleichzeitig habe ich die Möglichkeit der <code>ilivalidator</code> Custom Functions entfernt, da - soweit ich es verstanden habe - zum Zeitpunkt des Kompilierens klar sein muss, welche Klassen verwendet werden. Das ist bei den Custom Functions nicht der Fall, da diese erst beim Starten von <code>ilivalidator</code> geladen/registriert werden. Also: Brutal viel gelöscht und auskommentiert.</p>
+</div>
+<div class="paragraph">
+ <p>Irgendeinmal war das Erstellen des Binaries erfolgreich. Das Resultat ist eine circa 20MB grosse ausführbare Datei <code>org.interlis2.validator.main</code>. Der anschliessende Versuch <code>ilivalidator</code> auszuführen, war leider nur halb erfolgreich, da das <em>native executable</em> eine Ressource nicht finden konnte. Es handelte sich dabei um eine <a href="https://github.com/claeis/ilivalidator/blob/master/src/org/interlis2/validator/Version.properties">Versions-Properties-Datei</a>. Der Umgang mit <a href="https://github.com/oracle/graal/blob/master/substratevm/RESOURCES.md">Ressourcen</a> ist klar geregelt. Da bin ich wahrscheinlich falsch abgebogen: Ich dachte, es wäre einfacher das zu ignorieren und dass es einfacher wäre kurz mal den Quellcode anzupassen. Falsch, weil andere benötigte Bibliotheken (<em>iox-ili</em>, <code>ili2c</code>) ebenfalls eine solche Datei haben und diese zur Laufzeit ausgelesen werden und der Inhalt in die Konsole geschrieben wird. D.h. den Quellcode der weiteren Bibliotheken musste ich auch anpassen.</p>
+</div>
+<div class="paragraph">
+ <p>Trotzdem herrschte Freude, als <code>./org.interlis2.validator.main --help</code> funktionierte:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2019/02/23/graalvm_02.png" alt="graalvm_02">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Der logische nächste Schritt ist das Prüfen einer INTERLIS-Transferdatei, was natürlich auch nicht auf Anhieb funktionierte:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2019/02/23/graalvm_03.png" alt="graalvm_03">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Fehlermeldung ist klar und die Lösung auch: Man muss das HTTP- und HTTPS-Protokoll freischalten. Das passt, da <code>ilivalidator</code> die benötigten INTERLIS-Modelle in den Modellablagen suchen geht und daher via HTTP und HTTPS kommunizieren muss. <a href="https://github.com/oracle/graal/blob/master/substratevm/URL-PROTOCOLS.md">Mehr Informationen</a> zu diesem Thema findet sich ebenfalls im Github-Repo von <em>Graal</em>.</p>
+</div>
+<div class="paragraph">
+ <p>Nächster Versuch, nächster Fehler:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2019/02/23/graalvm_04.png" alt="graalvm_04">
+ </div>
+</div>
+<div class="paragraph">
+ <p><code>ClassNotFoundException</code>…​ Irgendeinmal versteht man auch mit Halbwissen immer wie mehr und/oder bekommt den richtigen Riecher für des Rätsels Lösung. Liest man sich durch die <a href="https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md">Limitations</a>, bleibt man hoffentlich beim Kapitel <a href="https://github.com/oracle/graal/blob/master/substratevm/LIMITATIONS.md#reflection">«Reflection»</a> hängen. Meine <code>ClassNotFoundException</code> könnte (?) ja in diese Kategorie fallen. Die Lösung ist auch relativ einfach. Man muss dem <code>native-image</code>-Befehl (<code>-H:ReflectionConfigurationFiles=../../reflection.json</code>) in einer JSON-Datei mitteilen, welche Klassen mittels Reflection verwendet werden:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">[
+  {
+    "name" : "antlr.CommonToken",
+    "methods": [
+      { "name": "&lt;init&gt;", "parameterTypes": [] }
+    ]
+  }
+]</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Es folgen noch weitere Fehlermeldungen bezüglich fehlenden Klassen. Diese habe allesamt in der JSON-Datei eingetragen. Der nächste Fehler war wieder eine nicht vorhandene Ressource. Da wurde es mir zu blöde und anstatt den Code anzupassen, habe ich einfach dem <code>native-image</code>-Befehl die Option gemäss Fehlermeldung (<code>-H:IncludeResourceBundles=…​</code>) mitgeliefert.</p>
+</div>
+<div class="paragraph">
+ <p>Und voilà, die Validierung läuft durch:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2019/02/23/graalvm_05.png" alt="graalvm_05">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Mein vollständiger Befehl lautet:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre>$GRAALVM_HOME/bin/native-image --verbose --enable-url-protocols=http,https -H:ReflectionConfigurationFiles=../../reflection.json -H:IncludeResourceBundles=ch.interlis.ili2c.metamodel.ErrorMessages --report-unsupported-elements-at-runtime --allow-incomplete-classpath -H:-UseServiceLoaderFeature --delay-class-initialization-to-runtime=com.sun.naming.internal.ResourceManager$AppletParameter -H:+ReportExceptionStackTraces --no-server -cp "libs/antlr-2.7.6.jar:libs/ehibasics-1.2.0.jar:libs/ili2c-core-4.7.10.jar:libs/ili2c-tool-4.7.10.jar:libs/iox-api-1.0.3.jar:libs/iox-ili-1.20.11-SNAPSHOT.jar:libs/jts-core-1.14.0.jar:ilivalidator-1.10.1-SNAPSHOT.jar" org.interlis2.validator.Main</pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Einen kleinen Haken hat die Sache noch: Wenn <code>ilivalidator</code> zur Laufzeit wirklich via HTTPS kommunizieren muss, fliegt es mir um die Ohren, wegen einer nicht vorhandenen Bibliothek: <code>The sunec native library, required by the SunEC provider, could not be loaded</code>. Auch dazu gibt es bereits <a href="https://github.com/oracle/graal/blob/master/substratevm/JCA-SECURITY-SERVICES.md">Informationen</a> und einen aufschlussreichen <a href="https://github.com/oracle/graal/issues/951">Issue</a> auf Github. Ich habe es gleich gelöst wie der Reporter des Tickets, d.h. in der Datei <code>$GRAALVM_HOME/jre/lib/security/java.security</code> den SunEC-Provider auskommentiert.</p>
+</div>
+<div class="paragraph">
+ <p>Links, die geholfen haben:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p><a href="https://chrisseaton.com/truffleruby/tenthings/" class="bare">https://chrisseaton.com/truffleruby/tenthings/</a></p>
+  </li>
+  <li>
+   <p><a href="https://picocli.info/picocli-on-graalvm.html" class="bare">https://picocli.info/picocli-on-graalvm.html</a></p>
+  </li>
+  <li>
+   <p><a href="https://royvanrijn.com/blog/2018/09/part-1-java-to-native-using-graalvm/" class="bare">https://royvanrijn.com/blog/2018/09/part-1-java-to-native-using-graalvm/</a></p>
+  </li>
+  <li>
+   <p><a href="https://royvanrijn.com/blog/2018/09/part-2-native-microservice-in-graalvm/" class="bare">https://royvanrijn.com/blog/2018/09/part-2-native-microservice-in-graalvm/</a></p>
+  </li>
+  <li>
+   <p><a href="https://medium.com/criciumadev/serverless-native-java-functions-using-graalvm-and-fn-project-c9b10a4a4859" class="bare">https://medium.com/criciumadev/serverless-native-java-functions-using-graalvm-and-fn-project-c9b10a4a4859</a></p>
+  </li>
+  <li>
+   <p><a href="https://sites.google.com/a/athaydes.com/renato-athaydes/posts/a7mbnative-imagejavaappthatrunsin30msandusesonly4mbofram" class="bare">https://sites.google.com/a/athaydes.com/renato-athaydes/posts/a7mbnative-imagejavaappthatrunsin30msandusesonly4mbofram</a></p>
+  </li>
+  <li>
+   <p><a href="https://e.printstacktrace.blog/graalvm-groovy-grape-creating-native-image-of-standalone-script/" class="bare">https://e.printstacktrace.blog/graalvm-groovy-grape-creating-native-image-of-standalone-script/</a></p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Ob <code>ilivalidator</code> das ideale Beispiel / der ideale Einsatzzweck für <em>native executables</em> ist, weiss ich nicht. Performancemässig bringt es wohl gar nichts. Interessanter dürfte es vielleicht für das <a href="https://github.com/opengisch/QgisModelBaker">QGIS Model Baker</a>-Projekt sein. Da kann man sich vorstellen, dass der Umgang der <em>ili2pg/ili2gpkg</em>-Abhängigkeiten einfacher werden könnte. Oder man erstellt nicht die ganze Anwendung, sondern bloss eine <em>shared library</em>, damit die INTERLIS-Validierungsfunktionen von <code>ilivalidator</code> einfacher in anderen Programmiersprachen resp. Programmen eingebunden werden kann und die Validierungsfunktionen nicht mittels externen Java-Aufrufen erfolgen müssen.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/graal/index.html">#Graal</a> 
+      <a href="/tags/graalvm/index.html">#GraalVM</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/polyglot/index.html">#polyglot</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

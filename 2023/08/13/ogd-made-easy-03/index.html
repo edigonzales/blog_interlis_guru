@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OGD made easy #3 - Visualisierung und Data Crunching | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">OGD made easy #3 - Visualisierung und Data Crunching</h1>
+  <p class="post-date">2023-08-13</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Teil <a href="http://blog.sogeo.services/blog/2023/07/10/ogd-made-easy-01.html">1</a> und <a href="http://blog.sogeo.services/blog/2023/07/20/ogd-made-easy-02.html">2</a> behandeln die Integration und Bereitstellung von OGD-Daten. Viele Dienststellen möchten ihre Daten aber auch visualisiert haben. Insbesondere wenn es darum geht die Gemeindeflächen z.B. nach Steuerlast einzufärben (Choroplethenkarte), gelangen sie zu uns. Das ist bei uns jeweils immer bisschen Handarbeit und wir wünschten uns was Effizienteres. Wir hatten früher eine Lösung mit Excel, welche aber Maintenance-Hell war und wieder verschwunden ist. Eins vorneweg: Gefunden habe ich die perfekte Lösung noch nicht, sondern es ging mir ums Kennenlernen und Ausloten bestehender Lösungen für klassische (nicht-kartografische) Visualisierungen.</p>
+</div>
+<div class="paragraph">
+ <p>Ich bin Anfang des Jahres über <a href="https://www.dashbuilder.org/">Dashbuilder</a> gestolpert. Jetzt im Rahmen dieser Rumspielerei war der passende Anlass es auszuprobieren. Das Ausprobieren gestaltete sich aber relativ schwierig. Ich hatte extrem Mühe den Einstieg zu finden. Anscheinend ist da sehr viel im Fluss und m.E. leidet darunter die Dokumentation, was es natürlich für Aussenstehende wiederum schwieriger macht (z.B. Ankündigugen von Neuerungen in Blogs, die schon wieder passé sind). Zuerst gab es sowas wie einen visuellen Dashboardbuilder. Dieser ist - soweit ich es eben verstanden habe - Geschichte. Es brauchte auch eine Runtime, auf die man die zusammengebastelten Visualisierungen deployen konnte (musste?). Auch diese ist nicht mehr nötig. Neu schreibt man sein Zeugs nur noch mit <a href="https://noyaml.com/">YAML</a>. Diese Kröte könnte man ja noch Schlucken, wenn es top-notch dokumentiert wäre. Ist es aber nicht. Ich habe die Übung mit Dashbuilder abgebrochen und bin umgeschwenkt auf was Anderes.</p>
+</div>
+<div class="paragraph">
+ <p>Jeder Kubernetes- oder OpenShift-Leidgeplagte kennt es wohl: <a href="https://grafana.com/oss/">Grafana</a>. Grafana sagt von sich: «Grafana is the leading open source visualization and dashboarding platform that allows you to query, visualize, alert on, and understand your data no matter where it’s stored.» Klingt schon mal nicht schlecht. Vorsicht ist immer geboten, wenn ein OSS-Produkt nur von einer Firma bewirtschaftet wird. Das kann auch böse enden oder zumindest zu Unsicherheiten führen (siehe <a href="https://www.hashicorp.com/blog/hashicorp-adopts-business-source-license">HashiCorp</a>). Da ist z.B. <a href="https://qgis.org">QGIS</a> bezüglich OSS schon ein anderes Kaliber.</p>
+</div>
+<div class="paragraph">
+ <p>Unsere OGD-Daten haben wir von CSV nach Parquet und Excel umformatiert. Wie sieht es damit in Grafana aus? Eher mau. Es gibt zwar unzählige Datenquellen, die man anzapfen kann. Aber Parquet ist nicht <a href="https://grafana.com/docs/grafana/latest/datasources/">darunter</a>. Wenn man nicht gleich «all in» via <a href="https://grafana.com/docs/grafana/latest/datasources/postgres/">PostgreSQL</a> gehen will, bleibt fast nur noch CSV mit dem <a href="https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/">Infinity-Plugin</a>. Hier natürlich sehr nervig, weil man entweder explizit den Datentyp casten muss oder aufpassen muss, dass Grafana resp. das Plugin den Datentyp aus dem CSV korrekt erkennt. Die Gestaltungsmöglichkeiten sind umfrangreich und die Dokumentation ist gut:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2023/08/13/grafana-example.png" alt="Grafana Beispiel">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Als Vergleich dazu die Grafik aus der heute bereitgestellten Exceldatei.</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2023/08/13/grafik-excel-afu.png" alt="Grafix aus Excel">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Man kann Grafana-Dashboards der Öffentlichkeit ohne Login bereitstellen (Beta-Feature) oder es besteht die Möglichkeit, dass Teile davon als iFrame von anderen Anwendungen eingebunden werden können.</p>
+</div>
+<div class="paragraph">
+ <p>Ein ebenso spannender Aspekt ist das Data Crunching. Wir sind bei uns in der Geoinformation SQL-zentrisch unterwegs. GIS-Analysen etc. finden immer in der Datenbank statt (Dank Docker auch mal in einer Jenkins-Pipeline). Geht SQL-mässig auch was, ohne die Daten in PostgreSQL zu importieren?</p>
+</div>
+<div class="paragraph">
+ <p>Weil technisch faszinierend, habe ich zuerst <a href="https://drill.apache.org/">Apache Drill</a> ausprobiert. Man kann damit praktisch jede erdenkliche NoSQL-Datenbank mit richtigem <a href="https://drill.apache.org/docs/sql-reference/">SQL</a> (nicht irgendein Pseudo-Dialekt) ansprechen und zudem die Quellen verwalten. Es ist also möglich z.B. Parquet-Dateien auf S3 mit SQL abzufragen, wenn sie in Apache Drill freigeschaltet (oder je nach Sichtweise registriert) sind. Kann man gut finden oder auch schlecht. Kommt wohl auf die Anforderungen darauf an. Als Einzelbenutzer wäre mir so eine Verwaltung egal. Wenn jemand Apache Drill als Software in einer Organisation zur Verfügung stellt, will man wahrscheinlich sowas. Damit nicht zu viel Schabernack gemacht wird. <em>Drill</em> lässt sich Standalone betreiben oder in einem mehr oder weniger aufwändigen Setup mit Zookeeper. Dann sind mehrere «Drillbits» möglich, um die Last besser zu verteilen. Interessant ist <em>Drill</em> auch, weil es einen JDBC- und ODBC-Treiber gibt. Ich kann somit sämtliche registrierten Datenquellen in beliebigen Anwendungen mit SQL abfragen (z.B. dbeaver oder klassische BI-Werkzeuge). Neben all diesem steht auch eine einfache Konsole zur Verfügung, in der ich die SQL-Statements absetzen kann:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-sql"><code class="language-sql">SELECT * FROM s3.`ch.so.afu.abfallmengen_gemeinden.parquet`;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wobei <code>s3</code> hier nur für den Namen des Storages dient und es nicht zwingend <code>s3</code> heissen muss für Daten auf S3. Man kann sich das vielleicht wie einen Schemanamen vorstellen.</p>
+</div>
+<div class="paragraph">
+ <p>Die Antwort wird in 0.8 Sekunden zurückgeliefert:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2023/08/13/drill-result-01.png" alt="Apache Drill Result 1">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Man kann auch zwischen beliebigen Quellen joinen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-sql line-numbers"><code class="language-sql">SELECT
+    *
+FROM
+    s3.`ch.so.afu.abfallmengen_gemeinden.parquet` AS abfall
+    LEFT JOIN s3.`ch.so.agi.amtliche_vermessung_statistik.umsatz.parquet` AS av_umsatz
+    ON av_umsatz.jahr = abfall.jahr
+;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>(Und ja, die Query hier ist sinnfrei.)</p>
+</div>
+<div class="paragraph">
+ <p>Die Ausführung der Query dauert circa 1.5 Sekunden.</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2023/08/13/drill-result-02.png" alt="Apache Drill Result 2">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Exports von Datanalysen in verschiedene Formate sind möglich. Erwähnenswert ist, dass man neben der Vielzahl von NoSQL-Datenbanken eben auch normale relationale Datenbanken ansprechen kann (solange es einen JDBC-Treiber gibt). Damit liessen sich Abfragen zwischen Parquet-Daten in einem Data Swamp und einem klassischen Datawarehouse machen.</p>
+</div>
+<div class="paragraph">
+ <p>Ein klein wenig mulmiges Gefühl bekomme ich, wenn ich mir die Performance anschaue. Sollten die Queries komplexer werden, weiss ich nicht, ob die Antwortzeiten komplett durch die Decke gehen.</p>
+</div>
+<div class="paragraph">
+ <p>Was wäre Data Crunching mit SQL, wenn man nicht auch <a href="https://duckdb.org/">DuckDB</a> anschauen würde? DuckDB ist quasi die Datenbank to go. Ein einziges Binary und fertig. Standardmässig werden erzeugte Tabellen nicht auf die Harddisk persistiert und man kann verschiedene Formate prozessieren, ohne sie importieren zu müssen. Es gibt auch einen JDBC-Treiber, um z.B. <a href="https://duckdb.org/docs/guides/sql_editors/dbeaver.html">dbeaver als Client</a> zu verwenden. Es ist aber kein reiner Java-Treiber, sondern es werden für verschiedene Betriebssystem Binaries in die Jar-Datei gepackt (wie beim SQLite-Treiber). Darum ist sie über 50MB gross. Aber es funktioniert tadellos.</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2023/08/13/duckdb-jdbc-treiber.png" alt="DuckDB JDBC Treiber">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die letzten vier Dateien in der Auflistung sind die Binaries für Linux (amd und arm), Windows und macOS.</p>
+</div>
+<div class="paragraph">
+ <p>Um Parquet-Dateien auf S3 abzufragen, muss man zuerst einmalig die HTTPFS-Extension installieren und laden:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-sql line-numbers"><code class="language-sql">INSTALL httpfs;
+LOAD httpfs;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Anschliessend kann man beliebige Dateien, die via HTTP greifbar sind, abfragen:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2023/08/13/duckdb-query-dbeaver-01.png" alt="DuckDB JDBC Treiber">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Abfrage dauert circa 0.2 Sekunden. Der unsinnige Join mit der Statistik der amtlichen Vermessung sieht nun so aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-sql line-numbers"><code class="language-sql">SELECT
+    *
+FROM
+    read_parquet('https://s3.eu-central-1.amazonaws.com/ch.so.data-dev/ch.so.afu.abfallmengen_gemeinden.parquet') AS abfall
+    LEFT JOIN read_parquet('https://s3.eu-central-1.amazonaws.com/ch.so.data-dev/ch.so.agi.amtliche_vermessung_statistik.umsatz.parquet') AS av_umsatz
+    ON av_umsatz.jahr = abfall.jahr
+;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Query dauert nur 0.3 Sekunden. Was fast Faktor 5 schneller ist als mit Apache Drill. Woran es liegt, weiss ich nicht. Ich würde darauf tippen, das bereits die Umgehung des S3-Protokolls einen gewissen Einfluss hat. Nomen est omen: OGD-Daten sind frei verfügbar. Das ganze S3-Berechtigungs-Gedöns ist in diesem Fall nicht notwendig und es sind schlicht Dateien, die via HTTP lesbar sind.</p>
+</div>
+<div class="paragraph">
+ <p>Daten (als erzeugte Tabellen) können exportiert (lokal in <a href="https://duckdb.org/docs/guides/import/parquet_export">verschiedene</a> <a href="https://duckdb.org/docs/guides/import/csv_export">Formate</a> oder auch nach <a href="https://duckdb.org/docs/guides/import/s3_export">S3</a>) werden. Es gibt eine <a href="https://duckdb.org/docs/extensions/spatial.html">Spatial-Extension</a>, die GIS-Operationen implementiert. Und man kann sogar GDAL-Formate verwenden. Ziemlich abgefahren alles. Ganz frisch ist <a href="https://motherduck.com/blog/announcing-motherduck-duckdb-in-the-cloud/">Motherduck</a>, wo Kollaboration und Cloud eine Rolle spielen sollen.</p>
+</div>
+<div class="paragraph">
+ <p><a href="https://www.r-project.org/"><em>R</em></a> würde sich für Data Crunching auch noch eignen. Hier fehlt mir irgendwie immer noch der Zugang. Für coole Dashboards könnte/müsste man sich zudem <a href="https://superset.apache.org/">Apache Superset</a> anschauen.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/ogd/index.html">#OGD</a> 
+      <a href="/tags/csv/index.html">#CSV</a> 
+      <a href="/tags/parquet/index.html">#Parquet</a> 
+      <a href="/tags/grafana/index.html">#Grafana</a> 
+      <a href="/tags/dashbuilder/index.html">#Dashbuilder</a> 
+      <a href="/tags/drill/index.html">#Drill</a> 
+      <a href="/tags/duckdb/index.html">#DuckDb</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interlis leicht gemacht #14 | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">Interlis leicht gemacht #14</h1>
+  <p class="post-date">2017-02-13</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Letzte Woche wurde von <code>ilivalidator</code> die Version <a href="https://github.com/claeis/ilivalidator">0.10.0</a> veröffentlicht. Diese Version beinhaltet ein neues, cooles Feature. Nämlich die Erweiterung der INTERLIS-Prüfung mit eigenen Tests. Hier eine <em>Sneak Preview</em> was schon geht (resp. was ich rausgefunden habe, was geht):</p>
+</div>
+<div class="paragraph">
+ <p>Gemäss <a href="http://blog.sogeo.services/blog/2016/05/30/interlis-leicht-gemacht-number-9.html">Auftragsspezifikation</a> dürfte das R2.6 und R2.7 sein. Das will heissen, dass jetzt einerseits die INTERLIS-Standardfunktionen (kannte ich nicht, siehe Kapitel 2.14 des <a href="http://www.interlis.ch/interlis2/docs23/ili2-refman_2006-04-13_d.pdf">INTERLIS-Referenzhandbuches</a>) vorhanden sind und andererseits lassen sich eigene Funktionen für die Validierung definieren.</p>
+</div>
+<div class="paragraph">
+ <p>Definiert werden diese zum Ausgangsmodell zusätzlichen Prüfungen wiederum mit INTERLIS. Nämlich mit CONSTRAINTS. Gegenwärtig muss man es noch direkt im Ausgangsmodell machen, was natürlich unschön ist. Soweit ich mich noch erinnere, soll das zukünftig aber über VIEWS in einem abgeleiteten Modell passieren. Dann hätte man das «Original»-Ausgangsmodell und ein Modell mit den zusätzlich definierten Checks.</p>
+</div>
+<div class="paragraph">
+ <p>Die Definition mit INTERLIS in einem Modell mag auf den ersten Blick exotisch wirken. Wahrscheinlich weil man eher etwas wie eine «Check-Definitions-Sprache» erwartet. Aber eben, diese braucht es gar nicht, weil man das genau so gut mit INTERLIS machen kann. Zudem kann ich diese zusätzlichen Modelle wiederum in einer INTERLIS-Modellablage verwalten und zur Verfügung stellen.</p>
+</div>
+<div class="paragraph">
+ <p>Zurück zum eigentlichen Validieren: Zum Rumspielen habe ich mir ein <a href="http://blog.sogeo.services/data/interlis-leicht-gemacht-number-14/FunctionTests.ili">Test-Modell</a> (angelehnt an das MOpublic) für Fixpunkte gebastelt und dazu ein paar Daten in eine <a href="http://blog.sogeo.services/data/interlis-leicht-gemacht-number-14/control_points.xtf">XTF-Datei</a> gespielt. Will ich jetzt z.B. die Länge der Fixpunktnummer auf acht Zeichen beschränken (erlaubt sind gemäss Modell zwölf), kann ich mit einer Standardfunktion einen zusätzlichen CONSTRAINT definieren:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">CLASS Control_point =
+  Category : MANDATORY 0..5;
+  IdentND : MANDATORY TEXT*12;
+  Number : MANDATORY TEXT*12;
+  Geometry : MANDATORY Coord2;
+  Plan_accuracy : Accuracy;
+  Geom_alt : Altitude;
+  Alt_accuracy : Accuracy;
+  Mark : MANDATORY 0..8;
+  State_of : XMLDateTime;
+  FOSNr : 0 .. 9999;
+  UNIQUE IdentND, Number;
+  MANDATORY CONSTRAINT (INTERLIS.len (Number)) == 8;
+END Control_point;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Sollte soweit selbsterklärend sein. Wenn ich jetzt bewusst einen Fehler - also eine Nummer eines Fixpunktes länger als acht Zeichen - einbaue, erscheint auf der Konsole folgende Fehlermeldung:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>Error: line 68: FunctionTests.Control_points.Control_point: tid a01868e1-11fd-4c7c-a109-341b778b4d44: Mandatory Constraint FunctionTests.Control_points.Control_point.Constraint2 is not true.</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das ist natürlich noch nicht das Gelbe vom Ei. Immerhin stehen TID und die Zeilennummer in der Meldung. Aber wichtig wären selber definierbare Fehlermeldungen.</p>
+</div>
+<div class="paragraph">
+ <p>Wenn ich jetzt die absolute Validierungsfreiheit will, kann ich meine Funktion in Java selber schreiben. Dazu muss man bloss ein <a href="https://github.com/claeis/iox-ili/blob/feature/validator1/src/main/java/ch/interlis/iox_j/validator/InterlisFunction.java">Interface</a> implementieren. Als Beispiel diente mir <a href="https://github.com/claeis/iox-ili/blob/feature/validator1/src/test/java/ch/interlis/iox_j/validator/SubText.java">eine Klasse</a>, die ich unter den Tests gefunden haben. Ich bin dann so vorgegangen, dass ich mir die benötigten Bibliotheken aus der Fatjar-Ilivalidator-Bibliothek, die ich mir mit jedem neuen Release generiere, aus meinem quick 'n' dirty Maven-Repository <a href="https://git.sogeo.services/stefan/ilivalidator-extensions/src/master/src/ilivalidator-extensions/build.gradle">hole</a>. Programmieren kann man mit der IDE seiner Wahl.</p>
+</div>
+<div class="paragraph">
+ <p>Als zusätzliche Validierung möchte ich prüfen, ob die ersten vier Zeichen der LFP2-Fixpunktnummer mit einem Prefix zusammen dem Attribut <em>IdentND</em> (= NBIdent) entspricht. Da bin ich eigentlich davon ausgegangen, dass das immer so sein sollte. Die ersten vier Zeichen der LFP2-Punkte entsprechen der 1:25'000-Landeskartenblattnummer und der Prefix (= CH030000) ist für LFP2 ebenfalls fix definiert. Die Kombination sollte dem NBIdent entsprechen.</p>
+</div>
+<div class="paragraph">
+ <p>Im Gegensatz zu den Standardfunktionen, muss ich im INTERLIS-Modell die Funktion zuerst deklarieren und mit einem INTELRIS-Metaattribut versehen, damit <code>ilivalidator</code> weiss, in welcher Java-Klasse diese Funktion steckt:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java"><code class="language-java">!!@ilivalid.impl.java=org.catais.ilivalidator.ext.IdentND
+FUNCTION identND (number: TEXT): TEXT;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Hier steckt die Funktion also in der Klasse <code>org.catais.ilivalidator.ext.IdentND</code>. Die Funktion erwartet einen Parameter vom Typ TEXT und gibt ebenfalls wieder einen Wert vom Typ TEXT zurück.</p>
+</div>
+<div class="paragraph">
+ <p>Die Defintion des CONSTRAINTS ist genau gleich wie bei den Standardfunktionen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">MANDATORY CONSTRAINT identND(Number) == IdentND;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ich übergebe der Funktion also die Fixpunktnummer und die Funktion bastelt mir daraus den «theoretischen» NBIdent. Diesen vergleicht der CONSTRAINT mit dem NBIdent aus dem Datensatz. Der Java-Code ist keine Rocket-Science:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">package org.catais.ilivalidator.ext;
+
+import ch.ehi.basics.settings.Settings;
+import ch.interlis.ili2c.metamodel.FunctionCall;
+import ch.interlis.ili2c.metamodel.TextType;
+import ch.interlis.ili2c.metamodel.TransferDescription;
+import ch.interlis.iom.IomObject;
+import ch.interlis.iox.IoxValidationConfig;
+import ch.interlis.iox_j.validator.InterlisFunction;
+import ch.interlis.iox_j.validator.Value;
+
+public class IdentND implements InterlisFunction {
+    private IomObject mainObj;
+    private Value[] actualArguments;
+
+    private String prefix = "CH030000";
+
+    @Override
+    public void init(TransferDescription td, FunctionCall func,Settings settings,IoxValidationConfig validationConfig) {
+    }
+
+    @Override
+    public void addObject(IomObject mainObj, Value[] actualArguments) {
+        this.setMainObj(mainObj);
+        this.setActualArguments(actualArguments);
+    }
+
+    @Override
+    public Value evaluate() {
+        Value[] args = getActualArguments();
+
+        if (args[0].skipEvaluation()) {
+            return args[0];
+        }
+        if (args[0].isUndefined()) {
+            return Value.createSkipEvaluation();
+        }
+        String number = args[0].getValue();
+
+        String identnd = prefix + number.substring(0,4);
+        TextType text = new TextType();
+        return new Value(text, identnd);
+    }
+
+    private IomObject getMainObj() {
+        return mainObj;
+    }
+
+    private void setMainObj(IomObject mainObj) {
+        this.mainObj = mainObj;
+    }
+
+    private Value[] getActualArguments() {
+        return actualArguments;
+    }
+
+    private void setActualArguments(Value[] actualArguments) {
+        this.actualArguments = actualArguments;
+    }</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>In der Methode <code>evaluate()</code> findet das Zusammenbasteln des <em>NBIdents</em> statt. Grundsätzlich stehen verschiedene Objekte und Werte in der Klasse zur Verfügung. So z.B. auch das komplette INTERLIS-Objekt (<code>mainObj</code>) bei dem der CONSTRAINT definiert ist.</p>
+</div>
+<div class="paragraph">
+ <p>Ist man damit fertig, muss man <code>ilivalidator</code> nur noch davon in Kenntnis setzen, dass es jetzt eine zusätzlich Klasse gibt, der er bitteschön berücksichtigen soll. Leicht naiv dachte ich, dass es reicht, wenn man die generierte Jar-Datei einfach in das <code>libs</code>-Verzeichnis von <code>ilivalidator</code> kopiert. Aber er wollte und wollte die Funktion nicht finden:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>Error: line 3972: FunctionTests.Control_points.Control_point: tid 90379a91-29e2-4960-a88f-822c16b8ef3b: Function is not yet implemented.</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Auch das explizite Setzen des Classpaths beim Java-Aufruf brachte nichts:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java line-numbers"><code class="language-java">java -cp 'libs/ilivalidator-extensions-0.0.1-SNAPSHOT.jar' -jar ilivalidator.jar --modeldir "http://models.geo.admin.ch;." control_points.xtf</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Profis schütteln den Kopf: Anscheinend kann man <code>-cp</code> und <code>-jar</code> <a href="https://www.youtube.com/watch?v=CptdTBDkK_g">nicht kombinieren</a>:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-java"><code class="language-java">java -cp '/Users/stefan/Apps/ilivalidator-0.10.0/ilivalidator.jar:/Users/stefan/Apps/ilivalidator-0.10.0/libs/*' org.interlis2.validator.Main --modeldir "http://models.geo.admin.ch;." control_points.xtf</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Sieht doof aus, ist aber egal. <em>In Production</em> kann man das sicher übersichtlicher lösen. Jedenfalls hat die Prüfung mit meiner Klasse ergeben, dass bei einem Fixpunkt die Nummer nicht stimmt. Oder das Abweichen von der definierten Logik wurde bewusst in Kauf genommen, da der Punkt ein Teil einer Punktgruppe ist und nur <a href="https://s.geo.admin.ch/7178989444">wenige Meter im anderen Kartenblatt</a> liegt.</p>
+</div>
+<div class="paragraph">
+ <p>Mit der Möglichkeit eigener Validierungsfunktionen öffnen sich nun viele Türen: So können Webservice oder Datenbanken angezapft werden, um die zu prüfenden Daten mit Referenz- oder Drittdaten (z.B. GWR) zu vergleichen.</p>
+</div>
+<div class="paragraph">
+ <p>Auf die Schnelle konnte ich zwei Dinge nicht umsetzen, die ich gerne wollte. Da ist der Vergleich eines Attributes mit einem Teil des Transferdateinamens. So wie ich den Code verstehe, ist der Transferdateiname unbekannt, da pro <code>IoxEvent</code> <a href="https://github.com/claeis/ilivalidator/blob/master/src/org/interlis2/validator/Validator.java#L130">geprüft</a> wird. Eventuell könnte man ihn in den Settings unterbringen. Die Settings stehen im <code>InterlisFunction</code>-Interface zur Verfügung. Vielleicht auch super unelegant…​</p>
+</div>
+<div class="paragraph">
+ <p>Das zweite Problem ist das Prüfen von LIST und BAG OF Geschichten. Da weiss ich sowieso noch nicht, ob ich die Syntax richtig verstanden habe und ich wünschte mir, dass man mit einem CONSTRAINT alle Elemente (in meinem Fall STRUCTURE) der BAG/LIST prüfen kann.</p>
+</div>
+<div class="paragraph">
+ <p>Eine Demo mit einer eigenen Funktion findet sich <a href="https://git.sogeo.services/stefan/ilivalidator-demo-2017-02-14">hier</a>. Das dazugehörige Java-Gefrickel gibt es <a href="https://git.sogeo.services/stefan/ilivalidator-extensions/src/master/src/ilivalidator-extensions">hier</a>.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/ilivalidator/index.html">#ilivalidator</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

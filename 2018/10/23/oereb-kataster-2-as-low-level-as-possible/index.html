@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ÖREB-Kataster: As low level as possible | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">ÖREB-Kataster: As low level as possible</h1>
+  <p class="post-date">2018-10-23</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Die Frage aus dem <a href="http://blog.sogeo.services/blog/2018/10/21/oereb-kataster-1-as-a-gradle-script.html">letzten Beitrag</a> «ÖREBlex: ja oder nein?» ist falsch gestellt. Es geht nicht direkt um die Anschaffung von OEREBlex, sondern vielmehr wie Dokumente im kantonalen ÖREB-Gesamtsystem (nennen wir es mal so) in den Daten eingebunden werden.</p>
+</div>
+<div class="paragraph">
+ <p>Der Gedanke, dass die Geobasisdaten mit den Rechtsvorschriften eine Einheit bilden und so die Eigentumsbeschränkung unmittelbar beschreiben, finde ich gut und plausibel. Das Transferstrukturteilmodell des Rahmenmodells und daran angelehnte MGDM und wohl einige KGDM bilden diese Aussage ab. Ganz vereinfacht sieht das so aus:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2018/10/23/geometrie-oereb-dokument.png" alt="Beziehung Geometrie - Oereb - Dokument">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Bei der modellbasierten Numerisierung der Nutzungsplanung war für uns - losgelöst vom Thema ÖEREB-Kataster - wichtig, dass neben den Geometrien eben auch die dazugehörigen Rechtsvorschriften und Beschlussdokumente miterfasst werden. Das kantonale Nutzungsplanungsmodell (resp. in letzter Konsequenz eben das Rahmenmodell) lässt dies zu. Gemäss der Abbildung von oben entspricht die Klasse <code>Eigentumsbeschränkung</code> in diesem Fall der Klasse <code>Typ</code> im kantonalen Modell.</p>
+</div>
+<div class="paragraph">
+ <p>Bestehende Ortsplanungen zu digitalisieren und die Verknüpfung mit Dokumenten herzustellen, die existieren und als HTTP-Ressource verfügbar sind, ist keine Hexerei. Die Herausforderung beginnt erst, wenn die Dokumente noch nicht existieren. Z.B. der Beschluss-RRB, Zonen- und Baureglemente oder allfällige Gestaltungspläne sind noch nicht vorhanden, falls eine komplette Ortsplanungsrevision oder Teilrevision gemacht wird. Erst recht ist die zukünftige URL noch nicht bekannt. Und so wie ich es verstanden habe, kommt hier ÖREBlex ins Spiel. Es kann unter anderem als «Bündelungsschicht» wie auch als Blick in die Zukunft dienen. D.h. man macht ein Päckli und das Päckli bekommt eine URL. Im Päckli selber muss noch kein Dokument vorhanden sein. Der Datenerfasser muss jetzt zu seinem <code>Typ</code> bloss einen Link erfassen. Ob die Dokumente, die für diese Eigentumsbeschränkung bereits vorhanden sind oder nicht, spielt keine Rolle. Dem Päckli kann man nun bei Abschluss den Beschluss-RRB und Rechtsvorschriften zuweisen.</p>
+</div>
+<div class="paragraph">
+ <p>Neben den auf der Hand liegenden Vorteilen, geht für mich hier aber die Einheit zwischen Geometrie und Rechtsvorschrift verloren. Zumindest auf der Persistenzschicht. Wenn wir das so machen würden und ein Kunde das KGDM der Nutzungsplanung bezieht, bekommt er die Geometrien und Typen, die auf einen Link zeigen, der mir eine Liste (oder XML, HTML, …​) mit weiteren Links zu den Dokumenten zurückliefert. Der Kunde muss mit diesen Rückgaberesultaten umgehen können und braucht dazu wohl oder übel weitere Software oder Skripte. Darum: Dokumente gehören gleichberechtigt zu den Geometrien in ein Datenmodell (sei es KGDM, MDGM oder in die Transferstruktur).</p>
+</div>
+<div class="paragraph">
+ <p>Will man das, braucht es wohl mehr organisatorische Koordination, was ich aber für machbar halte. Ein technisches Problem ist der Umgang mit der URL der zu verlinkenden aber noch nicht vorhandenen Dokumenten. Ab einem gewissen Zeitpunkt bei einer Ortsplanung, dürfte man wohl wissen, welche Dokumente entstehen werden. Frage: Was für Möglichkeiten gibt es, das nicht vorhandene Dokument resp. die URL zum nicht vorhandenen Dokument im Modell zu erfassen:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Jemand erstellt ein Dummy-PDF und stellt es als HTTP-Ressource bereit.</p>
+  </li>
+  <li>
+   <p>Man definiert zusammen Konventionen und garantiert die Einhaltung dieser Konventionen, z.B. Link zur HTTP-Ressource besteht aus BFS-Nummer, Typ des Dokumentes etc.</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Oder man verwendet das Prinzip der <a href="http://bibpurl.oclc.org/faq.html">PURL</a>: Eine PURL ist <a href="http://bibpurl.oclc.org/faq.html#toc1.2">funktional eine URL</a>. Anstelle der direkten URL auf das Dokument, erfasst/verlinkt man die PURL. Die PURL zeigt auf einen Server, der die zur PURL passende URL heraussucht und anschliessend ein simples HTTP redirect ausführt. Soweit technisch nichts neues. Was es nun braucht, ist jemand der dem Datenerfasser die PURL bei Bedarf liefert und wenn das Dokument vorhanden ist, dieses auf der Fileablage o.ä. ablegt. Garantiert werden muss das P = Persistent. Die PURL darf sich nicht ändern, sonst gewinnt man genau nichts.</p>
+</div>
+<div class="paragraph">
+ <p>Solange das Dokumente noch nicht real exisitert, liefert der PURL-Server den Statuscode 404 zurück. Wenn das Dokument vorhanden ist, wird ein Redirect mit Statuscode 302 gemacht.</p>
+</div>
+<div class="paragraph">
+ <p>Wie bekomme ich einen PURL-Server? Im Grundsatz braucht es sehr wenig: <a href="https://httpd.apache.org/">Apache</a> und eine Datenbank. Rewriten und Redirecten kann Apache mit dem <code>mod_rewrite</code> <a href="https://httpd.apache.org/docs/current/mod/mod_rewrite.html">Modul</a>. Völlig unpraktikabel wäre die Verwaltung der Redirects von PURL auf die URL direkt in der Apache-Config Datei. Apache kennt die <a href="https://httpd.apache.org/docs/current/mod/mod_rewrite.html">Direktive</a> <code>RewriteMap</code>. Diese Direktive definiert externe Funktionen im Kontext von <code>RewriteRule</code> und <code>RewriteCond</code>. So kann man als Datenquelle eine Textdatei angeben oder auch ein externes Programm (ganz allgemein), das via <code>STDIN</code> und <code>STDOUT</code> kommuniziert. Für unseren Anwendungsfall ist das Einbinden einer Datenbank verheissungsvoll. Dazu braucht Apache das <a href="https://httpd.apache.org/docs/2.4/mod/mod_dbd.html">Modul</a> <code>mod_dbd</code>. Mehr nicht.</p>
+</div>
+<div class="paragraph">
+ <p>Unter der Annahme, dass auf einem Ubuntu-Rechner Apache und PostgreSQL bereits vorhanden sind, braucht es folgendes:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-html language-markup">sudo apt-get install libaprutil1-dbd-pgsql
+sudo a2enmod rewrite
+sudo a2enmod dbd
+sudo /etc/init.d/apache2 restart</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Unter Umständen muss der Datenbanktreiber in das modules-Verzeichnis von Apache kopiert werden:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-html language-markup">sudo cp /usr/lib/x86_64-linux-gnu/apr-util-1/apr_dbd_pgsql*  /usr/lib/apache2/modules/</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Apache-Config-Datei muss ergänzt werden:</p>
+</div>
+<div class="paragraph">
+ <p>Folgende Befehle sind auszuführen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-html language-markup">&lt;Directory /var/www/html&gt;
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+&lt;/Directory&gt;
+
+&lt;IfModule mod_rewrite.c&gt;
+    DBDriver pgsql
+    DBDParams "hostaddr=192.168.50.8 user=ddluser password=ddluser dbname=edit"
+    DBDMin 4
+    DBDKeep 8
+    DBDMax 20
+    DBDExptime 300
+
+    RewriteEngine on
+
+    RewriteMap data "dbd:select resource_url from agi_oereb_purl.redirect_map where input_url=%s"
+
+    RewriteCond ${data:$1} =""
+    RewriteRule ^/(.*) - [R=404,L]
+    RewriteCond ${data:$1} !=""
+    RewriteRule ^/(.*) ${data:$1} [R=302]
+&lt;/IfModule&gt;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Vieles ist selbsterklärend. <code>RewriteMap</code> macht die Abfrage in der Datenbank mit <code>%s</code>= Pfad der URL. Dies <a href="http://bibpurl.oclc.org/faq.html#toc1.4">entspricht</a> dem <code>name</code>-Teil der PURL. Die Query liefert die URL zum Dokument zurück.</p>
+</div>
+<div class="paragraph">
+ <p>Falls die Query nichts findet (Zeile 19), wird der Statuscode 404 vom Webserver zurückgeliefert (Zeile 20). Wird etwas gefunden (Zeile 21), wird ein Redirect zum Dokument ausgeführt (Zeile 22).</p>
+</div>
+<div class="paragraph">
+ <p>Testhalber habe ich zwei Dummyrecords in der Tabelle erfasst:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2018/10/23/redirect-table.png" alt="Redirect Table DBeaver">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Mit <code>curl</code> kann man die Abfragen testen und sich die Statuscodes ausgeben lassen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-html language-markup">curl -X HEAD -I  http://192.168.50.8/foo</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>liefert:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-html language-markup">HTTP/1.1 302 Found
+Date: Tue, 23 Oct 2018 18:59:26 GMT
+Server: Apache/2.4.29 (Ubuntu)
+Location: https://geoweb.so.ch/zonenplaene/Zonenplaene_pdf/34-Messen/Reglemente/034_ZR.pdf
+Content-Type: text/html; charset=iso-8859-1</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wird ein Dokument nicht gefunden, soll 404 ausgeliefert werden:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-html language-markup">curl -X HEAD -I  http://192.168.50.8/fubar</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>liefert:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-html language-markup">HTTP/1.1 404 Not Found
+Date: Tue, 23 Oct 2018 19:00:15 GMT
+Server: Apache/2.4.29 (Ubuntu)
+Content-Type: text/html; charset=iso-8859-1</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Der Blick in die Zukunft kann mit dem Prinzip PURL gemacht werden. Es muss dafür nicht eine teure Spezialsoftwarelösung her, die für etwas entwickelt wurde, für das es Lösungen gibt, die sehr einfach und entsprechend transparent sind. Eine einfache Lösung mit Apache und PostgreSQL passt zu unserer Organisation, die sich mit beiden Produkten bestens auskennt und bereits täglich im Einsatz hat.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/oereb/index.html">#ÖREB</a> 
+      <a href="/tags/oereb-kataster/index.html">#ÖREB-Kataster</a> 
+      <a href="/tags/apache/index.html">#Apache</a> 
+      <a href="/tags/oereblex/index.html">#ÖREBlex</a> 
+      <a href="/tags/postgresql/index.html">#PostgreSQL</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

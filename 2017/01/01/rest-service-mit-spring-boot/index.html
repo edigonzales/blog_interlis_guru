@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REST-Service mit Spring Boot | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">REST-Service mit Spring Boot</h1>
+  <p class="post-date">2017-01-01</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Frameworks, Bibliotheken und dergleichen für REST-Service gibt es wie Sand am Meer. Für <a href="http://blog.sogeo.services/blog/2016/12/24/kgdi-the-next-generation-1.html">SO!GIS 2.0</a> werden wir sicher etwas Anständiges erhalten. Programmiersprachlich wollen wir uns in der möglichen Auswahl aber auf Java und Python beschränken. Als Freund von Java und weil ich die Webdienste für <a href="https://sogeo.services/ili2gpkg/">ili2gpkg</a>, <a href="https://sogeo.services/freeframe/">Freeframe</a> und <a href="https://interlis2.ch/ilivalidator/">ilivalidator</a> mit <a href="https://projects.spring.io/spring-boot/">Spring Boot</a> gemacht habe, wollte ich ausprobieren, wie weit und wie gut man im Spring-Universum einen REST-Service zusammenbasteln kann.</p>
+</div>
+<div class="paragraph">
+ <p>Das soll kein Technologie-Vorentscheid sein, sondern mir das Gefühl geben, was geht, wo kann es klemmen, was sind mögliche Stolperfallen etc.</p>
+</div>
+<div class="paragraph">
+ <p>Etwas was mir an Spring Boot gefällt, ist wie schnell man wie sehr wenig Code sehr weit kommt. Praktikabel finde ich ebenfalls, dass man die ganze Anwendung kapseln kann. Ob das genau einem <a href="https://blog.codecentric.de/en/2015/01/self-contained-systems-roca-complete-example-using-spring-boot-thymeleaf-bootstrap/">«Self-Contained-System»</a> entspricht, weiss ich zwar nicht, jedoch passt es für mich. Anstelle einer WAR-Datei, die man in einem Servlet-Container deployen muss, kann die Spring Boot-Anwendung mit einem embedded Container ausgeliefert werden.</p>
+</div>
+<div class="paragraph">
+ <p>Ebenfalls interessant ist die Tatsache, dass man ein halbwegs <a href="http://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html">«production ready deployment»</a> ziemlich einfach hinbekommt. Zumindest auf Linux-Maschinen. Viele Fragestellungen (Logging, Service) kann man elegant konfigurieren.</p>
+</div>
+<div class="paragraph">
+ <p>Für die Umsetzung eines REST-Services mit Spring Boot braucht es je nach Anforderung und Wünschen ein paar weitere <a href="https://git.sogeo.services/stefan/agi-rest-service/src/master/src/agi-rest-service/pom.xml">Abhängigkeiten</a>. Entweder von Spring selbst oder dann halt Klassiker wie z.B. JDBC-Treiber. Erwähnenswert sind <a href="http://docs.jboss.org/hibernate/orm/5.2/userguide/html_single/Hibernate_User_Guide.html#spatial"><em>Hibernate Spatial</em></a> und für das Serialisieren resp. Deserialisieren von Geometrien eine weitere <a href="https://github.com/bedatadriven/jackson-datatype-jts">Bibliothek</a>.</p>
+</div>
+<div class="paragraph">
+ <p>Als Beispieldatensatz verwende ich die Bienenstandorte des Kantons. Die Datenbanktabelle habe ich in eine Shapedatei gedumped und das Ganze anschliessend in ein kleines INTERLIS-Modell gequetscht. Ganz simpel, nur eine Klasse:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2017/01/01/dm_bienenstandorte.png" alt="Datenmodell Bienenstandorte">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Für den Demodatensatz ist das unnötig, aber wenn man das Ganze - auch nur aufgrund von Testzwecken - auf verschiedenen Systemen ein paar Mal aufsetzen will/muss, lernt man es zu schätzen, wenn man <a href="http://www.eisenhutinformatik.ch/interlis/ili2pg/">plattformunabhängige Werkzeuge</a> hat, die den Datenimport/-export immer gleich machen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">java -jar /Users/stefan/Apps/ili2pg-3.5.1/ili2pg.jar --dbhost 192.168.50.4 --dbdatabase xanadu2 --dbusr stefan --dbpwd ziegler12 --dbschema alw_bienenstandorte --disableValidation --nameByTopic --sqlEnableNull --createGeomIdx --createFkIdx --strokeArcs --models SO_Bienenstandorte_20161227 --modeldir "http://models.geo.admin.ch/;." --defaultSrsCode 2056 --import alw_bienenstandorte_20161225.xtf</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Und schon sind die Bienenstandorte (893 Standorte) in der Datenbank:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2017/01/01/postico_01.png" alt="Bienenstandorte in DB">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Alles was es jetzt für einen funktionierenden REST-Service braucht sind mindestens eine Klasse und ein Interface (natürlich neben den üblichen Spring Boot-Klassen etc.). Als erstes braucht es eine «resource representation class». Nomen est omen: diese Klasse repräsentiert die REST-Ressource. In unserem Fall müssen wir noch ein paar Annotations anbringen, damit Spring Boot weiss, dass es sich um eine Datenbank-Tabelle handelt und wie das Schema und die Tabelle heisst. Schlussendlich ist es aber nicht Anderes als ein POJO. Das Beispiel gibt es <a href="https://git.sogeo.services/stefan/agi-rest-service/src/master/src/agi-rest-service/src/main/java/org/catais/rest/domain/ch/so/alw/Bienenstandort.java">hier</a>.</p>
+</div>
+<div class="paragraph">
+ <p>Nun müssen wir ein Repository erstellen indem wir ein Interface <a href="https://git.sogeo.services/stefan/agi-rest-service/src/master/src/agi-rest-service/src/main/java/org/catais/rest/repository/ch/so/alw/BienenstandortRepository.java">erweitern</a>. Interessanterweise müssen wir das Interface selber nicht implementieren. Auch die <a href="https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#jpa.query-methods">out-of-the-box Queries</a> müssen wir nicht implementieren. Hier kommt der Spring-Feenstaub zum Zug. Diese «findByXXX»-Abfragen gibt es in Verbindung mit einer Datenbank gratis. Im Interface können wir auch noch den Namen wählen, wie die Ressource angesprochen werden soll. In unserem Fall: <code>ch.so.alw.bienenstandort</code>.</p>
+</div>
+<div class="paragraph">
+ <p>Mit der Klasse und dem Interface bekommt man bereits einen funktionierenden REST-Service. Als Zugabe ist dieser REST-Service bereits «Hypermedia-Driven» mit dem <a href="https://en.wikipedia.org/wiki/Hypertext_Application_Language">HAL-Ausgabeformat</a>. So in der Gänze verstanden, habe ich diese HATEOAS-Sache jedenfalls noch nicht. Erster Eindruck: da wird dem REST-Service noch bisschen «Intelligenz» eingehaucht. Und ebenfalls sind die Resultate gepaged (resp. wurde so definiert im Repository), dh. es werden nicht alle 893 Bienenstandorte auf einmal zurückgeliefert, sondern nur immer 20 Stück und der Client muss die weiteren Pages anfordern:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">{
+  "_embedded" : {
+    "/ch.so.alw.bienenstandort" : [ {
+      "bstnr" : "102920",
+      "jahr" : 2017,
+      "pid_2015" : 207814,
+      "pid_2011" : 9209,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2612608.4948999994, 1250397.3973999992 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/4"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/4"
+        }
+      }
+    }, {
+      "bstnr" : "48016",
+      "jahr" : 2017,
+      "pid_2015" : 604435,
+      "pid_2011" : 131414,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2601152.9639, 1258610.9426999986 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/5"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/5"
+        }
+      }
+    }, {
+      "bstnr" : "72184",
+      "jahr" : 2017,
+      "pid_2015" : 601831,
+      "pid_2011" : 128795,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2597261.348700002, 1228547.4364 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/6"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/6"
+        }
+      }
+    }, {
+      "bstnr" : "102924",
+      "jahr" : 2017,
+      "pid_2015" : 207788,
+      "pid_2011" : 9182,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2613244.4734000005, 1248688.3872000016 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/7"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/7"
+        }
+      }
+    }, {
+      "bstnr" : "102806",
+      "jahr" : 2017,
+      "pid_2015" : 207826,
+      "pid_2011" : 9222,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2608493.4569999985, 1247794.4199 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/8"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/8"
+        }
+      }
+    }, {
+      "bstnr" : "82568",
+      "jahr" : 2017,
+      "pid_2015" : 205965,
+      "pid_2011" : 7008,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2631996.5089999996, 1240138.5654999986 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/9"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/9"
+        }
+      }
+    }, {
+      "bstnr" : "72272",
+      "jahr" : 2017,
+      "pid_2015" : 473947,
+      "pid_2011" : 103687,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2597749.344300002, 1227845.4373999983 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/10"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/10"
+        }
+      }
+    }, {
+      "bstnr" : "41612",
+      "jahr" : 2017,
+      "pid_2015" : 201334,
+      "pid_2011" : 1346,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2616852.5084999986, 1258628.4717999995 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/11"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/11"
+        }
+      }
+    }, {
+      "bstnr" : "62016",
+      "jahr" : 2017,
+      "pid_2015" : 605250,
+      "pid_2011" : 132231,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2609550.3222999983, 1225258.332800001 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/12"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/12"
+        }
+      }
+    }, {
+      "bstnr" : "62140",
+      "jahr" : 2017,
+      "pid_2015" : 207633,
+      "pid_2011" : 9020,
+      "status_bst" : "Aktiv",
+      "saisonal" : "1",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2609506.3486, 1229524.3418000005 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/13"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/13"
+        }
+      }
+    }, {
+      "bstnr" : "102732",
+      "jahr" : 2017,
+      "pid_2015" : 203788,
+      "pid_2011" : 3813,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2608305.4657000005, 1250274.4360999987 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/14"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/14"
+        }
+      }
+    }, {
+      "bstnr" : "62004",
+      "jahr" : 2017,
+      "pid_2015" : 602420,
+      "pid_2011" : 129390,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2604411.054299999, 1223172.8467000015 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/15"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/15"
+        }
+      }
+    }, {
+      "bstnr" : "31484",
+      "jahr" : 2017,
+      "pid_2015" : 602532,
+      "pid_2011" : 129502,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2604137.3066000007, 1225322.382199999 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/16"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/16"
+        }
+      }
+    }, {
+      "bstnr" : "41668",
+      "jahr" : 2017,
+      "pid_2015" : 207610,
+      "pid_2011" : 8995,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2601171.401799999, 1256667.4970000014 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/17"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/17"
+        }
+      }
+    }, {
+      "bstnr" : "58006",
+      "jahr" : 2017,
+      "pid_2015" : 605293,
+      "pid_2011" : 132274,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2639746.5154, 1254536.799800001 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/18"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/18"
+        }
+      }
+    }, {
+      "bstnr" : "72284",
+      "jahr" : 2017,
+      "pid_2015" : 605172,
+      "pid_2011" : 132151,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2610135.3605000004, 1234627.3381999992 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/19"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/19"
+        }
+      }
+    }, {
+      "bstnr" : "31520",
+      "jahr" : 2017,
+      "pid_2015" : 201191,
+      "pid_2011" : 1202,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2603626.3046000004, 1221320.3414999992 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/20"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/20"
+        }
+      }
+    }, {
+      "bstnr" : "18006",
+      "jahr" : 2017,
+      "pid_2015" : 605255,
+      "pid_2011" : 132236,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2628381.2760000005, 1235816.4164999984 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/21"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/21"
+        }
+      }
+    }, {
+      "bstnr" : "102936",
+      "jahr" : 2017,
+      "pid_2015" : 604431,
+      "pid_2011" : 131410,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2605077.9497000016, 1248073.3953999989 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/22"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/22"
+        }
+      }
+    }, {
+      "bstnr" : "41736",
+      "jahr" : 2017,
+      "pid_2015" : 207669,
+      "pid_2011" : 9058,
+      "status_bst" : "Aktiv",
+      "saisonal" : "0",
+      "status_btr" : "Aktiv",
+      "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)",
+      "standort" : {
+        "type" : "Point",
+        "coordinates" : [ 2616021.4771, 1252594.4061999992 ]
+      },
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/23"
+        },
+        "bienenstandort" : {
+          "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/23"
+        }
+      }
+    } ]
+  },
+  "_links" : {
+    "first" : {
+      "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort?page=0&amp;size=20"
+    },
+    "self" : {
+      "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort"
+    },
+    "next" : {
+      "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort?page=1&amp;size=20"
+    },
+    "last" : {
+      "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort?page=44&amp;size=20"
+    },
+    "profile" : {
+      "href" : "http://localhost:8884/v1/rest/layer/profile/ch.so.alw.bienenstandort"
+    },
+    "search" : {
+      "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/search"
+    }
+  },
+  "page" : {
+    "size" : 20,
+    "totalElements" : 893,
+    "totalPages" : 45,
+    "number" : 0
+  }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Diese «Intelligenz» macht sich vor allem in der Verlinkung bemerkbar. So werden z.B. die Links auf die nächste und vorherige <em>Page</em> angezeigt oder ein Link auf die vorhandenen Suchanfragen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">{
+  "_links" : {
+    "findByBstnr" : {
+      "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/search/findByBstnr{?bstnr,page,size,sort}",
+      "templated" : true
+    },
+    "self" : {
+      "href" : "http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/search"
+    }
+  }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Nachdem man sich die Zusatzfunktionalitäten ein wenig zu Gemüte geführt hat, kann man mit den bekannten vier Verben Daten abfragen, erfassen, ändern und löschen.</p>
+</div>
+<div class="paragraph">
+ <p>Daten abfragen / GET:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">curl -X GET http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/search/findByBstnr?bstnr=102920</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Daten erfassen / POST:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">curl -H "Content-Type: application/json" -X POST -d '{"bstnr" : "1", "jahr" : 2017, "pid_2015" : 207669, "pid_2011" : 9058, "status_bst" : "Aktiv", "saisonal" : "0", "status_btr" : "Aktiv", "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)", "standort" : {"type" : "Point", "coordinates" : [ 2600000.123, 1200000.456 ]}}' http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Daten löschen / PUT:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">curl -H "Content-Type: application/json" -X PUT -d '{"bstnr" : "1", "jahr" : 2525, "pid_2015" : 207669, "pid_2011" : 9058, "status_bst" : "Aktiv", "saisonal" : "0", "status_btr" : "Aktiv", "kommentar" : "Export Gelan-2015;(19.12.2016; 22:31)","standort" : {"type" : "Point", "coordinates" : [ 2600000.123, 1200000.456 ]}}' http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/4</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Daten löschen / DELETE:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">curl -X DELETE http://localhost:8884/v1/rest/layer/ch.so.alw.bienenstandort/4</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Etwas was mir momentan noch nicht klar ist, ist der Umgang mit verschiedenen Koordinatensystemen. Verwendet man als Codierung für die Geometrien GeoJSON gibt keine Möglichkeit mehr das Koordinatensystem <a href="https://tools.ietf.org/html/rfc7946">anzugeben</a>. In der ersten Spezifikation gab es die Möglichkeit, nur hat man das in freier Wildbahn auch nie wirklich gesehen. Wahrscheinlich läuft es darauf hinaus, dass der REST-Service pro Ressource konsquenterweise nur ein Koordinatensystem unterstützen kann. Lieber in sauber nur ein Koordinatensystem als mit viel Geknorze was reinbasteln…​</p>
+</div>
+<div class="paragraph">
+ <p>Eine andere Frage ist eher <em>Spring</em>-bezogen. Nämlich der Umgang mit räumlichen Abfragen. Grundsätzlich ist dank <em>Hibernate Spatial</em> und der Jackson-Erweiterung für das De-/Serialisieren der Geometrien der Umgang mit Geodaten soweit schmerzlos. Ganz so out-of-the-box scheinen die räumlichen Abfragen nicht zu gehen. Für einen anderen Testdatensatz (die Nachführungskreise der amtlichen Vermessung) habe ich <a href="https://git.sogeo.services/stefan/agi-rest-service/src/master/src/agi-rest-service/src/main/java/org/catais/rest/repository/ch/so/agi/AV_NachfuehrungskreisRepository.java">weitere Queries im Repository-Interface</a> definiert:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">{
+  "_links" : {
+    "findByKreisname" : {
+      "href" : "http://localhost:8884/v1/rest/layer/nf_kreis/search/findByKreisname{?kreisname,page,size,sort}",
+      "templated" : true
+    },
+    "findByPerimeter" : {
+      "href" : "http://localhost:8884/v1/rest/layer/nf_kreis/search/findByPerimeter{?x,y}",
+      "templated" : true
+    },
+    "findByKreisnameLike" : {
+      "href" : "http://localhost:8884/v1/rest/layer/nf_kreis/search/findByKreisnameLike{?kreisname,page,size,sort}",
+      "templated" : true
+    },
+    "self" : {
+      "href" : "http://localhost:8884/v1/rest/layer/nf_kreis/search"
+    }
+  }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Neben der schicken «findByKreisnameLike»-Query, mit der man genau wie bei Datenbanken «Like»-Abfragen durchführen kann, habe ich natürlich auch etwas Räumliches definiert. Hier im konkreten Fall etwas Ähnliches wie eine WMS-GetFeatureInfo-Abfrage. Um das mit möglichst wenig Aufwand hinzukriegen, habe ich eine native PostgreSQL/PostGIS-Query im Repository definiert, was jetzt natürlich sehr, sehr, seeeeehr unschön ist. Eine bessere und nachhaltigere Alternative ist das Schreiben von «Custom Queries» in dem man ein eigenes Repository-Interface implementiert (was man anscheinend sowieso für read-only Repositories machen muss). Da bin ich mir aber nicht mehr sicher, ob diese Queries noch im <em>search</em>-Link auftauchen, was wiederum sehr schade wäre.</p>
+</div>
+<div class="paragraph">
+ <p><em>Fazit:</em> Das Spring-Universum liefert schon sehr viel, um effizient REST-Service anbieten zu können. Hier gilt auch ausnahmsweise einmal «Spatial is (ganz klein wenig) special», da man sicher noch für räumliche Abfragen klären muss, wie gut sich das umsetzen liesse. Die interessantere Frage ist aber unabhängig vom eingesetzten Produkt und betrifft den Betrieb/Konfiguration des REST-Services: Welche Tabellen / Views als REST-Service mit welchen Alias-Namen der Attribute angeboten werden, steht in Zukunft in unserem <a href="http://blog.sogeo.services/blog/2016/12/24/kgdi-the-next-generation-1.html">Metamodell</a>. Was man wahrscheinlich nicht möchte, ist das manuelle Erstellen der benötigten Klassen, Interfaces, Rechte etc. im REST-Service. Entweder könnte sich der REST-Service direkt aus dem Metamodell bedienen. Da ist mir jedoch gar nichts bekannt. Oder aber es wird etwas Ähnliches wie einen Code-Generator für diese Objekte geben. Da müssen die Profis ran. TBD.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/kgdi/index.html">#KGDI</a> 
+      <a href="/tags/gdi/index.html">#GDI</a> 
+      <a href="/tags/know-your-gdi/index.html">#know your gdi</a> 
+      <a href="/tags/rest/index.html">#REST</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/spring-boot/index.html">#Spring Boot</a> 
+      <a href="/tags/postgresql/index.html">#PostgreSQL</a> 
+      <a href="/tags/postgis/index.html">#PostGIS</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

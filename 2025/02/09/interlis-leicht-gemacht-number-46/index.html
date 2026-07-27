@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTERLIS leicht gemacht #46 - INTERLIS, GRETL und DuckDB: A match made in heaven | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">INTERLIS leicht gemacht #46 - INTERLIS, GRETL und DuckDB: A match made in heaven</h1>
+  <p class="post-date">2025-02-09</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>In einer Geodateninfrastruktur fällt eine Unmenge an Konfiguration an. Unter Konfiguration verstehe ich in diesem Kontext nicht die direkte, technische Steuerung einer Software (z.B. wie viel RAM wird der Software zugewiesen), sondern z.B. die Darstellung eines WMS-Layers. Im Falle von QGIS wäre das eine QML-Datei. Oder auch das INTERLIS-Datenmodell kann man als Konfigurationsartefakt ansehen. Ebenso unsere <a href="https://github.com/sogis/gretljobs">GRETL-Jobs</a>, die aus einer <a href="https://gradle.org">Gradle</a> Build-Datei und in der Regel aus SQL-Dateien bestehen.</p>
+</div>
+<div class="paragraph">
+ <p>Unsere Konfigurationen sind an unterschiedlichen Orten gespeichert und werden mit unterschiedlichen Ansätzen bearbeitet. Die Dienste (WMS, WFS, Dataservice) und die Datenabgabe werden über eine Webanwendung bearbeitet. Z.B. wählt man eine Datenbanktabelle aus, lädt die QML-Datei hoch und definiert unter Umständen noch ein paar Aliase für die Attributnamen. Diese Informationen werden anschliessend in einer Datenbank gespeichert und daraus die QGS-Datei für QGIS-Server hergestellt. Ein weiterer Teil unserer Konfigruation wird in Git-Repositories gespeichert. Dazu gehören die GRETL-Jobs und die Schema-Jobs (dienen zum Anlegen von Datenbankschemen mit <a href="https://gretl.app">GRETL</a>). Das «GUI» ist der Texteditor nach Wahl. Zu guter Letzt liegt der Master sämtlicher Datenmodelle im <a href="https://github.com/sogis/sogis-interlis-repository">Datenmodell-Repository</a>.</p>
+</div>
+<div class="paragraph">
+ <p>Obwohl sich einiges über eine längere Zeit entwickelt hat, ist das Grundkonzept circa sechs bis sieben Jahre alt und in dieser Zeit konnten wir viele Erfahrungen sammeln. Obwohl wir nicht direkt unzufrieden mit der Webanwendung sind, bin ich der Meinung, dass wir erfolgreicher mit dem Git-Ansatz arbeiten. Das hängt vor allem damit zusammen, dass die Webanwendung sehr umfangreich geworden ist und immer mehr verknüpfte Informationen verwalten muss. Dadurch ist sie leider auch nicht intuitiver geworden. Funktional bietet sie viel: so kann ich z.B. auf Knopfdruck herausfinden, welche Datenbanktabelle in welchem WMS-Layer steckt. Dieses Wissen ist insbesondere bei Modelländerungen (und daraus folgend Datenbankschemaänderungen) wichtig.</p>
+</div>
+<div class="paragraph">
+ <p>Die Grundidee ist, dass wir sämtliche Konfiguration in Zukunft in einem Themen-Git-Repository speichern und — falls immer sinnvoll möglich — nur noch mit dem Texteditor arbeiten. Am liebsten hätten wir pro Datenthema ein eigenes Git-Repository aber wahrscheinlich machen wir ein Mono-Repo mit den Themen als Unterordner. Bei der Menge an Themen scheint uns das übersichtlicher zu sein. Nehmen wir als Beispiel das Thema <a href="https://geo.so.ch/map/?k=c46753707"><em>Bauzonengrenzen</em></a>. Heute gibt es im GRETL-Jobs-Repository den Unterordner <a href="https://github.com/sogis/gretljobs/tree/main/arp_bauzonengrenzen_pub"><em>arp_bauzonengrenzen_pub</em></a>. In diesem Unterordner steckt der GRETL-Job, der die Daten aus der Edit-DB herstellt und in der Pub-DB speichert. Ebenfalls gehört der Export nach XTF, GeoPackage und Shapefile dazu. Dieser GRETL-Job würde im Themen-Repo im Ordner <em>arp_bauzonen</em> zukünftig im Unterordner <em>gretl</em> zu liegen kommen. Der Schema-Job, mit dem wir das Schema in der Datenbank anlegen, im Unterordner <em>schema</em>. Das Datenmodell im Unterordner <em>ili</em> etc. pp. Notwendige Konfigurationen für die verschiedenen <a href="https://www.duden.de/rechtschreibung/Software">Softwares</a> (Dienste, Datenabgabe, …​) würden mit GRETL in einer Pipeline (Github-Action, Jenkins, …​) hergestellt.</p>
+</div>
+<div class="paragraph">
+ <p>Zwei schnell identifizierte Herausforderungen sind die referentielle Integrität, die es mit dem neuen Ansatz nicht geschenkt gibt und die Frage nach dem passenden Format für die Datenerfassung im Texteditor. Anhand eines konkreten Beispieles (die Datenabgabe) können Lösungen für beide Herausforderungen gezeigt werden. Ich verwende hier Statistikdaten und nicht unsere Geodaten. Grund dafür ist, dass wir womöglich zukünftig die eine oder andere Synergie nutzen wollen. Alles in allem ist der Prozess sehr ähnlich aber einfacher. Mein Themen-Git-Repo sieht für vier Themen so aus:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/02/09/themenrepo-01.png" alt="Themenrepo">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Man erkennt die vier Themen: zwei vom AGI, je eines vom AWA und der MFK. Diese sind immer gleich aufgebaut. Es gibt einen <em>ili</em>- und einen <em>meta</em>-Unterordner. Fehlen tut noch mindestens der <em>gretl</em>-Unterordner mit dem GRETL-Job, der die Daten entegennimmt, in eine Parquet-Datei umwandelt und auf eine Ablage kopiert. Das Datenmodell im <em>ili</em>-Ordner wird benötigt, um das «best practice Datenformat CSV» (Anonym, 2025) zu prüfen. Wenn die Daten bereitgestellt werden, braucht es noch Metadaten dazu. Das sind eine Beschreibung, Stichworte, Publikationsdatum etc. Die ersten beiden sind statisch und können einmalig definiert werden. Das Publikationsdatum ist dynamisch und ändert sich mit jeder Publikation der Daten. Die statischen Daten speichern wir in einer JSON-Datei <code>thema.json</code> im Unterordner <em>meta</em>. Der Inhalt der Datei ist circa folgender:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">{
+    "ID" : "ch.so.mfk.fahrzeugbestand",
+    "Titel" : "Fahrzeugbestand",
+    "Beschreibung" : "Fahrzeugbestand seit 1991 im Kanton Solothurn gruppiert in verschiedene Kategorien. Wird jährlich aktualisiert.",
+    "Datenherr" : "ch.so.mfk",
+    "Modell" : "SO_MFK_Fahrzeugbestand_20250201",
+    "Tags" : [
+        "Fahrzeug",
+        "Bestand",
+        "PKW",
+        "Auto",
+        "Lastwagen",
+        "Anzahl"
+    ]
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Zwei Attribute sind von besonderem Interesse: Die <code>ID</code> darf natürlich in der gesamten Dateninfrastruktur nur einmal vorkommen. Heute nimmt mir die Datenbank diese Aufgabe ab. Ohne Datenbank muss ich das anders lösen. Das zweite interessante Attribut ist der <code>Datenherr</code>. Natürlich wird später für den Benutzer bei den Metadaten nicht einfach <code>ch.so.mfk</code> stehen, sondern die normale Adresse mit Kontaktdaten. Hier in der JSON-Datei steht nur der Fremdschlüssel. Und ja, er ist sprechend und folgt einer Logik. Aber dünkt mich handlebar. Die Adresse und Kontaktdaten der Ämter stecken in einer XTF-Datei <code>amt.xtf</code> im Ordner <code>stammdaten</code>.</p>
+</div>
+<div class="paragraph">
+ <p>Das Publikationsdatum wird während der Datenpublikation mit einem GRETL-Job ebenfalls in eine JSON-Datei geschrieben. Diese wird bei den publizierten Daten gespeichert (hier z.B. S3) und nicht im Themen-Repo. In der Datei steckt nur die ID und das Datum:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-json line-numbers"><code class="language-json">{
+    "ID" : "ch.so.mfk.fahrzeugbestand",
+    "publiziertAm" : "2025-02-01"
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wie kann man verhindern, dass die <code>ID</code> wirklich nur einmal vorkommt ist? Und wie kann ich eine Konfigurationsdatei mit allen Themen herstellen, die ich für meine Datenabgabe-Anwendung benötige und auch das Publikationsdatum beinhaltet und die korrekte Adresse des Datenherrn? Die Antwort ist natürlich <em>INTERLIS</em>, GRETL und <a href="https://duckdb.org/">DuckDB</a>.</p>
+</div>
+<div class="paragraph">
+ <p>Als erstes braucht es ein Metamodell. Ein unvollständiges kann z.B. so aussehen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-interlis line-numbers"><code class="language-interlis">INTERLIS 2.4;
+
+MODEL SO_AGI_Metadaten_20250202 (de)
+AT "https://agi.so.ch"
+VERSION "2025-02-02" =
+  DOMAIN
+
+    SOOID = OID TEXT*255;
+
+  STRUCTURE Amt_ =
+    Name : MANDATORY TEXT;
+    Abkuerzung : TEXT*10;
+    Abteilung : TEXT;
+    AmtImWeb : MANDATORY URI;
+    Zeile1 : TEXT*50;
+    Zeile2 : TEXT*50;
+    Strasse : MANDATORY TEXT*50;
+    Hausnr : MANDATORY TEXT*10;
+    PLZ : MANDATORY TEXT*4;
+    Ort : MANDATORY TEXT*100;
+  END Amt_;
+
+  TOPIC Amt =
+    OID AS SO_AGI_Metadaten_20250202.SOOID;
+
+    CLASS Amt EXTENDS SO_AGI_Metadaten_20250202.Amt_ =
+      UNIQUE Abkuerzung, Abteilung;
+    END Amt;
+  END Amt;
+
+  TOPIC ThemaPublikation =
+    OID AS SO_AGI_Metadaten_20250202.SOOID;
+
+    CLASS ThemaPublikation =
+        ID : MANDATORY TEXT*100;
+        Titel : MANDATORY TEXT*200;
+        Beschreibung : TEXT*2000;
+        Datenherr : MANDATORY SO_AGI_Metadaten_20250202.Amt_;
+        Modell : TEXT*100;
+        publiziertAm : INTERLIS.XMLDate;
+        Tags : TEXT;
+        UNIQUE ID;
+    END ThemaPublikation;
+
+  END ThemaPublikation;
+
+END SO_AGI_Metadaten_20250202.</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Klasse <code>Amt</code> im Topic <code>Amt</code> benötige ich zum Vorhalten der Ämterinformationen. Die Klasse <code>ThemaPublikation</code> im Topic <code>ThemaPublikation</code> brauche ich zum Herstellen der Konfigurationsdatei für meine Datenabgabe-Software. In dieser Klasse sieht man, dass <code>ID</code> eindeutig sein muss. Wie geht es weiter?</p>
+</div>
+<div class="paragraph">
+ <p>Es braucht einen GRETL-Job, der sowohl lokal beim Entwickeln resp. bei der Bearbeitung der Informationen ausgeführt werden kann wie auch in einer Pipeline. Es wird mehrere Jobs geben, da sie verschiedene Zwecke erfüllen müssen. Geht es nur darum zu prüfen, ob die ID eindeutig ist, muss ich die erwähnte Konfigurationsdatei für die Datenabgabe-Software nicht herstellen. Und es wird weitere Konfigurationsdateien geben, die ebenfals mittels GRETL-Jobs hergestellt werden (und weiteren Klassen im Metamodell). Der GRETL-Job für das Herstellen der Konfigurationsdatei sieht so aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-gradle line-numbers"><code class="language-gradle">import java.nio.file.Paths
+import ch.so.agi.gretl.tasks.*
+import ch.so.agi.gretl.api.*
+import de.undercouch.gradle.tasks.download.Download
+
+apply plugin: 'ch.so.agi.gretl'
+apply plugin: 'de.undercouch.download'
+
+defaultTasks 'uploadToExoscale'
+
+def awsAccessKey = System.getenv("AWS_ACCESS_KEY_ID")
+def awsSecretAccessKey = System.getenv("AWS_SECRET_ACCESS_KEY")
+def awsRegion = System.getenv("AWS_DEFAULT_REGION")
+def awsEndpoint = System.getenv("AWS_ENDPOINT_URL")
+
+tasks.register("createStammdatenSchema", Ili2duckdbImportSchema) {
+    dbfile = file("shubidu.duckdb")
+    models = "SO_AGI_Metadaten_20250202"
+    modeldir = rootProject.projectDir.toString() + "/../../_ili/" + ";http://models.interlis.ch"
+    dbschema = "stammdaten"
+    nameByTopic = true
+    smart2Inheritance = true
+    createEnumTabs = true
+}
+
+tasks.register("importStammdaten", Ili2duckdbImport) {
+    dependsOn 'createStammdatenSchema'
+    dbfile = file("shubidu.duckdb")
+    models = "SO_AGI_Metadaten_20250202"
+    modeldir = rootProject.projectDir.toString() + "/../../_ili/" + ";http://models.interlis.ch"
+    dbschema = "stammdaten"
+    dataFile = file("../../_stammdaten/amt.xtf")
+}
+
+tasks.register("createKonfigSchema", Ili2duckdbImportSchema) {
+    dependsOn 'importStammdaten'
+    dbfile = file("shubidu.duckdb")
+    models = "SO_AGI_Metadaten_20250202"
+    modeldir = rootProject.projectDir.toString() + "/../../_ili/" + ";http://models.interlis.ch"
+    dbschema = "konfig"
+    nameByTopic = true
+    smart2Inheritance = true
+    createEnumTabs = true
+}
+
+def pwd = rootProject.projectDir.toString()
+def dbUri = "jdbc:duckdb:$pwd/shubidu.duckdb".toString()
+def dbUser = ""
+def dbPass = ""
+
+tasks.register("createKonfigData", SqlExecutor) {
+    dependsOn 'createKonfigSchema'
+    database = [dbUri, dbUser, dbPass]
+    sqlFiles = ['create_konfig_data.sql']
+}
+
+tasks.register("exportKonfigData", Ili2duckdbExport) {
+    dependsOn 'createKonfigData'
+    dbfile = file("shubidu.duckdb")
+    models = "SO_AGI_Metadaten_20250202"
+    modeldir = rootProject.projectDir.toString() + "/../../_ili/" + ";http://models.interlis.ch"
+    dbschema = "konfig"
+    dataFile = file("themen_publikation.xtf")
+}
+
+tasks.register('uploadToExoscale', S3Upload) {
+    dependsOn 'exportKonfigData'
+    accessKey = awsAccessKey
+    secretKey = awsSecretAccessKey
+    sourceFile = file('themen_publikation.xtf')
+    endPoint = awsEndpoint
+    region = awsRegion
+    bucketName = 'XXXXX.YYYYY.ZZZZZ'
+    acl = "public-read"
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Als erstes importiere ich die Stammdaten (mit den Ämterinfos) in eine DuckDB. Anschliessend erstelle ich ein weiteres Schema <code>konfig</code> in der gleichen DuckDB. In diesem Schema muss ich aus den vorliegenden JSON-Dateien (lokal und S3) und den Ämterinfos die Klasse <code>ThemaPublikation</code> abfüllen. Ist das gemacht, exportiere ich die Klasse in eine XTF-Datei / in die Konfigurationsdatei. Das Wichtigste passiert im Task <code>createKonfigData</code>. Hier wird einzig mit SQL und DuckDB-Magie die Klasse <code>ThemaPublikation</code> befüllt:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-sql line-numbers"><code class="language-sql">CREATE OR REPLACE SECRET asecret (
+    TYPE S3,
+    PROVIDER CREDENTIAL_CHAIN,
+    CHAIN 'env',
+    ENDPOINT 'sos-xx-yy-z.exo.io'
+);
+
+DROP TABLE IF EXISTS
+    themapublikation_tmp
+;
+CREATE TEMP TABLE themapublikation_tmp AS
+SELECT
+    nextval('konfig.t_ili2db_seq') AS T_Id,
+    '_' ||&nbsp;nextval('konfig.t_ili2db_seq') AS T_Ili_Tid,
+    m.ID AS id,
+    m.Titel AS titel,
+    m.Beschreibung AS beschreibung,
+    m.Modell AS modell,
+    m.tags,
+    m.datenherr,
+    p.publiziertAm AS publiziertAm
+FROM
+    read_json('*/meta/thema.json') AS m
+    LEFT JOIN read_json('s3://XXXXX.YYYYY.ZZZZZ/*/publishedat.json') AS p
+    ON m.ID = p.ID
+;
+
+DELETE FROM
+    konfig.themapublikation_themapublikation
+;
+INSERT INTO
+    konfig.themapublikation_themapublikation
+    (
+        T_Id,
+        T_Ili_Tid,
+        id,
+        titel,
+        beschreibung,
+        modell,
+        tags,
+        publiziertam
+    )
+SELECT
+    T_Id,
+    T_Ili_Tid,
+    id,
+    titel,
+    beschreibung,
+    modell,
+    list_aggregate(tags, 'string_agg', ',') AS tags,
+    publiziertam
+FROM
+    themapublikation_tmp
+;
+
+DELETE FROM
+    konfig.amt_
+;
+INSERT INTO
+    konfig.amt_
+    (
+        T_Id,
+        aname,
+        abkuerzung,
+        abteilung,
+        amtimweb,
+        zeile1,
+        zeile2,
+        strasse,
+        hausnr,
+        plz,
+        ort,
+        thempblktn_thmpblktion_datenherr
+    )
+SELECT
+    nextval('konfig.t_ili2db_seq') AS T_Id,
+    aname,
+    abkuerzung,
+    abteilung,
+    amtimweb,
+    zeile1,
+    zeile2,
+    strasse,
+    hausnr,
+    plz,
+    ort,
+    themapublikation_tmp.T_Id AS thempblktn_thmpblktion_datenherr
+FROM
+    themapublikation_tmp
+    LEFT JOIN stammdaten.amt_amt AS amt
+    ON themapublikation_tmp.datenherr = amt.T_Ili_Tid
+;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>DuckDB stellt die <code>read_json()</code>-Funktion bereit. Mit dieser kann ich JSON-Dateien lesen und sie wie Tabellen ansprechen (ohne sie importieren zu müssen) und die Funktion <a href="https://duckdb.org/docs/data/multiple_files/overview.html">unterstützt</a> die <a href="https://en.wikipedia.org/wiki/Glob_(programming)">glob-Syntax</a>. Vereinfacht gesagt, kann ich sämtliche <code>thema.json</code>-Dateien an der gleichen Stelle in den Unterordnern ansprechen (siehe Zeile 23). Gleiches gilt auch für die JSON-Dateien, die im S3-Bucket bei den publizierten Daten liegen und das Publikationsdatum beinhalten. Die Ämterinfos hole ich einfachst aus dem anderen Schema.</p>
+</div>
+<div class="paragraph">
+ <p>Falls nun eine ID doppelt vorkommt oder man auf ein Amt verweist, das es nicht gibt, wird spätestens beim Export <code>ilivalidator</code> einen Fehler melden. Gewisse Constraints werden bereits auf der Datenbank angelegt. So auch der UNIQUE-Constraint. In diesem Fall wird schon der Datenumbau einen Fehler melden. Der gesamte Prozess dauert lokal circa 20 Sekunden. Dünkt mich vertretbar. Wahrscheinlich wird es zusätzlich eine read-only Metadatenbank als Webanwendung geben. Sowohl für uns zum Nachschlagen wie auch für die Kunden/Benutzer.</p>
+</div>
+<div class="paragraph">
+ <p>Man kann das Ganze noch ein wenig weitertreiben, indem man z.B. nicht mehr direkt in den main-Branch pushen darf, sondern via separatem Branch, der die Github Action durchlaufen muss. Die Github Action ist mit GRETL auch sehr einfach. Man kann der Action sagen, dass sie auf einem bestimmten Dockerimage laufen soll:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-yaml line-numbers"><code class="language-yml language-yaml">name: thema_publikation
+
+on:
+  push
+
+jobs:
+
+  build:
+
+    env:
+      AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
+      AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+      AWS_DEFAULT_REGION: ${{secrets.AWS_DEFAULT_REGION}}
+      AWS_ENDPOINT_URL: ${{secrets.AWS_ENDPOINT_URL}}
+
+    runs-on: ubuntu-latest
+
+    container:
+      image: sogis/gretl:3.1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run GRETL job
+        run: |
+          gradle -b _gretl/thema_publikation/build.gradle --init-script /home/gradle/init.gradle uploadToExoscale --no-daemon</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ein weiterer Anwendungsfall von INTERLIS-, GRETL- und DuckDB-Magie.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/ili2db/index.html">#ili2db</a> 
+      <a href="/tags/duckdb/index.html">#DuckDB</a> 
+      <a href="/tags/gretl/index.html">#GRETL</a> 
+      <a href="/tags/ili2duckdb/index.html">#ili2duckdb</a> 
+      <a href="/tags/json/index.html">#JSON</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

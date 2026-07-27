@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTERLIS leicht gemacht #27 - ilivalidator/ili2db JVM-Benchmarking | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">INTERLIS leicht gemacht #27 - ilivalidator/ili2db JVM-Benchmarking</h1>
+  <p class="post-date">2021-11-28</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Java und die JVM entwickeln sich. Momentan sind wir bei Version 17 angelangt. Zeit zu schauen, ob sich die Entwicklung auch auf die Geschwindigkeit von <a href="https://github.com/claeis/ilivalidator"><code>ilivalidator</code></a> und <a href="https://github.com/claeis/ili2db"><code>ili2db</code></a> niederschlägt.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Testumgebung</strong></p>
+</div>
+<div class="paragraph">
+ <p>Weil ich neben unterschiedlichen Versionen der «normalen» JVM auch die <a href="https://www.graalvm.org/java/">GraalVM</a> testen will, kann ich nicht die Benchmarks nicht direkt auf macOS mit einem Apple Silicon Prozessor ausführen, sondern ich verwende <a href="https://multipass.run/">Multipass</a>, um die Benchmarks in einer Ubuntu-ARM-VM laufen zu lassen. Das Gute an Multipass ist, dass es einfach ist und im Gegensatz zu z.B. VirtualBox auch auf einem Apple Silicon Rechner läuft. Zudem ist für den ili2db-Benchmark eine PostgreSQL-Datenbank notwendig. Weil unter macOS der I/O mit Docker sehr schlecht ist und damit garantiert der limitierende Faktor des Benchmarks sein würde, kommt mir das Ausweichen auf Linux gerade recht.</p>
+</div>
+<div class="paragraph">
+ <p>Die Benchmarks selber sind sehr einfach gehalten. Es sind sowas wie «Java-Skripte». Nämlich eine Java-Klasse, die mit <a href="https://www.jbang.dev/">jbang</a> ausgeführt wird.</p>
+</div>
+<div class="paragraph">
+ <p>Den Code gibt es hier: <a href="https://github.com/edigonzales/ilivalidator-java-perf-test" class="bare">https://github.com/edigonzales/ilivalidator-java-perf-test</a></p>
+</div>
+<div class="paragraph">
+ <p><strong>Benchmark</strong></p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Ubuntu 20.04</p>
+  </li>
+  <li>
+   <p>4 CPUS / 8 GB</p>
+  </li>
+  <li>
+   <p>JVM mit -Xmx2048m</p>
+  </li>
+  <li>
+   <p>ilivalidator 1.11.11</p>
+  </li>
+  <li>
+   <p>ili2pg 4.6.1</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Es wurde die amtliche Vermessung (ITF) sämtlicher 107 Solothurner Gemeinden, alle vorhandenen Nutzungsplanungsdaten (53 Gemeinden, XTF) und das MOpublic des gesamten Kantons als einzelne XTF-Datei geprüft. Für das Benchmarking von <code>ili2pg</code> wurde nur die amtliche Vermessung sämtlicher Gemeinden und das MOpublic verwendet. Die 53 Gemeinden der Nutzungsplanung waren mengenmässig schlichtweg zu wenig representativ, d.h. der Import (jeweils ohne Validierung) ging zu schnell.</p>
+</div>
+<div class="paragraph">
+ <p>Insbesondere wurden mit Java 17 jeweils zwei unterschiedliche Garbage Collectors getestet. Der seit Java 9 standardmässig verwendete <em>Garbage First Garbage Collector (G1GC)</em> und der <em>Throughput Collector (ParallelGC)</em>. Letzterer war in Java 8 der Standard-GC und noch immer verfügbar in neueren Java-Versionen.</p>
+</div>
+<div class="paragraph">
+ <p>Es wurden jeweils drei Durchläufe gemacht und die Zeit gemittelt.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Resultate</strong></p>
+</div>
+<div class="paragraph">
+ <p>Für <code>ilivalidator</code> ergeben sich folgende Resultate:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+ <caption class="title">Table 1. Amtliche Vermessung (107 Gemeinden) - INTERLIS 1</caption>
+ <colgroup>
+  <col style="width: 50%;">
+  <col style="width: 50%;">
+ </colgroup>
+ <thead>
+  <tr>
+   <th class="tableblock halign-left valign-top">Java Version</th>
+   <th class="tableblock halign-left valign-top">Avg. Time (mins:secs)</th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 8 (temurin)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">10:21</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">10:06</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">9:39</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">11:25</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">11:07</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+ <caption class="title">Table 2. Nutzungsplanung Kanton SO (53 files) - INTERLIS 2</caption>
+ <colgroup>
+  <col style="width: 50%;">
+  <col style="width: 50%;">
+ </colgroup>
+ <thead>
+  <tr>
+   <th class="tableblock halign-left valign-top">Java Version</th>
+   <th class="tableblock halign-left valign-top">Avg. Time (mins:secs)</th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 8 (temurin)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">8:02</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">7:44</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">7:12</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">7:39</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">7:08</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+ <caption class="title">Table 3. MOpublic Kanton Solothurn (1 file, 2.4 GB) - INTERLIS 2</caption>
+ <colgroup>
+  <col style="width: 50%;">
+  <col style="width: 50%;">
+ </colgroup>
+ <thead>
+  <tr>
+   <th class="tableblock halign-left valign-top">Java Version</th>
+   <th class="tableblock halign-left valign-top">Avg. Time (mins:secs)</th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 8 (temurin)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">7:47</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">7:59</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">7:22</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">8:03</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">7:21</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+<div class="paragraph">
+ <p>Für <code>ili2pg</code> ergeben sich folgende Resultate:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+ <caption class="title">Table 4. Amtliche Vermessung (107 Gemeinden) - INTERLIS 1</caption>
+ <colgroup>
+  <col style="width: 50%;">
+  <col style="width: 50%;">
+ </colgroup>
+ <thead>
+  <tr>
+   <th class="tableblock halign-left valign-top">Java Version</th>
+   <th class="tableblock halign-left valign-top">Avg. Time (mins:secs)</th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 8 (temurin)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">25:45</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">25:12</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">24:53</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">25:37</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">25:00</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+ <caption class="title">Table 5. MOpublic Kanton Solothurn (1 file, 2.4 GB) - INTERLIS 2</caption>
+ <colgroup>
+  <col style="width: 50%;">
+  <col style="width: 50%;">
+ </colgroup>
+ <thead>
+  <tr>
+   <th class="tableblock halign-left valign-top">Java Version</th>
+   <th class="tableblock halign-left valign-top">Avg. Time (mins:secs)</th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 8 (temurin)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">12:26</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">12:36</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (temurin + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">11:48</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + G1GC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">12:37</p>
+   </td>
+  </tr>
+  <tr>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">Java 17 (graalvm + ParallelGC)</p>
+   </td>
+   <td class="tableblock halign-left valign-top">
+    <p class="tableblock">11:47</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+<div class="paragraph">
+ <p><strong>Fazit</strong></p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Java 17 mit ParallelGC ist die schnellste Variante.</p>
+  </li>
+  <li>
+   <p>GraalVM bringt für diesen Anwendungsfalls nichts resp. ist eventuell sogar kontraproduktiv.</p>
+  </li>
+  <li>
+   <p>ili2db-Benchmarks sind nicht sehr aussagekräftig, da wohl sehr viel vom Lesen/Schreiben von/in die Datenbank abhängig ist.</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Interessant ist ein Vergleich mit meinem 2016er-MacBookPro. Die Validierung der amtlichen Vermessung aller 107 Gemeinden dauerte circa 25 Minuten. Also 2.5 Mal so lange wie mit dem MacBook Air mit Apple Silicon, das lüfterlos knapp handwarm wird.</p>
+</div>
+<div class="paragraph">
+ <p>Für die Praxis fast noch interessanter ist der Vergleich mit <a href="https://geodienste.ch">geodienste.ch</a>. Dort dauert die Validierung der amtlichen Vermessung circa eine Stunde. Ich muss noch abklären, ob das gleiche gemacht wird. Aber falls ja, müssten sie sich besser ein paar Mac minis ins Rechenzentrum schieben…​</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/ilivalidator/index.html">#ilivalidator</a> 
+      <a href="/tags/ili2db/index.html">#ili2db</a> 
+      <a href="/tags/jvm/index.html">#JVM</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

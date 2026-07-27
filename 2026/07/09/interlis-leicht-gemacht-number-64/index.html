@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTERLIS leicht gemacht #64 - Modellwechsel auf Knopfdruck | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">INTERLIS leicht gemacht #64 - Modellwechsel auf Knopfdruck</h1>
+  <p class="post-date">2026-07-09</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Ich weiss nicht mehr recht, was zuerst da war: das Huhn oder das Ei. In diesem Kontext heisst das: der Wunsch ein Werkzeug zu haben mit dem ich relativ einfach Daten von einem Modell in ein anderes Modell umwandeln kann oder das konkrete Bedürfnis Daten vom DM01 in das neue DMAV (und umgekehrt) zu transformieren. Letzteres hatte ich schon ein paar mal versucht aber ich bin nie wirklich glücklich geworden. Einerseits weil es ohne PostgreSQL/PostGIS nicht smooth ging (h2gis unterstützt keine Kreisbogen, GeoPackage mangelt es an GIS-Funktionalität) und andererseits weil schon nur das Herstellen irgendeiner möglichen Konfiguration des Mappings einen Heidenaufwand bedeuten würde.</p>
+</div>
+<div class="paragraph">
+ <p>Es gibt den Ansatz Daten im minimalen Geodatenmodell in das ÖREB-Rahmenmodell (Transferstruktur) mittels XSLT zu transformieren. Der Vorteil hier ist, dass man - solange die Geometrien nicht angefasst werden - die physische Datenstruktur nicht verändert: Die Daten werden in eine interne Datenstruktur (XDM) gelesen, transformiert und serialisiert. Damit tauchen keine Fragen auf, ob ein Zwischensystem Kreisbogen oder ähnliches unterstützt, es bleibt im Prinzip immer XML. Die Idee ist gut, mir gefiel aber - auch als sehr grosser und treuer Freund von <a href="https://blog.interlis.guru/tags/xslt/">XSLT</a> - die Umsetzung nicht wirklich. Irgendwie fand ich, dass das noch besser geht.</p>
+</div>
+<div class="paragraph">
+ <p>Wenn unsere liebgewonnen INTERLIS-Werkzeuge Transferdateien lesen oder schreiben, machen sie das mit einer <code>IoxReader</code>- oder <code>IoxWriter</code>-Klasse. Jedes INTERLIS-Objekt landet beim Lesen in einem <code>IomObject</code>. Dieses kann von einem <code>IoxWriter</code> wieder geschrieben werden (klein wenig vereinfacht ausgedrückt). Der Clou an der ganzen Sache ist folgender: Man kann für verschiedene Formate einen <code>IoxReader</code> und/oder <code>IoxWriter</code> implementieren. Macht man das, bekommt man z.B. einen Validator für dieses Format praktisch (auf Basis ilivalidator) geschenkt. Wir machen das so in <a href="https://gretl.app">GRETL</a> für Shapefiles, GeoPackage und JSON. Für unseren ilitransformer heisst das, dass wir für die Herstellung von XTF-Dateien als Input auch z.B. Shapefiles anzapfen können.</p>
+</div>
+<div class="paragraph">
+ <p>Die Grundidee war wie immer sehr einfach: Bisschen YAML-Konfiguration mit Input- und Output-Datei, bisschen Mapping zwischen Klassen und sicher noch ein paar Funktionen (z.B. Substring und ähnliches). Ja, so war das angedacht aber natürlich war es schon ein wenig mehr, um wirklich ernsthaft damit arbeiten zu können. Anstelle von YAML habe ich mich unterwegs für eine DSL (Domain Specific Language) entschieden.</p>
+</div>
+<div class="paragraph">
+ <p>Starten wir mit einem trivialen Beispiel. Gegeben ist folgendes Datenmodell:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-interlis line-numbers"><code class="language-interlis">INTERLIS 2.4;
+
+MODEL HelloDemo (en)
+  AT "https://transformer.interlis.guru" VERSION "2026-06-22" =
+  TOPIC Persons =
+    BASKET OID AS INTERLIS.UUIDOID;
+    OID AS INTERLIS.UUIDOID;
+
+    CLASS Source =
+      Name: MANDATORY TEXT*60;
+      Anzahl: 0 .. 9999;
+      Aktiv: BOOLEAN;
+    END Source;
+
+    CLASS Target =
+      Label: MANDATORY TEXT*60;
+      LabelGross: TEXT*60;
+      Anzahl: 0 .. 9999;
+      Aktiv: BOOLEAN;
+    END Target;
+
+  END Persons;
+END HelloDemo.</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ich denke, man erkennt es bereits an den Klassennamen, was wir vorhaben. Wir haben eine Transferdatei mit Objekten der Klasse <code>Source</code>. Diese wollen wir umwandeln in Objekte der Klasse <code>Target</code>, wobei aus <code>Name</code> das Attribut <code>Label</code> wird und zusätzlich gibt es noch das Attribut <code>LabelGross</code>, das den Namen in Grossbuchstaben beinhalten soll.</p>
+</div>
+<div class="paragraph">
+ <p>Die Input-Datei:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;ili:transfer
+	xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
+	xmlns:HelloDemo="http://www.interlis.ch/xtf/2.4/HelloDemo"&gt;
+	&lt;ili:headersection&gt;
+		&lt;ili:models&gt;
+			&lt;ili:model&gt;HelloDemo&lt;/ili:model&gt;
+		&lt;/ili:models&gt;
+		&lt;ili:sender&gt;demo&lt;/ili:sender&gt;
+	&lt;/ili:headersection&gt;
+	&lt;ili:datasection&gt;
+		&lt;HelloDemo:Persons ili:bid="00000000-0000-0000-0000-0000000000b1"&gt;
+			&lt;HelloDemo:Source ili:tid="00000000-0000-0000-0000-000000000001"&gt;
+				&lt;HelloDemo:Name&gt;  Alice Mueller  &lt;/HelloDemo:Name&gt;
+				&lt;HelloDemo:Anzahl&gt;42&lt;/HelloDemo:Anzahl&gt;
+				&lt;HelloDemo:Aktiv&gt;true&lt;/HelloDemo:Aktiv&gt;
+			&lt;/HelloDemo:Source&gt;
+			&lt;HelloDemo:Source ili:tid="00000000-0000-0000-0000-000000000002"&gt;
+				&lt;HelloDemo:Name&gt;Bob Meier&lt;/HelloDemo:Name&gt;
+				&lt;HelloDemo:Anzahl&gt;7&lt;/HelloDemo:Anzahl&gt;
+				&lt;HelloDemo:Aktiv&gt;false&lt;/HelloDemo:Aktiv&gt;
+			&lt;/HelloDemo:Source&gt;
+		&lt;/HelloDemo:Persons&gt;
+	&lt;/ili:datasection&gt;
+&lt;/ili:transfer&gt;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Meine Transformations-Konfiguration sieht wie folgt aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-ilimap line-numbers"><code class="language-ilimap">mapping v2 "demo-01-hello-copy" {
+  job {
+    description "1:1-Kopie mit skalaren Attributen und einfachen String-Expressions";
+    modeldir "models/";
+  }
+
+  input src {
+    path "data/input.xtf";
+    model "HelloDemo";
+  }
+
+  output tgt {
+    path "output.xtf";
+    model "HelloDemo";
+  }
+
+  oid {
+    strategy uuid;
+  }
+
+  rule copy {
+    target tgt class "HelloDemo.Persons.Target";
+    source s from src class "HelloDemo.Persons.Source";
+
+    assign {
+      Label = trim(s.Name);
+      LabelGross = upper(trim(s.Name));
+      Anzahl = s.Anzahl;
+      Aktiv = s.Aktiv;
+    }
+  }
+}</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Bis und mit Zeile 15 bedarf es wohl keiner Erklärung. Spannend wird es aber auf Zeile 17. Der <code>oid</code>-Block bedeutet, dass für jedes Target-Objekt eine neue zufällige UUID erzeugt und verwendet wird. Es gibt neben <code>uuid</code> noch andere <a href="https://docs.interlis.guru/ilitransformer/main/#_oid_strategien">Strategien</a>. Weiter geht es mit den Zeilen 21ff: Es wird eine Regel definiert. Die Regel schreibt ein Objekt der Klasse «HelloDemo.Persons.Target» in das Zielmodell, das über den Alias <code>tgt</code> angesprochen wird. Bei <code>source</code> funktioniert es ähnlich: Dort wird festgelegt, aus welcher Quellklasse die Objekte gelesen werden. Da ein Mapping mehrere Eingaben haben kann, braucht die <code>source</code>-Deklaration eine zusätzliche Ebene: Sie benennt nicht nur die Klasse, sondern auch den konkreten Input, hier <code>src</code> (Ich bin mir noch nicht sicher, ob mir die DSL hier wirklich gefällt oder ob ich sie noch ändern werde.) Im <code>assign</code>-Block werden den Target-Objekt-Attributen die Werte zugewiesen. Es stehen <a href="https://docs.interlis.guru/ilitransformer/main/#_ausdruckssprache_referenz">verschiedene Funktionen</a> zur Verfügung, um die Input-Werte zu verändern.</p>
+</div>
+<div class="paragraph">
+ <p>Vor der Transformation der Daten können wir die .ilimap-Datei validieren:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">./bin/ilitransformer validate-mapping \
+  --mapping=./demo/01-hello-copy/profile.ilimap</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Achtung: Es ist bis jetzt eine reine Syntax-Prüfung. Es wird nicht überprüft, ob z.B. die verwendeten INTERLIS-Klassen existieren.</p>
+</div>
+<div class="paragraph">
+ <p>Die Transformation macht man mit diesem Aufruf:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">./bin/ilitransformer transform \
+  --mapping=./demo/01-hello-copy/profile.ilimap \
+  --modeldir=./demo/01-hello-copy/models</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die <code>--modeldir</code>-Option wird benötigt, weil das INTERLIS-Datenmodell nicht in einem Standard-Repository ist, sondern nur lokal vorliegt. Funktioniert die Transformation, erscheint eine kleine Statistik in der Konsole:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">Transform summary: 2 source records read, 0 filtered, 2 targets created, 2 written (0 errors, 0 warnings) [OID: UUID, Basket: PRESERVE]
+Metrics: 2 read, 0 filtered, 2 targets created, 2 written, 0 joins, 0 bags, 2 rule matches in 11 ms
+Output committed successfully.</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Output-Datei sieht tiptop aus:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;ili:transfer
+	xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
+	xmlns:geom="http://www.interlis.ch/geometry/1.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:HelloDemo="http://www.interlis.ch/xtf/2.4/HelloDemo"&gt;
+	&lt;ili:headersection&gt;
+		&lt;ili:models&gt;
+			&lt;ili:model&gt;HelloDemo&lt;/ili:model&gt;
+		&lt;/ili:models&gt;
+		&lt;ili:sender&gt;ilitransformer-0.1.0-SNAPSHOT-63bb61806353b6b7d5101c5f4b6c76e8889d3885&lt;/ili:sender&gt;
+	&lt;/ili:headersection&gt;
+	&lt;ili:datasection&gt;
+		&lt;HelloDemo:Persons ili:bid="00000000-0000-0000-0000-0000000000b1"&gt;
+			&lt;HelloDemo:Target ili:tid="227c5401-4e99-49b3-b410-c0167e4383d5"&gt;
+				&lt;HelloDemo:Label&gt;Alice Mueller&lt;/HelloDemo:Label&gt;
+				&lt;HelloDemo:LabelGross&gt;ALICE MUELLER&lt;/HelloDemo:LabelGross&gt;
+				&lt;HelloDemo:Anzahl&gt;42&lt;/HelloDemo:Anzahl&gt;
+				&lt;HelloDemo:Aktiv&gt;true&lt;/HelloDemo:Aktiv&gt;
+			&lt;/HelloDemo:Target&gt;
+			&lt;HelloDemo:Target ili:tid="dafc7063-e456-44da-8356-6fe32da41b3f"&gt;
+				&lt;HelloDemo:Label&gt;Bob Meier&lt;/HelloDemo:Label&gt;
+				&lt;HelloDemo:LabelGross&gt;BOB MEIER&lt;/HelloDemo:LabelGross&gt;
+				&lt;HelloDemo:Anzahl&gt;7&lt;/HelloDemo:Anzahl&gt;
+				&lt;HelloDemo:Aktiv&gt;false&lt;/HelloDemo:Aktiv&gt;
+			&lt;/HelloDemo:Target&gt;
+		&lt;/HelloDemo:Persons&gt;
+	&lt;/ili:datasection&gt;
+&lt;/ili:transfer&gt;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Man beachte auch das Wirken der Funktionen <code>trim()</code> und <code>upper()</code>.</p>
+</div>
+<div class="paragraph">
+ <p>Die <code>ilimap</code>-Konfiguration kann schnell umfangreicher werden, wenn wir nicht bloss eine 1:1-Transformation machen. Das und weitere spannende Features zu einem späteren Zeitpunkt. Eine Snapshot-Version von ilitransformer könnt ihr <a href="https://jars.interlis.guru/#/snapshots/guru/interlis/ilitransformer/0.1.0-SNAPSHOT">hier</a> herunterladen. Die automatisierte Referenzdokumentation — die definitiv noch bereinigt werden muss — findet man <a href="https://docs.interlis.guru/ilitransformer/main/">hier</a>. Oder schaut euch die <a href="https://transformer.interlis.guru">Projektwebseite</a> an.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#interlis</a> 
+      <a href="/tags/java/index.html">#java</a> 
+      <a href="/tags/iox/index.html">#iox</a> 
+      <a href="/tags/iox-ili/index.html">#iox-ili</a> 
+      <a href="/tags/etl/index.html">#etl</a> 
+      <a href="/tags/transformation/index.html">#transformation</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

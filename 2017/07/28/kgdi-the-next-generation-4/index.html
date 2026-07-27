@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KGDI - The next generation #4: Automatisation mit Gradle und Docker | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">KGDI - The next generation #4: Automatisation mit Gradle und Docker</h1>
+  <p class="post-date">2017-07-28</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Im Rahmen unseres Infrastrukturprojektes SO!GIS 2.0 wollen wir unsere Dienstleistungen konzentrieren und professionalisieren. Dazu gehört auch die Sparte <em>Entwicklung</em>. Wir wollen neben der eigentlichen Codequalität (inkl. Tests, Tests und Tests) auch die Prozesse drumherum verbessern. Dh. zum Beispiel wird etwas am Code verändert, soll die Software neu gebuildet werden. Jeder Build soll zur Bereitstellung lauffähiger Software auf einem Environment führen.</p>
+</div>
+<div class="paragraph">
+ <p>Und weil beschlossen wurde, die verschiedenen Bestandteile unseres neuen WebGIS-Clients als Docker-Image auszuliefern, ergibt sich gerade jetzt auch die Möglichkeit anhand einer einfachen aber sehr konkreten Softwareentwicklung sich auch noch in Docker einzuarbeiten (oder sei es auch nur auszuprobieren).</p>
+</div>
+<div class="paragraph">
+ <p>Seit geraumer Zeit unterhalte ich einen <a href="https://interlis2.ch/ilivalidator">Webdienst</a> zur Prüfung von INTERLIS-Transferdateien. Die Prüfung der Dateien basiert auf <a href="https://github.com/claeis/ilivalidator"><code>ilivalidator</code></a>. Der Dienst selber ist eine <a href="https://projects.spring.io/spring-boot/">Spring Boot</a> Anwendung.</p>
+</div>
+<div class="paragraph">
+ <p>Als erstes habe ich das Projekt von Maven nach Gradle migriert. Maven fand ich irgendwie immer zu unübersichtlich und Gradle eleganter und flexibler. Insbesondere wir ja mit <a href="https://github.com/sogis/gretl"><em>gretl</em></a> (auf Basis von Gradle) unsere regelmässigen Datenflüsse als eigentlicher <a href="http://blog.sogeo.services/blog/2017/01/19/datenfluesse-mit-gradle-1.html">Build</a> <a href="http://blog.sogeo.services/blog/2017/02/08/datenfluesse-mit-gradle-2.html">ausführen</a> möchten.</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>tests</p>
+  </li>
+  <li>
+   <p>versionierung: weisheit letzter schluss noch nicht gefunden.</p>
+  </li>
+  <li>
+   <p>docker: einmal einloggen → im .docker/ verzeichnis</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>im rahmen professionaliesirung: automatisierung, transparent, wartbar, TESTS. auch docker ein thema.</p>
+</div>
+<div class="paragraph">
+ <p>funktionale tests…​</p>
+</div>
+<div class="paragraph">
+ <p>versionierung…​ (plugin). in hinblick auf automatische builds. viele möglichkeiten (z.B. auch buildnummer bei autamtischen builds).</p>
+</div>
+<div class="literalblock">
+ <div class="content">
+  <pre>push = false // project.hasProperty('push') &lt;-&gt; "./gradlew buildDocker -Ppush"</pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>«Model-driven GDI» klingt ja schon mal cool. Von wem genau der Begriff stammt, weiss ich leider nicht mehr. Es kann gut sein, dass er sich nach einem Vortrag von <a href="https://twitter.com/gl_geoportal">Peter Staub</a> bei uns herauskristallisiert hat oder vielleicht auch während des Vortrages bereits gefallen ist. Was verstehe ich darunter?</p>
+</div>
+<div class="paragraph">
+ <p>Grundsätzlich dazu gehört der modellbasierte Ansatz mit INTERLIS. Beschrieben wird er, wie auch die Vorzüge von Datenmodellen, im Dokument <em>Allgemeine Empfehlungen zur Methodik der Definition «minimaler Geodatenmodelle»</em>, das <a href="https://www.geo.admin.ch/de/geoinformation-schweiz/geobasisdaten/geodatenmodelle.html">hier</a> zu finden ist. Diese Gedanken sind ja nicht nur richtig wenn es um minimale Geodatenmodelle des Bundes oder der Kantone geht, sondern sie passen auch wenn es ganz allgemein um Geodatenmodellierung geht (und wenn kein Gesetz es verlangt). Dieser modellbasierte Ansatz soll dann integraler Bestandteil der GDI werden. Da müssen <em>Prozesse</em> und <em>Technik</em> sauber darauf abgestimmt werden. Vor allem braucht es auch ein Ökosystem, damit überhaupt damit gearbeit werden kann.</p>
+</div>
+<div class="paragraph">
+ <p>Früher begann ein Projekt oder ein Erfassung von Daten häufig mit einem Anruf beim AGI mit der Bitte um die Erstellung von ein paar Datenbanktabellen. Gesagt getan: <code>CREATE TABLE …​</code>. Es folgte anschliessend ein weiterer Anruf, weil dieses und jenes Attribut in den Tabellen fehlte.</p>
+</div>
+<div class="paragraph">
+ <p>Oftmals stand auch das Tool im Vordergrund. Es ging fast weniger um die Erfassung von Daten, als um die Entwicklung eines coolen neuen Tools (was für den Entwickler verständlicherweise spannender ist).</p>
+</div>
+<div class="paragraph">
+ <p>Mit der «model-driven GDI» sollen jetzt wieder die Daten und die Datenerfassung ins Zentrum gerückt werden. Damit gewinnen wir eine bessere Dokumentation, eine sauberere Strukturierung der einzelnen Teile und ein nachhaltigeres «Ganzes». Klar braucht es dazu auch Tools aber in den allermeisten Fällen geht es zuerst einmal um die Daten und die Strukturierung dieser Daten.</p>
+</div>
+<div class="paragraph">
+ <p>Die Überlegungen wie die Daten strukturiert werden sollen, muss man sich ja sowieso machen. Auch wenn das vielleicht häufig nicht formalisiert stattfindet. Weil man sich die Arbeiten ja eben sowieso machen muss, kann man das daraus folgende Resultat gleich im <a href="http://www.umleditor.org/">UML/INTERLIS-Editor</a> erfassen. Hier ein Beispiel eines Datenmodelles für Nutzungsvereinbarungen des Amtes für Raumplanung:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2017/07/28/dm_nutzungsvereinbarung.png" alt="Datenmodell Nutzungsvereinbarung">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wichtig bereits bei diesem Schritt ist das Beschreiben der Attribute und Klassen:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2017/07/28/dm_nutzungsvereinbarung_description_umleditor.png" alt="Description Datenmodell Nutzungsvereinbarung UML/INTERLIS-Editor">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das vom UML/INTERLIS-Editor erzeugte INTERLIS-Modell kann noch mit weiteren Kommentaren in einem beliebigen Texteditor (hier <a href="http://www.jedit.org/">jEdit</a>) ergänzt werden:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2017/07/28/dm_nutzungsvereinbarung_jedit.png" alt="Datenmodell Nutzungsvereinbarung jEdit">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Eine Frage, die schnell auftaucht, ist der Umgang mit benötigten Fremddaten. Häufig braucht man ja Daten, wo der «Master» in einem anderen Modell (resp. Schema/Tabelle in der DB) verwaltet werden, z.B. Gemeindegrenzen, Grundstücke etc. Soll man diese jetzt nochmals im eigenen Modell verwalten? Diese Fragestellung ist ein Teil des Modellierungsprozesses und muss dort beantwortet werden. Häufig reicht wahrscheinlich ein Fremdschlüssel. Der Fremdschlüssel kann in diesem Fall entweder ein Sachattribut (amtliche Gemeindenummer) oder die Geometrie selber sein.</p>
+</div>
+<div class="paragraph">
+ <p>Es lohnt sich auch bereits zu diesem Zeitpunkt Gedanken über die Publikation der Daten zu machen. In erster Linie geht es zwar um die Datenerfassung und diese geschieht tendenziell in einem normalisierten Datenmodell. In den meisten Fällen will man die Daten aber in einer einfacheren, flachgedrückten Form publizieren. Unter Publikation kann das Bereitstellen für anderen Dienststellen verstanden werden (read-only, als Hintergrundlayer in QGIS), die Bereitstellung im WMS / WebGIS oder die Datenabgabe (GeoPackage, DXF etc.). Wenn sich Erfassung und Publikation nicht viel nehmen, darf man wahrscheinlich auch beim (Erfassungs-)Modell Kompromisse eingehen, um sich ein eigenes Publikationsmodell zu sparen. Klare Vorstellungen was publiziert werden soll, dient auch dem Aufdecken allfälliger Fehler in einem Erfassungsmodell.</p>
+</div>
+<div class="paragraph">
+ <p>Ob für das allfällig benötigte, separate Publikationsmodell <em>immer</em> auch mit INTERLIS modelliert werden muss, bedarf noch ein paar weiterführenden Diskussionen und Gedanken. Tendenziell bin ich Freund dieses Ansatzes. Im ersten Blick wirkt es ein wenig übertrieben, wenn man an kleine Modelle denkt, aus denen eine flachgedrückte Tabelle für die Publikation entstehen. Andererseits kann man alles über einen Kamm scheren. Damit entsteht auch kein Wildwuchs. Und wie gesagt, Gedanken wie ich was publizieren will, muss man ja sowieso machen. Sowie auch die Dokumentation. Es ist also nicht so, dass ohne INTERLIS-Publikationsmodell alles 10x mal schneller geht.</p>
+</div>
+<div class="paragraph">
+ <p>Aus dem INTERLIS-Modell erstelle ich mit einem Einzeiler und <a href="http://www.eisenhutinformatik.ch/interlis/ili2pg/"><code>ili2pg</code></a> die leeren Datenbanktabellen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-xml language-markup">java -jar /Users/stefan/Apps/ili2pg-3.5.1/ili2pg.jar --dbhost 192.168.50.4 --dbdatabase xanadu2 --dbusr stefan --dbpwd ziegler12 --dbschema arp_nutzungsvereinbarungen --disableValidation --nameByTopic --sqlEnableNull --createGeomIdx --createFkIdx --strokeArcs --models SO_ARP_Nutzungsvereinbarung_20160726 --modeldir "http://models.geo.admin.ch/;." --defaultSrsCode 2056 --schemaimport</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ein absolutes Goodie ist das Handling von Kommentaren in diesem Ökosystem. Die Kommentare, die man mühelos im GUI des UML/INTERLIS-Editors erfasst hat, werden in der Datenbank abgebildet:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2017/07/28/dm_nutzungsvereinbarung_description_postico.png" alt="Datenmodell Nutzungsvereinbarung Kommentare DB">
+ </div>
+</div>
+<div class="paragraph">
+ <p><a href="http://qgis.org/">QGIS</a> passt da wunderprächtig in das gesamte Ökosystem. Dank den sehr <a href="https://sogeo.services/slides/qgis_anwendertreffen/2016-qgis-ili2pg-workshop_v03.pdf">mächtigen Formularfunktionen</a>, kann man auch in normalisierten Datenmodellen direkt und bequem Daten erfassen:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2017/07/28/dm_nutzungsvereinbarung_erfassung_qgis.png" alt="Datenmodell Nutzungsvereinbarung Erfassung in QGIS">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Bei kleineren Modellen geht das Zusammenstöpseln der Beziehungen und der richtigen Widget-Typen schnell. Bei grösseren Modellen ist es dann schon brutale Fleissarbeit. Vor allem wenn das Modell nach einer Testphase wieder ändert. Dann muss unter Umständen das gesamte QGIS-Projekt neu erstellt werden. Aus diesem Grund ist eine Arbeitsgruppe zur Zeit an der Entwicklung eines QGIS-Projektgenerators, der dem Menschen bei dieser doch eher mühseligen Arbeiten helfen soll.</p>
+</div>
+<div class="paragraph">
+ <p>Was wir in QGIS wieder entdecken, sind die Kommentare zu den einzelnen Attributen:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2017/07/28/dm_nutzungsvereinbarung_description_qgis.png" alt="Datenmodell Nutzungsvereinbarung Kommentare in QGIS">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Will man die Daten in dieser Form bereitstellen (oder eben dann das Publikationsmodell), lässt sich die erstellte INTERLIS-Transferdatei einfach mit dem <a href="https://github.com/claeis/ilivalidator"><code>ilivalidator</code></a> <a href="https://interlis2.ch/ilivalidator/">prüfen</a>.</p>
+</div>
+<div class="paragraph">
+ <p>Für eine «model-driven GDI» steht heute ein sich stetig weiterentwickelndes Ökosystem zur Verfügung. Gedankliche und konzeptionelle Ansätze sind auch vorhanden. Sicher müssen Details noch geklärt werden. Meines Erachtens ist der vermeintliche Mehraufwand mehr als gerechtfertig. Die Qualität und Zuverlässigkeit des gesamten Systems wird besser. Ebenso bekommen die Daten, als teuerstes und wertvollstes Gut in der GDI, einen grösseren Stellenwert.</p>
+</div>
+<div class="paragraph">
+ <p>Zu guter Letzt: Löst das Datenmodell (resp. das Transferformat dazu) jetzt das Shapefile ab? Nein. Wenn überhaupt löst GeoPackage das Shapefile ab. Für mich sind INTERLIS-Transferformate und Shapefiles et al. immer noch zwei paar Schuhe…​</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/kgdi/index.html">#KGDI</a> 
+      <a href="/tags/gdi/index.html">#GDI</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/gradle/index.html">#Gradle</a> 
+      <a href="/tags/docker/index.html">#Docker</a> 
+      <a href="/tags/know-your-gdi/index.html">#know your gdi</a> 
+      <a href="/tags/interlis/index.html">#INTERLIS</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTERLIS leicht gemacht #50 - INTERLIS Developer Experience Improvements | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">INTERLIS leicht gemacht #50 - INTERLIS Developer Experience Improvements</h1>
+  <p class="post-date">2025-06-13</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Zum <a href="https://geobeer.ch">Geobeer</a>-Jubiläum (50. Ausgabe coming soon) gehe ich in Vorleistung und schreibe den 50. INTERLIS-leicht-gemacht-Beitrag. Es gibt ein paar Dinge, die mich beim täglichen Arbeiten mit INTERLIS und den Werkzeugen stören. Und ein paar Dinge, die ich zwar nicht wirklich benötige aber trotzdem hilfreich fände.</p>
+</div>
+<div class="paragraph">
+ <p>Beginnen wir mit den störenden Dingen: Ich habe verschiedenste Versionen der verschiedenen INTERLIS-Tools installiert. Das kann zum Debuggen von Bugs manchmal ganz hilfreich sein («Das ging doch noch mit Version XY»). Das Herunterladen und in den korrekten Ordner kopieren, ist jetzt nicht so ein Ding. Was mich grundsätzlich eher stört, ist dass ich immer <code>java -jar /Users/stefan/apps/ili2c-5.5.3/ili2c.jar fubar.ili</code> tippen muss. Ja, jede Sekunde des Kantonsangestellten zählt. Ich bin grosser Fan von <a href="https://sdkman.io/">SDKMAN!</a>. Damit lassen sich einfach verschiedenste JDK und andere Java-Software installieren. Etwas Ähnliches für die INTERLIS-Werkzeuge habe ich mir immer gewünscht. Gescheitert ist es an meinem Unvermögen brauchbare Bash-Skripte zu schreiben. Times have changed: Nein, ich kann immer noch keine Bash-Skripte schreiben, aber ChatGPT kann es. Welcome <a href="https://github.com/edigonzales/ilitools-manager"><em>ilitools-manager</em></a> (sehr origineller Name…​).</p>
+</div>
+<div class="paragraph">
+ <p>Wie installiert man <code>ilitools-manager</code>? Als erstes muss gesagt werden, dass es nur in einer Shell unter Linux oder macOS funktioniert resp. unter Windows mit WSL2. Jedoch nicht in der Powershell. Zudem muss <code>curl</code> und <code>unzip</code> installiert sein. Unter macOS ist das bereits dabei, in meiner nackten Ubuntu-Installation musste ich glaube <code>unzip</code> installieren. Wenn diese Rahmenbedingungen erfüllt sind, reicht:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-bash line-numbers"><code class="language-bash">curl -s https://raw.githubusercontent.com/edigonzales/ilitools-manager/refs/heads/main/install-ilitools.sh | bash</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Anschliessend entweder ein Terminal neu öffnen oder <code>source ~/.bashrc</code>. Dann sollte <em>ilitools</em> im Pfad verfügbar sein:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/ilitools01.png" alt="ilitools 1">
+ </div>
+</div>
+<div class="paragraph">
+ <p><em>ilitools</em> kennt drei Befehle: Man kann sich für ein bestimmtes Werkzeug die vorhandenen Versionen anzeigen lassen, z.B. alle verfügbaren INTERLIS-Compiler, die man sich installieren lassen kann:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/ilitools02.png" alt="ilitools 2">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Zurzeit werden die Werkzeuge <code>ili2c</code>, <code>ilivalidator</code> und «oldie but goldie» UML/INTERLIS-Editor unterstützt. Zum Installieren einer Version reicht folgender Befehl:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/ilitools03.png" alt="ilitools 3">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das erstellt mir zusätzlich ein Wrapper-Skript <code>ili2c</code> mit dem ich den INTERLIS-Compiler starten kann:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/ilitools04.png" alt="ilitools 4">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wenn ich nochmals <code>ilitools l ili2c</code> ausführe, zeigt es mir in der Liste an, welche Versionen ich installiert habe (<code>(installed)</code>) und welches die vom Wrapper-Skript aktuell verwendete ist (<code>&gt;</code>):</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/ilitools05.png" alt="ilitools 5">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Mit <code>ilitools u ili2c 5.6.2</code> kann ich die zu verwendende Version ändern.</p>
+</div>
+<div class="paragraph">
+ <p>Woher die Liste mit den Versionen stammt? Ich verwende die <a href="https://jars.interlis.ch/ch/interlis/ili2c-tool/maven-metadata.xml">maven-metadata.xml-Datei</a> aus dem Maven-Repository.</p>
+</div>
+<div class="paragraph">
+ <p>Nächstes Thema: <a href="https://code.visualstudio.com/"><em>Visual Studio Code</em></a> wird dank der <a href="https://github.com/GeoWerkstatt/vsc_interlis2_extension">INTERLIS-Extension</a> von <a href="https://www.geowerkstatt.ch/">GeoWerkstatt</a> gerne zum Schreiben von INTERLIS-Modellen verwendet. Wie cool wäre es, wenn ich das Modell auch gleich mit dem INTERLIS-Compiler prüfen könnte und zwar ohne den Compiler installieren zu müssen? Wie soll das gehen? Viele Möglichkeiten dazu gibt es ja nicht. Ich habe mich dazu entschieden einen Webservice zu schreiben, der eine Datei entgegen nimmt, mit <code>ili2c</code> die Datei kompiliert und das Logfile zurückschickt. Eingebettet in eine Visual Studio Code Extension. Es gibt einen global verfügbaren Webservice, der standardmässig in der Extension konfiguriert ist. Man kann den Service jedoch auch einfach in der eigenen Organisation betreiben, damit die Modelle nicht irgendwo in einem schwarzes Loch (auf einem Hetzner-Server in Deutschland) verschwinden.</p>
+</div>
+<div class="paragraph">
+ <p>Eine besondere Anforderung habe ich an den Webservice gestellt: Er soll zukünftig fähig sein mit verschiedenen Compiler-Versionen umgehen zu können. Wie kann ich das mit Spring Boot umsetzen? Frägt man unbedarft das Internet, kommt als erstes natürlich das Stichwort «Microservice» zurück. D.h. für jede Version des Compilers einen eigenen Webservice. Das ist mir aber irgendwie zu mühselig. Am anderen Ende der Fahnestange wäre die Variante mit einer Spring Boot Anwendung und dem dynamischen Laden der korrekten Version der ili2c-Abhängigkeiten. Das Stichwort hier ist «Class Loader Isolation». Das wiederum scheint mir zu heikel zu sein, da mein Verständnis dafür auch eher beschränkt ist. Den Mittelweg, den ich eingeschlagen habe, ist das WAR-Deployment. Dabei wird anstelle einer Fat-JAR-Datei (inkl. embedded Tomcat) eine WAR-Datei klassisch in einer Tomcat-Instanz deployed. D.h. ich kann für zukünftige Compiler-Versionen eine neue WAR-Datei erstellen und in der gleichen Tomcat-Instanz deployen (innerhalb eines <a href="https://github.com/edigonzales/ili-web-service-docker/blob/main/Dockerfile#L11">Dockerfiles</a>). Der Nachteil bei dieser Variante mit Spring Boot ist, dass jeweils das gesamte Spring Boot Framework ebenfalls in die WAR-Datei gepackt wird. Wenn man z.B. mit Jakarta EE unterwegs wäre, würde nur genau die Business-Logik (inkl. deren Abhängigkeiten) in die WAR-Datei gepackt. Es gäbe zwar verschiedene Workarounds für solche Thin-WAR-Dateien aber es sind halt Workarounds.</p>
+</div>
+<div class="paragraph">
+ <p>Zusätzlich zum Compiler möchte ich auch einen <a href="/2025/04/13/interlis-leicht-gemacht-number-49/">INTERLIS-Modell-Pretty-Print-Service</a> anbieten und weil wir gerade dabei sind, möchte ich aus dem <em>iliprettyprint</em> mehr machen als bloss Modelle schön formatieren. Weil ich dazu die Bibliotheken vom UML/INTERLIS-Editor verwende, habe ich mir vorgestellt, dass man sicher relativ einfach auch UML-Diagramme erstellen kann. Das Modell ist nach dem Einlesen dahingehend interpretiert und strukturiert, dass das Herstellen von z.B. <a href="https://plantuml.com/">PlantUML</a>- und <a href="https://mermaid.js.org/">Mermaid</a>-Code relativ einfach sein sollte. D.h. ich erstelle auch aus dem erweiterten iliprettyprint-Code eine WAR-Datei und deploye sie in einer Tomcat-Instanz.</p>
+</div>
+<div class="paragraph">
+ <p>In der Tomcat-Instanz laufen also zwei Anwendungen mit ingesamt drei API-Endpunkten:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p><a href="http://localhost:8080/ili2c/api/compile" class="bare">http://localhost:8080/ili2c/api/compile</a></p>
+  </li>
+  <li>
+   <p><a href="http://localhost:8080/iliprettyprint/api/prettyprint" class="bare">http://localhost:8080/iliprettyprint/api/prettyprint</a></p>
+  </li>
+  <li>
+   <p><a href="http://localhost:8080/iliprettyprint/api/uml" class="bare">http://localhost:8080/iliprettyprint/api/uml</a></p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Zu guter Letzt müssen wir uns um die Visual Studio Code Extension kümmern. Dazu muss ich - wie beim <em>ilitools manager</em> - ChatGPT verwenden. Erstes kann ich überhaupt kein TypeScript programmieren und zweitens wüsste ich nicht wo beginnen mit der Extension und wie das gepackt und publiziert wird. Auch mit der Hilfe von ChatGPT war es bisschen hakelig. Aber am Ende hat es dann doch relativ wenig Aufwand benötigt. Die Extension hat den fantasievollen Namen «INTERLIS Tools»:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/vscode01.png" alt="vscode 1">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wenn man eine INTERLIS-Modell-Datei im Editor lädt, fällt auf - jedenfalls ist es bei mir so -, dass die GeoWerkstatt-Extension automatisch ein UML-Diagramm (Mermaid) erstellt. Als zweites fällt auf, dass das Diagramm Fehler aufweist. Ich glaube, das hat damit zu tun, dass im Mermaid-Code für ein Objekt nicht ein eindeutiger Identifikator verwendet wird, sondern es wird nur der Name verwendet. So auch bei der Definition von Vererbungen. Aus diesem Grund zeigen alle Vererbungen irgendwie auf sich selber.</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/vscode02.png" alt="vscode 2">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Für meine Extension kann man verschiedene Einstellungen vornehmen. Für jeden Service kann man den Endpunkt definieren und man kann zwischen zwei UML-Varianten wählen: PlantUML und Mermaid. Bei PlantUML schickt der Service die gerenderte PNG-Datei zurück, bei Mermaid den <em>Sourcecode</em>. Dieser wird in Visual Studio Code in einem eingebetteten Browser zu SVG gerendert.</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/vscode03.png" alt="vscode 3">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Das Kompilieren des INTERLIS-Modelles muss erstmalig mit <code>Ctrl+Shift+P</code> ausgewählt werden:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/vscode04.png" alt="vscode 4">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Allfällige Fehler werden in einem separaten Fenster geloggt:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/vscode05.png" alt="vscode 5">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Modell-Datei wird anschliessend bei jedem Speichern geprüft:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/vscode06.png" alt="vscode 6">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ähnlich verhalten sich die Dienste für das Pretty Printing und das Herstellen des UML-Diagramms:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/vscode07.png" alt="vscode 7">
+ </div>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2025/06/13/vscode08.png" alt="vscode 8">
+ </div>
+</div>
+<div class="paragraph">
+ <p>So und jetzt das Ganze auch noch für <a href="https://www.jedit.org/">jEdit</a>?</p>
+</div>
+<div class="paragraph">
+ <p>Links:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p><a href="https://hub.docker.com/repository/docker/sogis/ili-web-service/general" class="bare">https://hub.docker.com/repository/docker/sogis/ili-web-service/general</a></p>
+  </li>
+  <li>
+   <p><a href="https://github.com/edigonzales/ili-web-service-docker" class="bare">https://github.com/edigonzales/ili-web-service-docker</a></p>
+  </li>
+  <li>
+   <p><a href="https://github.com/edigonzales/ili2c-web-service" class="bare">https://github.com/edigonzales/ili2c-web-service</a></p>
+  </li>
+  <li>
+   <p><a href="https://github.com/edigonzales/iliPrettyPrint" class="bare">https://github.com/edigonzales/iliPrettyPrint</a></p>
+  </li>
+  <li>
+   <p><a href="https://github.com/edigonzales/ili-vscode" class="bare">https://github.com/edigonzales/ili-vscode</a></p>
+  </li>
+ </ul>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/uml-editor/index.html">#UML-Editor</a> 
+      <a href="/tags/uml/index.html">#UML</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/devex/index.html">#DevEx</a> 
+      <a href="/tags/ilivalidator/index.html">#ilivalidator</a> 
+      <a href="/tags/ili2c/index.html">#ili2c</a> 
+      <a href="/tags/compiler/index.html">#Compiler</a> 
+      <a href="/tags/plantuml/index.html">#PlantUML</a> 
+      <a href="/tags/mermaid/index.html">#Mermaid</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

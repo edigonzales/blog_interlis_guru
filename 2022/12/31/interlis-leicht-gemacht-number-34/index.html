@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTERLIS leicht gemacht #34 - ilivalidator for Python 0.0.2 | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">INTERLIS leicht gemacht #34 - ilivalidator for Python 0.0.2</h1>
+  <p class="post-date">2022-12-31</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Ich habe ein paar Features implementiert:</p>
+</div>
+<div class="paragraph">
+ <p>[<a href="https://github.com/claeis/ilivalidator" class="bare">https://github.com/claeis/ilivalidator</a>]Ilivalidator erlaubt es mehrere INTERLIS-Transferdateien gleichzeitig und gemeinsam zu prüfen. Sollen mehrere Dateien <em>gleichzeitig</em> (sprich mit einem Aufruf) geprüft werden, reicht es, wenn man die Dateien beim Kommandozeilenaufruf aneinander reiht:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>java -jar ilivalidator.jar OeREBKRM_V2_0_Gesetze.xml OeREBKRM_V2_0_Themen.xml</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Dateien werden unabhängig voneinander geprüft. Im vorliegenden Fall sind die ÖREB-Themen und die Gesetze miteinander verknüpft (Assoziation mit externen Rollen). Ob diese Verknüpfung stimmig ist, möchte man in der Regel wohl prüfen. D.h. die Dateien müssen <em>gemeinsam</em> geprüft werden:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>java -jar ilivalidator.jar --allObjectsAccessible OeREBKRM_V2_0_Gesetze.xml OeREBKRM_V2_0_Themen.xml</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Ilivalidator meldet auch mit dieser Option keine Fehler. Wenn man im Themen.xml nun einen Verweis auf ein Gesetz verfälscht, z.B. <code>&lt;Gesetz REF="mich.gibt.es.nicht"/&gt;</code>, meldet <code>ilivalidator</code> einen Fehler:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>Error: line 54: OeREBKRMkvs_V2_0.Thema.ThemaGesetz: No object found with OID mich.gibt.es.nicht.</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wird <code>--allObjectsAccessible</code> nicht verwendet, wird korrekterweise kein Fehler gefunden.</p>
+</div>
+<div class="paragraph">
+ <p>Neu kann man auch mit «ilivalidator for Python» mehrere Dateien prüfen. Der zwingende Methodenparameter <code>data_file_names</code> ist eine Liste:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-python line-numbers"><code class="language-Python language-python">from ilivalidator import Ilivalidator
+
+valid = Ilivalidator.validate(['OeREBKRM_V2_0_Gesetze.xml','OeREBKRM_V2_0_Themen.xml'])</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Will man wie eingangs erklärt die Dateien gemeinsam prüfen, muss der Parameter <code>--allObjectsAccessible</code> übergeben werden. Dies funktioniert mit einem Dictionary, das optional ist:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-python line-numbers"><code class="language-Python language-python">from ilivalidator import Ilivalidator
+
+settings = {Ilivalidator.SETTING_ALL_OBJECTS_ACCESSIBLE: True}
+valid = Ilivalidator.validate(['OeREBKRM_V2_0_Gesetze.xml','OeREBKRM_V2_0_Themen.xml'], settings)</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Die Namen der Parameter sind als «Konstanten» verfügbar. Im Original ist <code>--allObjectsAccessible</code> eine Option ohne Argument. Hier muss (falls es verwendet wird) entweder True oder False gesetzt werden.</p>
+</div>
+<div class="paragraph">
+ <p>Neu sind folgende Optionen implementiert:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p><code>SETTING_ILIDIRS</code>: <code>--modeldir</code></p>
+  </li>
+  <li>
+   <p><code>SETTING_MODELNAMES</code>: <code>--models</code></p>
+  </li>
+  <li>
+   <p><code>SETTING_ALL_OBJECTS_ACCESSIBLE</code>: <code>--allObjectsAccessible</code></p>
+  </li>
+  <li>
+   <p><code>SETTING_LOGFILE</code>: <code>--log</code></p>
+  </li>
+  <li>
+   <p><code>SETTING_LOGFILE_TIMESTAMP</code>: <code>--logtime</code></p>
+  </li>
+  <li>
+   <p><code>SETTING_XTFLOG</code>: <code>--xtflog</code></p>
+  </li>
+  <li>
+   <p><code>trace</code>: <code>--trace</code></p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Optionen, die im Original ohne Argument funktionieren, müssen hier immer mit einem Boolean-Werte verwendet werden.</p>
+</div>
+<div class="paragraph">
+ <p>Zusätzlich habe ich mit <em>pytest</em> angefangen Tests zu schreiben. Bei der Native Shared Library ist mir noch nicht klar was und wie genau getestet werden kann/soll.</p>
+</div>
+<div class="paragraph">
+ <p>Ein einfachster ilivalidator-Webservice mit <a href="https://flask.palletsprojects.com/"><em>Flask</em></a> (ohne Grüsel-Systemcalls):</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>pip install Flask
+pip install ilivalidator==0.0.2</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p><code>ilivalidator-webservice.py</code>:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-python line-numbers"><code class="language-Python language-python">import os
+from flask import Flask, flash, request, redirect, url_for
+from werkzeug.utils import secure_filename
+from ilivalidator import Ilivalidator
+import tempfile
+
+UPLOAD_FOLDER = '/tmp'
+ALLOWED_EXTENSIONS = {'xtf', 'xml', 'itf'}
+
+app = Flask(__name__)
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+def allowed_file(filename):
+    return '.' in filename and \
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+@app.route('/', methods=['GET', 'POST'])
+def upload_file():
+    if request.method == 'POST':
+        # check if the post request has the file part
+        if 'file' not in request.files:
+            flash('No file part')
+            return redirect(request.url)
+        file = request.files['file']
+        # If the user does not select a file, the browser submits an
+        # empty file without a filename.
+        if file.filename == '':
+            flash('No selected file')
+            return redirect(request.url)
+        if file and allowed_file(file.filename):
+            filename = secure_filename(file.filename)
+            filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            file.save(filepath)
+
+            temp_dir = tempfile.TemporaryDirectory()
+            log_file = os.path.join(temp_dir.name, "mylog.log")
+
+            settings = {Ilivalidator.SETTING_LOGFILE: log_file}
+            valid = Ilivalidator.validate([filepath], settings)
+
+            with open(log_file,"r") as f:
+                content = f.read()
+                return content
+
+            return "should not reach here"
+    return '''
+    &lt;!doctype html&gt;
+    &lt;title&gt;Upload new File&lt;/title&gt;
+    &lt;h1&gt;Upload new File&lt;/h1&gt;
+    &lt;form method=post enctype=multipart/form-data&gt;
+      &lt;input type=file name=file&gt;
+      &lt;input type=submit value=Upload&gt;
+    &lt;/form&gt;
+    '''</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>(Grundgerüst copy/paste von <a href="https://flask.palletsprojects.com/en/2.2.x/patterns/fileuploads/">hier</a>.)</p>
+</div>
+<div class="paragraph">
+ <p>Die Flask-Anwendung starten:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>flask --app ilivalidator-webservice run</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Und mit <code>curl</code> eine INTERLIS-Transferdatei hochladen (oder mit dem Browser):</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>curl -X POST -F file=@OeREBKRM_V2_0_Gesetze.xml http://127.0.0.1:5000</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Der Output sollte der Inhalt des Logfiles der Validierung sein:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2022/12/31/flask_output.png" alt="flask validation output">
+ </div>
+</div>
+<div class="paragraph">
+ <p>What’s next? Keine Ahnung. Ich persönlich habe keinen grossen Bedarf an den ilitools in Python. Trotzdem finde ich es eine sinnvolle Sache und es könnte der Verbreitung und Akzeptanz von INTERLIS helfen. Dann müssten aber die Python Aficionados und geostandards.ch aus dem <a href="https://geostandards.ch/">Sonnenaufgang</a> hervor geritten kommen.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/python/index.html">#Python</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/graalvm/index.html">#GraalVM</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

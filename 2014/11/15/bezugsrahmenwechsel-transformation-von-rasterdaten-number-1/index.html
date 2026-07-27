@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bezugsrahmenwechsel: Transformation von Rasterdaten #1 | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">Bezugsrahmenwechsel: Transformation von Rasterdaten #1</h1>
+  <p class="post-date">2014-11-15</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Mit dem <a href="http://www.swisstopo.admin.ch/internet/swisstopo/de/home/products/software/products/chenyx06.html">NTv2-CHENyx06-Datensatz</a> lassen sich beliebige Datenformate (Vektor und Raster) transformieren. So unterstützt z.B. <a href="http://sourcepole.ch/ntv2-transformations-with-qgis">QGIS</a> seit der Version 2.2 diese Möglichkeit der Datumstransformation. Die Genauigkeit dieser Methode ist im Kanton Solothurn nur marginal schlechter als die strenge Transformation mit dem FINELTRA-Algorithmus. Für die allermeisten Darstellungen am Bildschirm oder für die Transformation von Rasterdaten reicht die Genauigkeit völlig aus.</p>
+</div>
+<div class="paragraph">
+ <p>Ein NTv2-Datensatz kann in verschiedenen WMS-Servern auch dazu verwendet werden Transformationen on-the-fly durchzuführen (z.B. QGIS Server, <a href="http://docs.geoserver.org/latest/en/user/advanced/crshandling/coordtransforms.html">GeoServer</a>). Will man aber trotzdem die Rasterdaten nicht nur on-the-fly transformieren, sondern sie auch physisch vorliegen haben, kann man das mit einem kleinen Skript und <a href="http://www.gdal.org">GDAL</a> machen. Oftmals reicht für nicht-hochauflösende Rasterdaten z.B. eine Translation um +2 Mio / +1 Mio. Eine andere Variante ist die strenge Transformation der Metadaten («Worldfile»). Für hochauflösende Rasterdaten funktioniert das nur noch bedingt.</p>
+</div>
+<div class="paragraph">
+ <p>Viele der Rasterdaten liegen in einem nahtlosen Mosaik vor (z.B. Orthofotos). Nach der Transformation sollen weiterhin keine Lücken und Überlappungen zwischen den einzelnen Kacheln sichtbar sein. Um das zu erreichen wird zuerst eine Shapedatei mit den einzelnen Kacheln als Polygon erstellt. Im Kanton Solothurn sind das 1km2-Kacheln:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2014/11/15/kacheleinteilung.png" alt="Kacheleinteilung">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Dieser sogenannte Tileindex wird mit <code>gdaltindex</code> erstellt:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight"><code>gdaltindex -write_absolute_path ortho2014.shp *.tif</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Dabei werden sämtliche Tiff-Dateien in dem Verzeichnis berücksichtigt. Mit der Option <code>-write_absolute_path</code> wird im Attribut <em>location</em> in der Shapedatei <em>ortho2014.shp</em> der absolute Pfad der Tiff-Dateien gespeichert.</p>
+</div>
+<div class="paragraph">
+ <p>Jetzt ist es Zeit für das kleine Pythonskript, dass schlussendlich nichts Anderes macht als für jede dieser Kacheln ein <code>gdal_warp</code>-Befehl mit passenden Parameter zusammenzustellen und auszuführen:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-python"><code class="language-python">#!/usr/bin/python
+# -*- coding: utf-8 -*-
+
+from osgeo import ogr, osr
+import os
+
+S_SRS = "+proj=somerc +lat_0=46.952405555555555N +lon_0=7.439583333333333E +ellps=bessel +x_0=600000 +y_0=200000 +towgs84=674.374,15.056,405.346 +units=m +units=m +k_0=1 +nadgrids=./chenyx06/chenyx06a.gsb"
+T_SRS = "+proj=somerc +lat_0=46.952405555555555N +lon_0=7.439583333333333E +ellps=bessel +x_0=2600000 +y_0=1200000 +towgs84=674.374,15.056,405.346 +units=m +k_0=1 +nadgrids=@null"
+
+ogr.UseExceptions() 
+
+shp = ogr.Open("mosaic/ortho2014.shp")
+layer = shp.GetLayer(0)
+
+for feature in layer:
+    infileName = feature.GetField('location')
+    geom = feature.GetGeometryRef()
+    env = geom.GetEnvelope()
+
+    minX = int(env[0] + 0.001 + 2000000)
+    minY = int(env[2] + 0.001 + 1000000)
+    maxX = int(env[1] + 0.001 + 2000000)
+    maxY = int(env[3] + 0.001 + 1000000)
+    
+    outfileName = str(minX)[0:4] + str(minY)[0:4] + "_12_5cm.tif"
+    outfileName = os.path.join(os.path.dirname(infileName), "lv95", outfileName) 
+        
+    cmd = "/usr/local/gdal/gdal-dev/bin/gdalwarp -s_srs \"" + S_SRS + "\" -t_srs \"" + T_SRS + "\" -te "  + str(minX) + " " +  str(minY) + " " +  str(maxX) + " " +  str(maxY) 
+    cmd += " -tr 0.125 0.125 -wo NUM_THREADS=ALL_CPUS -co 'PHOTOMETRIC=RGB' -co 'TILED=YES' -co 'PROFILE=GeoTIFF'"  
+    cmd += " -co 'INTERLEAVE=PIXEL' -co 'COMPRESS=DEFLATE' -co 'BLOCKXSIZE=512' -co 'BLOCKYSIZE=512'" 
+    vrt = "/opt/Geodaten/ch/so/kva/orthofoto/2014/rgb/12_5cm/ortho2014rgb.vrt"
+    cmd += " -r bilinear " + vrt + " " + outfileName
+    os.system(cmd)
+
+    cmd = "/usr/local/gdal/gdal-dev/bin/gdal_edit.py -a_srs EPSG:2056 " + outfileName
+    os.system(cmd)
+    
+    cmd = "/usr/local/gdal/gdal-dev/bin/gdaladdo -r nearest --config COMPRESS_OVERVIEW DEFLATE --config GDAL_TIFF_OVR_BLOCKSIZE 512 " + outfileName + " 2 4 8 16 32 64 128"
+    os.system(cmd)</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p><strong>Zeilen 4 - 5</strong>: Benötigte Module werden geladen.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeilen 7 - 8</strong>: Es ist möglich neben EPSG-Codes für Transformation mit GDAL auch eigene proj4-Definitionen als Parameter zur übergeben. Bei der Verwendung von NTv2-Gittern ist das ein bisschen hakelig. Es gibt viele Varianten. Viele davon führen zu falschen Resultaten, zwei davon führen zu richtigen Resultaten. Abhängig davon welcher <a href="http://www.swisstopo.admin.ch/internet/swisstopo/de/home/products/software/products/chenyx06.html">NTv2-Datensatz</a> (<em>chenyx06a.gsb</em> oder <em>chenyx06etrs.gsb</em>) verwendet wird. Langer Rede kurzer Sinn: Das hier ist eine Kombination, die korrekt transformiert.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeile 12 - 13</strong>: Die Shapedatei mit der Kacheleinteilung wird geöffnet und ein Layer wird angelegt.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeilen 15 -16</strong>: Die For-Schleife bearbeitet jede Kachel einzeln. Zuerst wird das Attribut <em>location</em> ausgelesen. Es beinhaltet den kompletten absoluten Pfad der einzelnen Tiff-Datei. Davon verwenden wir aber später nur das Verzeichnis, da wir in ein Unterverzeichnis die resultierenden Tiff-Dateien speichern wollen.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeilen 17 - 18</strong>: Die Geometrie der Kachel wird ausgelesen und die <em>Envelope</em> (Tupel mit den min/max Koordinatenwerten) berechnet.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeilen 20 - 23</strong>: Aus der <em>Envelope</em> lesen wir die minimalen X- resp. Y-Werte. Die resultierenden Kacheln sollen wie die Ausgangskacheln «schöne» Kilometerkacheln sein. Dazu wird einfach 2 Mio. resp. 1 Mio dazugerechnet. Weil der <code>int</code>-Befehl abrundet (?), muss den Koordinatenwerten ein kleiner Wert dazu addiert werden, um keine falschen Ganzzahleswerte zu bekommen.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeilen 25 - 26</strong>: Aus den Koordinatenwerten wird der Dateinnamen der neuen Kacheln bestimmt.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeilen 28 - 33</strong>: Hier geschieht die Zauberei. Als Ausgangsdatei wird nicht die einzelne Kacheln verwendet sondern <em>immer</em> die vrt-Datei (Diese muss u.U. vorgängig noch <a href="http://www.gdal.org/gdalbuildvrt.html">erstellt</a> werden). GDAL sieht jetzt nur eine einzelne, flächendeckende Rasterdatei. Somit muss nur noch der Ausschnitt gewählt werden, der aus dieser einzelnen Rasterdatei ausgeschnitten werden soll. Dieser Ausschnitt wurde ja bereits in den Zeilen 20 - 23 ermittelt. Das Resultat wird wiederum in einer Tiff-Datei gespeichert.</p>
+</div>
+<div class="paragraph">
+ <p><strong>Zeilen 35 - 39</strong>: Anschliessend werden in der neuen GeoTiff-Datei noch korrekte Metadaten zum Koordinatensystem gespeichert und es werden interne Overview gerechnet.</p>
+</div>
+<div class="paragraph">
+ <p>Das Resultat sind einzelne Orthofotokacheln, die sich weder überlappen noch sind Lücken zwischen den Kacheln vorhanden. Die Übergänge sind wie im Ausgangsmaterial nicht sichtbar. Einzig am Perimeterrand sind kleine schwarze Ränder sichtbar. Diese entstehen weil im Ausgangsmaterial in diesem Bereich <em>keine</em> Daten vorhanden sind. Liegt das Ausgangsmaterial im Bezugsrahmen LV95 vor und wird in den Bezugsrahmen LV03 transformiert, dürfte dieses Phänomen nicht auftreten.</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2014/11/15/orthorand.png" alt="Orthofoto Perimeterrand">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Der Transformationsprozess dauerte für 384 Kacheln circa 1h 45m. Ein Qualitätsverlust aufgrund des Resamplings ist <em>nicht</em> feststellbar.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/gdal/index.html">#GDAL</a> 
+      <a href="/tags/ogr/index.html">#OGR</a> 
+      <a href="/tags/bezugsrahmenwechsel/index.html">#Bezugsrahmenwechsel</a> 
+      <a href="/tags/lv95/index.html">#LV95</a> 
+      <a href="/tags/raster/index.html">#Raster</a> 
+      <a href="/tags/ntv2/index.html">#NTv2</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

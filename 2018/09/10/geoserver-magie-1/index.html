@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoServer Magie #1 - GetFeatureInfo mit Freemarker Templates | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">GeoServer Magie #1 - GetFeatureInfo mit Freemarker Templates</h1>
+  <p class="post-date">2018-09-10</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Daten werden ja häufig - den Regeln der Kunst entsprechend - in einem normalisierten und relationalen Datenmodell erfasst. Da kann die Geometrie als solches auch schon mal die Nebenrolle spielen. Häufig haben wir den Fall, dass einer Geometrie mehrere Fotos oder PDF zugewiesen werden müssen. Soweit noch nichts Aussergewöhnliches und auch die Umsetzung geht rasch: Dank <a href="https://qgis.org/">QGIS</a>, <a href="http://interlis.ch/">INTERLIS</a> und dem <a href="https://github.com/opengisch/projectgenerator">QGIS-Projektgenerator</a> ist die Sache in kürzester Zeit modelliert und die generische Fachschale auf Knopfdruck parat.</p>
+</div>
+<div class="paragraph">
+ <p>Die Diskussion startet aber spätestens wenn man dieses normalisierte Erfassungsmodell in eine für die gebräuchlichen WMS-Softwaren (also QGIS-Server, <a href="http://geoserver.org/">GeoServer</a> und <a href="https://mapserver.org/">MapServer</a>) taugliche Struktur bringen muss. Wenn dieser normalisierte und relationale Ansatz mit QGIS-Desktop und seinen mächtigen Formularfunktionen bei der Datenerfassung noch gut funktioniert, geht das nicht mehr so wirklich mit den genannten WMS-Servern. Diese erwarten eher resp. funktionieren am besten mit flachen und «dummen» Tabellen. Man möchte ja bloss z.B. im Web GIS Client auf eine Geometrie klicken und dann soll zumindest als Link jedes Foto oder PDF aufgelistet werden. Wie so oft gibt es hier verschiedene Lösungen. Bei uns als Altlast noch häufig verbreitet: man löst es halt für jeden Layer separat in der Objektabfrage. Das heisst, dass mit einem Mischmasch aus einer Skriptsprache (PHP…​) und SQL was zusammengebastelt wird, so dass die Objektabfrage etwa das liefert, was man sich vorstellt. Vorteil: man kann sich selber verwirklichen. Nachteil: man verwirklicht sich selber.</p>
+</div>
+<div class="paragraph">
+ <p>Da wir die Daten sowieso praktisch immer von einem Erfassungsmodell in ein Publikationsmodell umbauen, kann man hier das flachwalzen durchführen. Wie walze ich aber eine 1:n-Beziehung flach? Ich kann die Links zu einem String aggregieren und mit einem Komma oder, falls es der Klient richtig rendern kann, mit einem HTML-Break trennen. Das ist dann einerseits auch nur halb-schön und funktioniert nur solange es sich bei flachzuwalzenden Daten um ein einzelnes Attribut handelt (eben ein Link zu einem Foto) und nicht komplette Objekte. Klar kann man jedes Attribut des Objektes genaus so behandeln aber das führt dann wirklich ins Nirwana.</p>
+</div>
+<div class="paragraph">
+ <p>Und hier kommt JSON ins Spiel. Beim Datenumbau aggregiere ich die Objekte zu einem JSON-Array. Am einfachsten kann man das an einem konkreten Beispiel erläutern: Unser kantonales Nutzungsplanungsmodell orientiert sich am Bundesmodell. Dieses wiederum am <a href="https://www.cadastre.ch/de/manual-oereb/publication/instruction.detail.document.html/cadastre-internet/de/documents/oereb-weisungen/Rahmenmodell-de.pdf.html">ÖREB-Rahmenmodell</a>. Jeder Geometrie wird ein Zonentyp zugewiesen. Jedem Zonentyp können mehrere Dokumente zugewiesen sein. Und um es noch spannender zu machen, gibt es diese Selbsreferenzierung der Dokumente auf sich selber. Als Übergangslösung bis zur Einführung des ÖREB-Katasters möchte man mit einem Klick im Web GIS Client auf eine Geometrie die wichtigsten Informationen präsentiert bekommen, d.h. neben dem Zonentyp sicher sämtliche dazugehörigen Dokumente.</p>
+</div>
+<div class="paragraph">
+ <p>Die Tabelle im Publikationsmodell hat jetzt mindestens eine Geometriespalte, eine Spalte mit dem Zonentyp und eben eine Spalte vom Typ JSON. In dieser Spalte sind sämtliche Dokumente, die für diesen Typ gültig sind als JSON-Array kodiert (Attribut «dokumente»):</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2018/09/10/grundnutzung-json.png" alt="Grundnutzung">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wenn man nun ein GetFeatureInfo auf diesen Layer absetzt, muss man sich zuerst entscheiden, was man vom WMS-Server retourniert haben will. Ob die Spezifikation überhaupt ein zwingendes Outputformat vorgibt, entzieht sich meiner Kenntnis, kann aber <a href="http://portal.opengeospatial.org/files/?artifact_id=1081&amp;version=1&amp;format=pdf">hier</a> oder <a href="http://portal.opengeospatial.org/files/?artifact_id=14416">hier</a> nachgelesen werden. Typischer Vertreter der Outputformate sind GML, HTML oder Text. Für jedes dieser Formate wird das JSON-Attribut standardmässig von GeoServer als String ausgeliefert. Somit hätte man noch nicht viel gewonnen. In QGIS sieht das so aus:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2018/09/10/getfeatureinfo-feature.png" alt="GetFeatureInfo Feature">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Entscheidet man sich, dass das Rendering des GetFeatureInfo-Requests auf dem Server und nicht auf dem Client geschehen soll, kann man HTML als Outputformat wählen. Standardmässig kommt hier in GeoServer eine relativ hässliche Tabelle. Aber jetzt kommt eben die Magie: Mit <a href="https://freemarker.apache.org/">Freemarker-Templates</a> kann ich was Schönes selber <a href="http://docs.geoserver.org/stable/en/user/tutorials/freemarker.html">zusammenbasteln</a>. Der Fokus liegt aber in meinem Fall weniger in «schön», sondern dass ich eben das JSON-Array selber prozessieren kann.</p>
+</div>
+<div class="paragraph">
+ <p>Freemarker ist eine Template Engine, um Text-Output zu generieren. Für die GetFeatureInfo-Templates werden ein Header-, ein Content- und ein Footer-Template benötigt. «Nomen est Omen» in diesem Fall. Da man in unserem Fall HTML generieren will, steht im Header hauptsächlich CSS und der Beginn eines HTML-Dokumentes usw. Der Footer schliesst das sauber ab. Im Content-Template kann man das eigentliche Präsentieren des Features abhandeln:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-markup line-numbers"><code class="language-html language-markup">&lt;table class="featureInfo"&gt;
+  &lt;caption class="featureInfo"&gt;Zonenplan: Grundnutzungen&lt;/caption&gt;
+  &lt;col style="width:30%"&gt;
+  &lt;col style="width:70%"&gt;
+  &lt;#list features as feature&gt;
+    &lt;#assign attrs = feature.attributes &gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;strong&gt;Typ-Bezeichnung:&lt;/strong&gt;&lt;/td&gt;
+      &lt;td&gt;${attrs.typ_bezeichnung.value}&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;strong&gt;Kantonaler Typ:&lt;/strong&gt;&lt;/td&gt;
+      &lt;td&gt;${attrs.typ_kt.value}&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;strong&gt;Kommunaler Typ:&lt;/strong&gt;&lt;/td&gt;
+      &lt;td&gt;${attrs.typ_code_kommunal.value}&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;strong&gt;Verbindlichkeit:&lt;/strong&gt;&lt;/td&gt;
+      &lt;td&gt;${attrs.typ_verbindlichkeit.value}&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;strong&gt;Rechtsstatus:&lt;/strong&gt;&lt;/td&gt;
+      &lt;td&gt;${attrs.rechtsstatus.value}&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;strong&gt;Publiziert ab:&lt;/strong&gt;&lt;/td&gt;
+      &lt;td&gt;${attrs.publiziertab.value?date('MM/dd/yy')?string["dd. MMMM yyyy"]}&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td colspan="2"&gt;&lt;strong&gt;Dokumente:&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+        &lt;#if "${attrs.dokumente.value}" != ""&gt;
+          &lt;#assign documents = "${attrs.dokumente.value}"?eval&gt;
+          &lt;#list documents as document&gt;
+              &lt;tr&gt;
+                &lt;td style="font-weight:500;padding-left:2em;padding-top:0em;"&gt;Titel:&lt;/td&gt;
+                &lt;td style="padding-top:0em;"&gt;${document.titel}&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td style="font-weight:500;padding-left:2em;padding-top:0em;"&gt;Offizieller Titel:&lt;/td&gt;
+                &lt;td style="padding-top:0em;"&gt;${document.offiziellertitel}&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td style="font-weight:500;padding-left:2em;padding-top:0em;"&gt;Nummer:&lt;/td&gt;
+                &lt;td style="padding-top:0em;"&gt;${document.offiziellenr}&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td style="font-weight:500;padding-left:2em;padding-top:0em;"&gt;Rechtsstatus:&lt;/td&gt;
+                &lt;td style="padding-top:0em;"&gt;${document.rechtsstatus}&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td style="font-weight:500;padding-left:2em;padding-top:0em;"&gt;Publiziert ab:&lt;/td&gt;
+                &lt;td style="padding-top:0em;"&gt;${document.publiziertab?date('yyyy-MM-dd')?string["dd. MMMM yyyy"]}&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td style="font-weight:500;padding-left:2em;padding-top:0em;"&gt;Link:&lt;/td&gt;
+                &lt;td style="padding-top:0em;"&gt;&lt;a href="${document.textimweb_absolut}" target="_blank"&gt;${document.textimweb_absolut}&lt;/a&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;&amp;nbsp;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+          &lt;/#list&gt;
+        &lt;#else&gt;
+          &amp;nbsp;
+        &lt;/#if&gt;
+  &lt;/#list&gt;
+&lt;/table&gt;
+&lt;br/&gt;</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>(Sorry für das hässliche HTML.)</p>
+</div>
+<div class="paragraph">
+ <p>Das Meiste ist ziemlich vorhersehbar. Wichtig ist die Zeile 35, wo mit <code>&lt;#assign documents = "${attrs.dokumente.value}"?eval&gt;</code> aus dem JSON-Array-String für Freemarker eine Liste gemacht wird, die man iterieren kann. Heikel resp. wohl ein Bug ist der Umstand, dass JSON-null-Werte zu einer Exception führen. Hier kann man als Workaround beim Datenumbau in PostgreSQL die Funktion <code>json_strip_nulls()</code> verwenden, die Attribute mit null-Werten wegputzt.</p>
+</div>
+<div class="paragraph">
+ <p>Das Resultat kann sich meines Erachtes sehen lassen:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2018/09/10/getfeatureinfo-html-chrome.png" alt="GetFeatureInfo Chrome">
+ </div>
+</div>
+<div class="paragraph">
+ <p>In QGIS funktioniert es auch:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2018/09/10/getfeatureinfo-html.png" alt="GetFeatureInfo HTML">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Da wir auch unsere Publikationsmodelle mit INTERLIS modellieren, haben wir das Dokumente-Attribut als reinen Text modelliert. In Zukunft kann man das dank einer Erweiterung von <a href="https://github.com/claeis/ili2db"><code>ili2db</code></a> sauberer machen. Die Dokumente werden als BAG OF STRUCTURES modelliert und mit einem Meta-Attribut versehen. Dann weiss <code>ili2db</code>, dass es diese BAG OF STRUCTURES als JSON-Attribut in der relationalen Datenbank abbilden muss. Diese Erweiterung wird Ende 2018 verfügbar sein.</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/geoserver/index.html">#GeoServer</a> 
+      <a href="/tags/freemarker/index.html">#Freemarker</a> 
+      <a href="/tags/wms/index.html">#WMS</a> 
+      <a href="/tags/json/index.html">#JSON</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

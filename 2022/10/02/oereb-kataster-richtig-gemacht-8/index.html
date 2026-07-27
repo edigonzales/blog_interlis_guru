@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ÖREB-Kataster richtig gemacht #8 - ÖREB-Kataster Compliance Test Suite | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">ÖREB-Kataster richtig gemacht #8 - ÖREB-Kataster Compliance Test Suite</h1>
+  <p class="post-date">2022-10-02</p>
+
+  <div class="post-content">
+    <div class="paragraph">
+ <p>Der ÖREB-Kataster ist durch das <a href="https://www.cadastre.ch/de/manual-oereb/publication/instruction.detail.document.html/cadastre-internet/de/documents/oereb-weisungen/Rahmenmodell-de.pdf.html">Rahmenmodell</a> und <a href="https://www.cadastre.ch/de/manual-oereb/service/webservice.html">verschiedene</a> <a href="https://www.cadastre.ch/de/services/publication.detail.document.html/cadastre-internet/de/documents/oereb-weisungen/Weisung-OEREB-Data-Extract-de.pdf.html">Weisungen</a> gut spezifiert. Das bedeutet, dass man eigentlich weiss, was man umsetzen muss. Das heisst ebenfalls, dass man das Umgesetzte gut prüfen kann. Warum sollte man das prüfen? Die sauber spezifizierte M2M-Schnittstelle bringt einfach nichts, wenn sie bei jedem Kanton anders ist.</p>
+</div>
+<div class="paragraph">
+ <p>So eine Prüfbibliothek wäre ausserdem schick, um End-zu-End- oder Systemtests zu machen. Gesagt, getan: Ich habe mir als Proof-of-Concept <a href="https://github.com/edigonzales/oereb-cts">eine Anwendung resp. eine Bibliothek</a> geschrieben, die im Prinzip die beiden Aspekte - Aufruf des Services und Auszug - prüft (Stand heute: Teile davon). Das Ganze unter einen Hut zu bringen, fand ich noch herausfordernd:</p>
+</div>
+<div class="paragraph">
+ <p>Es gibt verschiedene Möglichkeiten einen Auszug (oder die GetEGRID-Antwort) anzufordern. Das kann z.B. eine Koordinate sein oder NBIdent und Grundstücksnummer. Und man kann eine Antwort mit oder ohne Geometrie resp. mit oder ohne Bilder anfordern. Das führt dazu, dass es viele Kombinationen gibt, die geprüft sein wollen und die verschiedenen Konfigurationen müssen von jemandem definiert werden. Hat man die Antwort, reicht es nicht diese gegenüber einem Schema zu prüfen, da der Inhalt ja abhängig von den Inputparametern ist. Das wiederum müsste bei der Konfiguration der Tests auch berücksichtigt werden.</p>
+</div>
+<div class="paragraph">
+ <p>Ich habe mich daher entschieden, so wenig wie möglich von einem Menschen konfigurieren zu lassen und die vielen Kombinationen durch die Maschine selber zu machen. Das heisst, man muss nur den Service-Endpunkt und die notwendigen Parameter angeben, die für den Aufruf benötigt werden (z.B. <code>EGRID</code> oder <code>EN</code>). Fehlen die Parameter, wird der Test, welcher diese Parameter benötigt, nicht durchgeführt. Wenn <code>IDENTDN</code> und <code>NUMBER</code> fehlen, werden keine Tests durchgeführt, welche diese beiden benötigen. Momentan ist das alles über ein Ini-File zu konfigurieren:</p>
+</div>
+<div class="listingblock">
+ <div class="content">
+  <pre class="highlight language-groovy line-numbers"><code class="language-groovy">[SO]
+SERVICE_ENDPOINT=https://geo.so.ch/api/oereb/
+EN=2600595,1215629
+IDENTDN=SO0200002457
+NUMBER=168
+EGRID=CH807306583219</code></pre>
+ </div>
+</div>
+<div class="paragraph">
+ <p>Was als Resultat zu erwarten ist, kann oftmals anhand der Request-Parameter eruiert werden: Falls <code>GEOMETRY=true</code> verwendet wird, muss in der Antwort ein Geometry-Element vorhanden sein. Was aber ohne menschliches Zutun nicht wirklich funktioniert, ist der Umgang mit leeren Antworten. Es kann korrekt sein, dass eine Antwort leer ist (also kein Grundstück). Woher weiss die Maschine das, ohne dass man es konfigurieren würde? Dieser Fall ist momentan nicht abgefangen. Bei der Konfiguration der Tests muss man also sicher sein, dass z.B. für den definierten <code>EGRID</code> auch wirklich ein Auszug zurückkommt.</p>
+</div>
+<div class="paragraph">
+ <p>Geprüft werden momentan der <code>GetEGRID</code>- und <code>extract</code>-Aufruf und die jeweiligen Antworten. Folgende Checks werden durchgeführt:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Stimmt der HTTP Status Code?</p>
+  </li>
+  <li>
+   <p>Stimmt der Response Content Type?</p>
+  </li>
+  <li>
+   <p>Ist die Antwort schemakonform?</p>
+  </li>
+  <li>
+   <p>Gibt es Geometrie-Elemente, wenn solche vorhanden sein müssen (resp. umgekehrt)?</p>
+  </li>
+  <li>
+   <p>Gibt es eingebettete Bilder, wenn solche vorhanden sein müssen (resp. umgekehrt)?</p>
+  </li>
+  <li>
+   <p>Sind alle Bundesthemen-Codes im XML-Inhaltsverzeichnis vorhanden? (<code>ConcernedTheme</code>, <code>NotConcernedTheme</code>, <code>ThemeWithoutData</code>)</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Alle mir bekannten ÖREB-Kataster-V2-Webservice habe ich geprüft. Examplarisch ein Screenshot von unserem Dienst. Die Gesamtshow gibt es <a href="http://blog.sogeo.services/data/oereb-kataster-richtig-gemacht-8/result.html">hier</a>.</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2022/10/02/result_so_01.png" alt="Prüfresultat SO Übersicht">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Unser Fehler wurde auch bei der Abnahme erkannt und ist folgendes:</p>
+</div>
+<div class="imageblock text-center">
+ <div class="content">
+  <img src="/2022/10/02/result_so_02.png" alt="Prüfresultat SO Detail">
+ </div>
+</div>
+<div class="paragraph">
+ <p>Wir sind für den Fall, dass keine Geometrien angefordert werden, nicht schemakonform: Es fehlt die Boundingbox. Klammerbemerkung: Man schaue sich die Request time an. Der Request dauerte 9s. Das sind circa 8.5 Sekunden zu lang. Grund dafür sind die Spezialisten, die seit geraumer Zeit bei verschiedenen Kantonen ziemlich stupide Tausende Requests in kürzester Zeit absetzen…​</p>
+</div>
+<div class="paragraph">
+ <p>Das Gesamtbild ist in etwa folgendes: Die Fehler wiederholen sich. Man erkennt - behaupte ich mal - anhand der Fehler, welches System ein Kanton einsetzt. Typische Fehler sind:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Grundstückstyp fehlt in der GetEGRID-Antwort</p>
+  </li>
+  <li>
+   <p>Geometrieelement fehlt in der GetEGRID-Antwort</p>
+  </li>
+  <li>
+   <p>Response Content Type ist «falsch».</p>
+  </li>
+  <li>
+   <p>Status Code bei der URL-Weiterleitung ist falsch.</p>
+  </li>
+  <li>
+   <p>Fehlende Bundesthemen-Codes</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Die Exoten dürfen auch nicht fehlen:</p>
+</div>
+<div class="ulist">
+ <ul>
+  <li>
+   <p>Keine NBIdents in der Antwort vorhanden resp. «N/A». In den Daten der amtlichen Vermessung gibt es für dieses Grundstück aber einen NBIdent.</p>
+  </li>
+  <li>
+   <p>Fehlender «/». Anstelle von <code>/oereb/getegrid/xml/?EN=YYYYYYYY,XXXXXXXX</code> funktioniert der Aufruf nur ohne den letzten Slash.</p>
+  </li>
+  <li>
+   <p>Ignorieren von XML-Namespaces, d.h. es wird nur genau einer verwendet.</p>
+  </li>
+ </ul>
+</div>
+<div class="paragraph">
+ <p>Wo ich mir aber selber nicht ganz sicher bin:</p>
+</div>
+<div class="paragraph">
+ <p>Ist der Response Content Type <code>application/xml; charset=UTF-8</code> wirklich falsch? In der Weisung steht nur <code>application/xml</code>. Eine interessante Erklärung was eine andere Spez erwartet, gibt es <a href="https://stackoverflow.com/questions/3272534/what-content-type-value-should-i-send-for-my-xml-sitemap">hier</a>.</p>
+</div>
+<div class="paragraph">
+ <p>Und stimmt mein Test bezüglich der Bundesthemen-Codes? Meines Erachtens müssen alle Bundesthemen-Codes bei den «Themes» vorkommen. Momentan gibt es jetzt Kantone, die formell <em>keine</em> Nutzungsplanung (<code>ch.Nutzungsplanung</code>) publizieren.</p>
+</div>
+<div class="paragraph">
+ <p>Ausserdem könnte man sich eventuell darauf einigen wie Links enkodiert werden sollen. Da gibt es unterschiedlichste Varianten. Es wird alles enkodiert, z.B. <code><a href="https://geo.so.ch" class="bare">https://geo.so.ch</a></code> wird zu <code>https%3A%2F%2Fgeo.so.ch</code> oder noch spannender ist das Verpacken eines solchen Links in einem CDATA-Block…​ Innerhalb eines Auszuges werden die Varianten auch gerne gemischt. Ich denke, dass man sich auf das Minimum beschränken sollte, was XML verlangt (z.B. «&amp;» wird zu «amp»).</p>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/oereb/index.html">#ÖREB</a> 
+      <a href="/tags/oereb-kataster/index.html">#ÖREB-Kataster</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/xslt/index.html">#XSLT</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>

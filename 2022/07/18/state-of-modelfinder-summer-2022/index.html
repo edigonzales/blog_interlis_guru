@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>State of INTERLIS model finder - Summer 2022 | blog.interlis.guru</title>
+  <link rel="stylesheet" href="/assets/zurich.css">
+  <link id="theme-style" rel="stylesheet" href="/assets/styles-light.css" data-light="/assets/styles-light.css" data-dark="/assets/styles-dark.css">
+  <link rel="stylesheet" href="/assets/prism/prism.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+  <link rel="stylesheet" href="/assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="alternate" type="application/rss+xml" title="blog.interlis.guru" href="/feed.xml">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/prism/prism.js" defer></script>
+  <script src="/assets/prism/components/prism-markup.min.js" defer></script>
+  <script src="/assets/prism/components/prism-clike.min.js" defer></script>
+  <script src="/assets/prism/components/prism-groovy.min.js" defer></script>
+  <script src="/assets/prism/components/prism-gradle.min.js" defer></script>
+  <script src="/assets/prism/components/prism-javascript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-css.min.js" defer></script>
+  <script src="/assets/prism/components/prism-ini.min.js" defer></script>
+  <script src="/assets/prism/components/prism-interlis.js" defer></script>
+  <script src="/assets/prism/components/prism-ilimap.js" defer></script>
+  <script src="/assets/prism/components/prism-java.min.js" defer></script>
+  <script src="/assets/prism/components/prism-typescript.min.js" defer></script>
+  <script src="/assets/prism/components/prism-json.min.js" defer></script>
+  <script src="/assets/prism/components/prism-bash.min.js" defer></script>
+  <script src="/assets/prism/components/prism-sql.min.js" defer></script>
+  <script src="/assets/prism/components/prism-python.min.js" defer></script>
+  <script src="/assets/prism/components/prism-yaml.min.js" defer></script>
+  <script src="/assets/prism/components/prism-kotlin.min.js" defer></script>
+  <script src="/assets/prism/components/prism-go.min.js" defer></script>
+  <script src="/assets/prism/components/prism-c.min.js" defer></script>
+  <script src="/assets/prism/components/prism-cpp.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+  <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+  <script src="/assets/code-copy.js" defer></script>
+  <script src="/assets/image-lightbox.js" defer></script>
+  <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search.js" defer></script>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="/index.html">Home</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/feed.xml">Subscribe</a>
+    </div>
+    <div class="nav-right">
+      <form id="search-form" action="/search.html" method="get">
+        <input id="search-input" type="search" name="q" value="" placeholder="Search posts">
+      </form>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="system mode" aria-label="Switch between dark and light mode (currently system mode)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--light">
+          <path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--dark">
+          <path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--system">
+          <path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <main id="content">
+<article class="post">
+  <h1 class="post-title">State of INTERLIS model finder - Summer 2022</h1>
+  <p class="post-date">2022-07-18</p>
+
+  <div class="post-content">
+    <div class="sect1">
+ <h2 id="_einleitung">Einleitung</h2>
+ <div class="sectionbody">
+  <div class="paragraph">
+   <p>Der <a href="https://geo.so.ch/modelfinder">INTERLIS model finder</a> ist aus der Not geboren. Wenn ich auf die Schnelle ein Modell anschauen wollte und nicht wusste, ob es ein Modell des <a href="https://models.geo.admin.ch/BLW/">BLW</a> oder des <a href="https://models.geo.admin.ch/BAFU/">BAFU</a> ist, erging es mir wie bei der Verwendung von <a href="https://en.wikipedia.org/wiki/USB_hardware#Connectors">USB-Typ-A-Steckern</a>: Erster Versuch, geht nicht. Also umdrehen und nochmals versuchen. Geht auch nicht. Nun dann, nochmals umdrehen und plötzlich geht es. Also zuerst beim BLW schauen, dort das Modell nicht gefunden, weiter zum BAFU, dort auch nichts gefunden und wieder zurück zum BLW und plötzlich sieht man es.</p>
+  </div>
+ </div>
+</div>
+<div class="sect1">
+ <h2 id="_technologie">Technologie</h2>
+ <div class="sectionbody">
+  <div class="paragraph">
+   <p>Die Grundidee ist, mit im INTERLIS-Compiler <a href="https://github.com/claeis/ili2c/tree/master/src/main/java/ch/interlis/ilirepository">vorhandenen Methoden</a>, die verschiedenen INTERLIS-Modellablagen (d.h. die dazugehörigen <code>ilimodels.xml</code>-Dateien) zu lesen und zu interpretieren und anschliessend mit <a href="https://lucene.apache.org/">Lucene</a> zu indexieren. Weil es (noch) sehr wenige Informationen sind, die man indexiert, muss man das nicht einmal persistieren, sondern kann den Index beim Hochfahren der Anwendung erstellen und dann natürlich regelmässig updaten (z.B. einmal pro Tag). Das Frontend ist mit <a href="https://www.gwtproject.org/">GWT</a> und <a href="https://github.com/DominoKit/domino-ui"><em>Domino-ui</em></a> als zusätzliche Bibliothek erstellt. Als Web-Framework ist <a href="https://spring.io/projects/spring-boot">Spring Boot</a> gesetzt.</p>
+  </div>
+  <div class="paragraph">
+   <p>Damit entsteht eine modulare Java-Anwendung. Der Vorteil: Man kann im Java-Ökoystem verweilen und muss nicht mehrere Technologie-Stacks mischen. Klar schreibt man am Ende des Tages eine Browser-Anwendung und muss sich auch diesbezüglich ein wenig auskennen aber ich muss z.B. nicht zwei Build-Tools und -Prozesse kennen etc. pp. Es werden auch nicht drei Docker-Images benötigt (Datenbank, Backend, Frontend), sondern maximal ein Docker-Image. «notfalls» reicht auch eine JVM: <code>java -jar modelfinder.jar</code> und schon läuft die Anwendung.</p>
+  </div>
+  <div class="paragraph">
+   <p>Die Anwendung wird mit <a href="https://www.graalvm.org/">GraalVM</a> zu einem native image kompiliert. Dann ist keine JVM mehr notwendig und die Anwendung startet viel schneller. In OpenShift weisen wir der Anwendung 100MB RAM und 100m CPU zu. Eine Anwendung, die in einer JVM läuft, würde mit diesen beschränkten Ressourcen wohl gar nicht mehr starten.</p>
+  </div>
+ </div>
+</div>
+<div class="sect1">
+ <h2 id="_features">Features</h2>
+ <div class="sectionbody">
+  <div class="paragraph">
+   <p>Was kann der INTERLIS model finder? Es werden alle Ablagen durchsucht, welche irgendwie mit <a href="https://models.interlis.ch">https://models.interlis.ch</a> verknüpft sind. Es werden die Attribute aus der <code>ilimodels.xml</code>-Datei indexiert (Details siehe <a href="https://github.com/sogis/modelfinder/blob/main/modelfinder-server/src/main/java/ch/so/agi/search/LuceneSearcher.java#L139">LuceneSearcher.java</a>).</p>
+  </div>
+  <div class="paragraph">
+   <p>Bei der Eingabe im Suchfeld werden die Attribute <code>file</code>, <code>title</code>, <code>issuer</code>, <code>technicalcontact</code>, <code>furtherinformation</code> und <code>idgeoiv</code> <a href="https://github.com/sogis/modelfinder/blob/main/modelfinder-server/src/main/java/ch/so/agi/search/LuceneSearcher.java#L139">durchsucht</a>. Das Resultat wird gruppiert nach der Modellablage. Bis <a href="https://github.com/claeis/ili2c/issues/70">ili2c Version 5.2.7</a> ist es nicht möglich exakt die URL der Modellablage zu bestimmen. Aus diesem Grund stimmt der Namen von Ablagen nicht, die einen Pfad aufweisen, da in diesem Fall nur die Domain verwendet wird.</p>
+  </div>
+  <div class="paragraph">
+   <p>Steuern lässt sich das Verhalten der Anwendung mittels Query-Parameter:</p>
+  </div>
+  <div class="ulist">
+   <ul>
+    <li>
+     <p><strong><code>query=[searchTerms]</code>:</strong> Damit kann via URL eine Suche gestartet werden. Z.B. <code>query=Wald</code> sucht in allen Ablagen nach Modellen, bei denen das Wort «Wald» indexiert wurde.</p>
+    </li>
+    <li>
+     <p><strong><code>expanded=[true|false]</code>:</strong> Wird <code>expanded=true</code> verwendet, sind die Modellablagen aufgeklappt und die Treffer sind sichtbar.</p>
+    </li>
+    <li>
+     <p><strong><code>ilisite=[repository name]</code>:</strong> Damit lässt sich die Suche auf eine Modellablage einschränken. Achtung: Wegen der Domain-vs-Modellablagen-URL-Problematik (siehe oben) darf unter Umständen (noch) nicht die genaue URL der Modellablage verwendet werden, sondern nur der Domainname.</p>
+    </li>
+    <li>
+     <p><strong><code>nologo=[true|false]</code>:</strong> Falls <code>nologo=true</code> wird das Logo nicht dargestellt.</p>
+    </li>
+   </ul>
+  </div>
+  <div class="paragraph">
+   <p>Wenn man Modelle, die irgendwas mit «Wald» zu tun haben, in der Modellablage des Bundes suchen will, die Resultate gleich sichtbar aufgeklappt haben und nicht immer das Solothurner Logo anschauen will, geht das so: <a href="https://geo.so.ch/modelfinder/?expanded=true&amp;ilisite=models.geo.admin.ch&amp;nologo=true&amp;query=wald">https://geo.so.ch/modelfinder/?expanded=true&amp;ilisite=models.geo.admin.ch&amp;nologo=true&amp;query=wald</a>.</p>
+  </div>
+  <div class="paragraph">
+   <p>Profitipp #1: Kann man sich natürlich (ohne den <code>query</code>-Parameter) z.B. als Bookmark abspeichern.</p>
+  </div>
+  <div class="paragraph">
+   <p>Ein spannendes Feature ist der partielle <a href="https://en.wikipedia.org/wiki/OpenSearch">OpenSearch</a>-Support. Besucht man die <a href="https://geo.so.ch/modelfinder/">Webseite</a> mit Firefox zum ersten Mal, erscheint im Suchfenster die Lupe mit einem Pluszeichen auf grünem Grund:</p>
+  </div>
+  <div class="imageblock text-center">
+   <div class="content">
+    <img src="/2022/07/18/opensearch01.png" alt="opensearch firefox 01">
+   </div>
+  </div>
+  <div class="paragraph">
+   <p>Wenn man auf die Lupe klickt, erscheint ein kleines Fenster, wo man «Add search engine ‹INTERLIS model finder›» auswählen muss. Neben Wikipedia und anderen Suchen, sollte nun ein INTERLIS-Icon vorhanden sein. Tippt man «Wald» in das Suchfeld werden Resultate aus der Standardsuche vorgeschlagen und vorangegangene Suchbegriffe, es reicht ein Klick auf das INTERLIS-Icon und es wird nach INTERLIS-Modellen gesucht. Das funktioniert zu jedem Zeitpunkt, d.h. man muss sich nicht auf der INTERLIS model finder Webseite befinden. Wird INTERLIS model finder in Firefox zur Standardsuche gemacht, werden Treffer vorgeschlagen:</p>
+  </div>
+  <div class="imageblock text-center">
+   <div class="content">
+    <img src="/2022/07/18/opensearch02.png" alt="opensearch firefox 02">
+   </div>
+  </div>
+  <div class="paragraph">
+   <p>Profitipp #2: Man kann trotz Freitextsuche relativ streng den Kanton (oder Bund) eingrenzen indem man zusätzlich zum eigentlichen Suchterm z.B. noch «so.ch» miteintippt.</p>
+  </div>
+  <div class="paragraph">
+   <p>Natürlich kann man es niemandem übel nehmen, der nicht die Modellsuche als Standardsuche definiert. Trotzdem lässt sich die Suchfunktionalität in Wert setzen, indem man einen Shortcut setzt:</p>
+  </div>
+  <div class="imageblock text-center">
+   <div class="content">
+    <img src="/2022/07/18/opensearch03.png" alt="opensearch firefox 03">
+   </div>
+  </div>
+  <div class="paragraph">
+   <p>Jetzt ist es möglich mit <code>@models</code> und Tab-Taste klicken in der Address Bar nach Modell zu suchen und gleich auch Vorschläge zu bekommen:</p>
+  </div>
+  <div class="imageblock text-center">
+   <div class="content">
+    <img src="/2022/07/18/opensearch04.png" alt="opensearch firefox 04">
+   </div>
+  </div>
+  <div class="paragraph">
+   <p>In ähnlicher Form funktioniert das auch mit Chrome (Chromium). Dort ist die OpenSearch-Unterstützung zusätzlich mittels <a href="https://www.chromium.org/tab-to-search/">Tab-to-search</a> noch besser umgesetzt. Aber ich weiss nicht, ob das funktioniert, wenn sich die OpenSearch-Funktionalität hinter einem Pfad versteckt (wie hier) und nicht direkt hinter einem Domainnamen.</p>
+  </div>
+  <div class="paragraph">
+   <p>Wie und ob es bei Safari funktioniert? Keine Ahnung.</p>
+  </div>
+ </div>
+</div>
+<div class="sect1">
+ <h2 id="_ausblick">Ausblick</h2>
+ <div class="sectionbody">
+  <div class="paragraph">
+   <p>Schnell kommt der Vorschlag, dass man auch nach Klassen etc. suchen könnte. Ja, aber ich denke, das wird bezüglich UX/UI herausfordernd. Reicht hier eine Freitextsuche oder muss geführter gesucht werden, um halbwegs sinnvolle Treffer zu bekommen. Hat überhaupt jemand schon einmal dieses Bedürfnis wirklich gehabt?</p>
+  </div>
+  <div class="paragraph">
+   <p>Der sinnvolle Umgang mit alten Modellversionen ist mir auch nicht so richtig klar. Sollen die überhaupt gefunden werden können? Sollen die bewusst gefiltert werden können?</p>
+  </div>
+  <div class="paragraph">
+   <p>Am wichtigsten scheint mir, dass die <code>ilimodels.xml</code>-Datei mit sinnvollen Inhalten gefüllt ist. Stand heute finde ich das <a href="https://models.geo.admin.ch/BAFU/Hazard_Mapping_V1_3.ili">aktuelle Naturgefahren-MGDM</a> nicht, weil nirgends das Wort «Naturgefahren» vorkommt. Weder in der <code>ilimodels.xml</code>-Datei noch im Modell selber. In diesem konkreten Fall könnten die <code>Tags</code>-Attribute helfen oder die <code>shortDescription</code>, die dann indexiert werden können. Das führt zur Fragestellung: «Wie erstelle und pflege ich eine INTERLIS-Modellablage». Dazu später mehr.</p>
+  </div>
+ </div>
+</div>
+  </div>
+
+  <footer class="post-footer">
+    <span class="post-author">Written by Stefan Ziegler</span>
+    <span class="post-footer-separator"> | </span>
+    <span class="post-tags">
+      <a href="/tags/interlis/index.html">#INTERLIS</a> 
+      <a href="/tags/java/index.html">#Java</a> 
+      <a href="/tags/spring-boot/index.html">#Spring Boot</a> 
+      <a href="/tags/ili2c/index.html">#ili2c</a> 
+      <a href="/tags/graalvm/index.html">#GraalVM</a> 
+      <a href="/tags/gwt/index.html">#GWT</a>
+    </span>
+  </footer>
+</article>
+<dialog id="image-lightbox" aria-label="Expanded post image">
+  <div class="image-lightbox-frame">
+    <button id="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="image-lightbox-image" alt="">
+  </div>
+</dialog>
+  </main>
+</body>
+</html>
