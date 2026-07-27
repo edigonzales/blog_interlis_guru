@@ -1,0 +1,245 @@
+---
+= INTERLIS leicht gemacht #66 - Ein ♥ für ilic
+Stefan Ziegler
+2026-07-27
+:thoth-type: post
+:thoth-status: published
+:thoth-tags: interlis, java, compiler, c++
+:idprefix:
+---
+
+https://de.wiktionary.org/wiki/frotzeln[Frotzel]alarm (Grossen Respekt vor Leuten, die einen INTERLIS-Compiler programmieren können. Die Situation ist aber schon bissle witzig.): Es gibt ja bekanntlich (oder auch nicht) einen zweiten INTELRIS-Compiler: https://github.com/infogrips/ilic Es ist wahrscheinlich ein dieser Software, die ausprogrammiert ist. Jedenfalls sieht man sehr wenige Contributions:
+
+image::github01.png[alt="github infogrips", align="center"]
+
+Der letzte Commit im ilic-Repo stammt vom https://github.com/infogrips/ilic/commits/main/[28. September 2021]. Danach: gähnende Leere. 
+
+Im Repo unter https://github.com/infogrips/ilic/tree/main/doc[./docs] gibt es unter anderem zwei interessante Powerpoint-Präsentationen im klassischen 4:3-Format. Eine sehr technische, die andere für Normalsterbliche. Sie macht Aussagen zu den Projektzielen und der eingesetzten Werkezeuge:
+
+image::powerpoint01.png[alt="Präsentation", align="center"]
+
+image::powerpoint02.png[alt="Präsentation", align="center"]
+
+Tatsächlich gibt es nicht wirklich was wie eine https://github.com/infogrips/ilic#license[Lizenz], was ich auch nicht als sonderlich gelungen bezeichnen möchte. Wahrscheinlich hängt das damit zusammen, dass man Open Source mit keiner Lizenz gleichsetzt. Die Rechte am Quellcode werden an KOGIS abgetreten. Ob die von ihrem Glück wissen? 
+
+Eingesetzt wird der Microsoft C/C++ Compiler, was natürlich vor allem Linux- und macOS-Entwickler freut...
+
+Warum ist ilic überhaupt entstanden? Ich denke, man hatte als Herstellefirma einfach den Wunsch nicht mehr von Java abhängig zu sein. Aber so richtig viel mehr Gründe sehe ich nicht und man müsste sie selber fragen. Zu dieser Zeit herrschte ja eine richtige Goldgräberstimmung. Man konnte bei Swisstopo einen Antrag stellen und es wurden verschiedenste Projekte finanziert. &laquo;https://www.geo.admin.ch/de/zweckgebundene-ngdi-mittel/[Zweckgebundene NGDI-Mittel]&raquo; hiess (heisst?) das. Anträge konnten meines Wissens aber nicht direkt Firmen stellen, sondern es musste ein Partner aus der öffentlichen Hand ins Boot geholt werden. https://www.geo.admin.ch/dam/de/sd-web/96wfkUUvx67M/20-51_ngdi_entscheid.pdf[Im vorliegenden Fall] würde ich sagen, dass sich da jemand vor den Karren spannen hat lassen. Ich gehe nicht davon aus, dass der Kanton das wirklich wollte/brauchte. Aber who knows?! Im Antrag sind übrigens noch äh mutige Gründe warum es genau jetzt einen weiteren INTERLIS-Compiler brauchte. Lustig, dass Lizenzen ins Feld geführt werden, dann aber selber keine klare Situation geschaffen wird.
+
+Gekostet hat der Spass Fr. 86'160. Was hat man dafür bekommen? Nun, so circa das, was auf der Folie stand. Über den fehlenden sauberen macOS- und Linux-Support der Build-Chain und über die fehlenden Binary-Releases kann man sich streiten, was mich wirklich schlimm dünkt: Man hat sich nicht überlegt, wie die Software &laquo;leben&raquo; soll. Fire and forget. Auftrag machen und Prinzip Hoffung. Think positiv, Stefan, aber ich denke nicht, dass es heute viel besser ist (looking at you, neuer INTERLIS-UML-Editor). Trotz verschiedenster Arbeitsgrüppli etc. SwissGIS, einfach zu viel Geld vorhanden.
+
+Warum interessiert mich ilic jetzt? Es ist im Prinzip immer gut eine Basis-Software in einem andere Stack zu haben. Aber es bringt dann nichts, wenn sie nicht vorhanden ist und wenn man nicht weiss, wie gut sie im Vergleich zur anderen Software oder zum Referenzhandbuch ist.
+
+Der erste Schritt war also klar: Ich musste das Teil unter macOS zum Laufen bringen. Der ursprüngliche Build von ilic war stark auf Windows und die Visual-Studio-Werkzeugkette zugeschnitten. Er basierte auf einem manuell gepflegten Visual-Studio-Projekt, verwendete das ClangCL-Toolset und griff auf bereits kompilierte Windows-Bibliotheken zurück. Auf macOS liess sich das Projekt deshalb nicht ohne Weiteres übersetzen: Es fehlte eine plattformunabhängige Beschreibung der Quellen, Abhängigkeiten und Build-Schritte.
+
+Als ersten Schritt habe ich den Build daher auf CMake umgestellt. CMake erzeugt die passende Build-Umgebung für die jeweilige Plattform und ermöglicht es, ilic unter macOS mit Apple Clang zu kompilieren. Gleichzeitig wird die mitgelieferte ANTLR-C++-Runtime nun direkt aus ihren Quellen als statische Bibliothek gebaut, statt eine für Windows vorkompilierte Bibliothek zu verwenden. Damit entstand erstmals ein reproduzierbarer nativer Build für macOS, der sich anschliessend auch auf Linux und Windows übertragen liess.
+
+Mit dem Resultat konnte ich auf macOS endlich eine INTERLIS-Modelldatei kompilieren. Dabei musste ich feststellen, dass es keinen richtigen Repository-Support gibt. D.h. die importierten Modell mussten lokal vorliegen. Gott sei Dank hatte man saubere Lastenhefter als Vertragsgegenstand... Als nächstes habe ich noch diesen Support umsetzen lassen (wobei ich nicht sicher bin, ob ich mit der Implementierung wirklich zufrieden bin). 
+
+Beim Rumspielen habe ich festgestellt, dass ilic einige (korrekte) Modelle nicht kompilieren konnte. Und jetzt? Einfach darauf los Bugs fixen lassen? Nein. Wir brauchen sowas wie eine Vergleichssuite wie bei den https://github.com/geoadmin/suite-interlis/[INTERLIS-Validatoren]. Oh, sich sehe gerade, dass der letzte Commit vor vier Jahren war. Das war es wohl mit INTERLIS 2.4 Support in der Test-Suite. Auch wieder so ein gut gepflegtes INTERLIS-Tool. Warum kommt mir jetzt irgendwie https://www.youtube.com/watch?v=OfzpFa40v-Y[Trapattoni] in den Sinn? 
+
+Egal, machen wir die Compiler-Conformance-Suite: https://codeberg.org/edigonzales/interlis-compiler-conformance
+ Die müsste jetzt wirklich wirklich wirklich manuell gereviewt werden. Denn sie ist sowas wie die Wahrheit gegen die wir ilic prüfen werden. Ich habe es mir einfach gemacht (resp. dem LLM einfach gemacht): Ili2c hat enorm viele Tests und wir haben diese Tests als Wahrheit definiert gegen die wir vergleichen. In einem ersten Schritt aber nur, ob ein von ili2c als korrekt eingestuftes Modell auch von ilic ohne Fehler kompiliert wird und umgekehrt. Das reicht natürlich noch nicht, denn z.B. unterstützt ilic INTERLIS 2.2 nicht und scheitert also schon dort und nicht erst bei einem Syntaxfehler im Modell. Aber fürs Erste dürfte das reichen.
+
+
+
+einige fehler cluster
+
+
+
+
+
+
+
+das müsste wirklich wirklich wirklich manuell geprüft werden.
+
+
+
+
+
+
+
+
+Finanziert
+
+
+tokens springen lassen
+
+
+Ich weiss nicht mehr recht, was zuerst da war: das Huhn oder das Ei. In diesem Kontext heisst das: der Wunsch ein Werkzeug zu haben mit dem ich relativ einfach Daten von einem Modell in ein anderes Modell umwandeln kann oder das konkrete Bedürfnis Daten vom DM01 in das neue DMAV (und umgekehrt) zu transformieren. Letzteres hatte ich schon ein paar mal versucht aber ich bin nie wirklich glücklich geworden. Einerseits weil es ohne PostgreSQL/PostGIS nicht smooth ging (h2gis unterstützt keine Kreisbogen, GeoPackage mangelt es an GIS-Funktionalität) und andererseits weil schon nur das Herstellen irgendeiner möglichen Konfiguration des Mappings einen Heidenaufwand bedeuten würde.
+
+Es gibt den Ansatz Daten im minimalen Geodatenmodell in das ÖREB-Rahmenmodell (Transferstruktur) mittels XSLT zu transformieren. Der Vorteil hier ist, dass man - solange die Geometrien nicht angefasst werden - die physische Datenstruktur nicht verändert: Die Daten werden in eine interne Datenstruktur (XDM) gelesen, transformiert und serialisiert. Damit tauchen keine Fragen auf, ob ein Zwischensystem Kreisbogen oder ähnliches unterstützt, es bleibt im Prinzip immer XML. Die Idee ist gut, mir gefiel aber - auch als sehr grosser und treuer Freund von https://blog.interlis.guru/tags/xslt/[XSLT] - die Umsetzung nicht wirklich. Irgendwie fand ich, dass das noch besser geht. 
+
+Wenn unsere liebgewonnen INTERLIS-Werkzeuge Transferdateien lesen oder schreiben, machen sie das mit einer `IoxReader`- oder `IoxWriter`-Klasse. Jedes INTERLIS-Objekt landet beim Lesen in einem `IomObject`. Dieses kann von einem `IoxWriter` wieder geschrieben werden (klein wenig vereinfacht ausgedrückt). Der Clou an der ganzen Sache ist folgender: Man kann für verschiedene Formate einen `IoxReader` und/oder `IoxWriter` implementieren. Macht man das, bekommt man z.B. einen Validator für dieses Format praktisch (auf Basis ilivalidator) geschenkt. Wir machen das so in https://gretl.app[GRETL] für Shapefiles, GeoPackage und JSON. Für unseren ilitransformer heisst das, dass wir für die Herstellung von XTF-Dateien als Input auch z.B. Shapefiles anzapfen können.
+
+Die Grundidee war wie immer sehr einfach: Bisschen YAML-Konfiguration mit Input- und Output-Datei, bisschen Mapping zwischen Klassen und sicher noch ein paar Funktionen (z.B. Substring und ähnliches). Ja, so war das angedacht aber natürlich war es schon ein wenig mehr, um wirklich ernsthaft damit arbeiten zu können. Anstelle von YAML habe ich mich unterwegs für eine DSL (Domain Specific Language) entschieden. 
+
+Starten wir mit einem trivialen Beispiel. Gegeben ist folgendes Datenmodell:
+
+[source,interlis,linenums]
+----
+INTERLIS 2.4;
+
+MODEL HelloDemo (en)
+  AT "https://transformer.interlis.guru" VERSION "2026-06-22" =
+  TOPIC Persons =
+    BASKET OID AS INTERLIS.UUIDOID;
+    OID AS INTERLIS.UUIDOID;
+
+    CLASS Source =
+      Name: MANDATORY TEXT*60;
+      Anzahl: 0 .. 9999;
+      Aktiv: BOOLEAN;
+    END Source;
+
+    CLASS Target =
+      Label: MANDATORY TEXT*60;
+      LabelGross: TEXT*60;
+      Anzahl: 0 .. 9999;
+      Aktiv: BOOLEAN;
+    END Target;
+
+  END Persons;
+END HelloDemo.
+----
+
+Ich denke, man erkennt es bereits an den Klassennamen, was wir vorhaben. Wir haben eine Transferdatei mit Objekten der Klasse `Source`. Diese wollen wir umwandeln in Objekte der Klasse `Target`, wobei aus `Name` das Attribut `Label` wird und zusätzlich gibt es noch das Attribut `LabelGross`, das den Namen in Grossbuchstaben beinhalten soll.
+
+Die Input-Datei:
+
+[source,xml,linenums]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<ili:transfer
+	xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
+	xmlns:HelloDemo="http://www.interlis.ch/xtf/2.4/HelloDemo">
+	<ili:headersection>
+		<ili:models>
+			<ili:model>HelloDemo</ili:model>
+		</ili:models>
+		<ili:sender>demo</ili:sender>
+	</ili:headersection>
+	<ili:datasection>
+		<HelloDemo:Persons ili:bid="00000000-0000-0000-0000-0000000000b1">
+			<HelloDemo:Source ili:tid="00000000-0000-0000-0000-000000000001">
+				<HelloDemo:Name>  Alice Mueller  </HelloDemo:Name>
+				<HelloDemo:Anzahl>42</HelloDemo:Anzahl>
+				<HelloDemo:Aktiv>true</HelloDemo:Aktiv>
+			</HelloDemo:Source>
+			<HelloDemo:Source ili:tid="00000000-0000-0000-0000-000000000002">
+				<HelloDemo:Name>Bob Meier</HelloDemo:Name>
+				<HelloDemo:Anzahl>7</HelloDemo:Anzahl>
+				<HelloDemo:Aktiv>false</HelloDemo:Aktiv>
+			</HelloDemo:Source>
+		</HelloDemo:Persons>
+	</ili:datasection>
+</ili:transfer>
+----
+
+Meine Transformations-Konfiguration sieht wie folgt aus:
+
+[source,ilimap,linenums]
+----
+mapping v2 "demo-01-hello-copy" {
+  job {
+    description "1:1-Kopie mit skalaren Attributen und einfachen String-Expressions";
+    modeldir "models/";
+  }
+
+  input src {
+    path "data/input.xtf";
+    model "HelloDemo";
+  }
+
+  output tgt {
+    path "output.xtf";
+    model "HelloDemo";
+  }
+
+  oid {
+    strategy uuid;
+  }
+
+  rule copy {
+    target tgt class "HelloDemo.Persons.Target";
+    source s from src class "HelloDemo.Persons.Source";
+
+    assign {
+      Label = trim(s.Name);
+      LabelGross = upper(trim(s.Name));
+      Anzahl = s.Anzahl;
+      Aktiv = s.Aktiv;
+    }
+  }
+}
+----
+
+Bis und mit Zeile 15 bedarf es wohl keiner Erklärung. Spannend wird es aber auf Zeile 17. Der `oid`-Block bedeutet, dass für jedes Target-Objekt eine neue zufällige UUID erzeugt und verwendet wird. Es gibt neben `uuid` noch andere https://docs.interlis.guru/ilitransformer/main/#_oid_strategien[Strategien]. Weiter geht es mit den Zeilen 21ff: Es wird eine Regel definiert. Die Regel schreibt ein Objekt der Klasse &laquo;HelloDemo.Persons.Target&raquo; in das Zielmodell, das über den Alias `tgt` angesprochen wird. Bei `source` funktioniert es ähnlich: Dort wird festgelegt, aus welcher Quellklasse die Objekte gelesen werden. Da ein Mapping mehrere Eingaben haben kann, braucht die `source`-Deklaration eine zusätzliche Ebene: Sie benennt nicht nur die Klasse, sondern auch den konkreten Input, hier `src` (Ich bin mir noch nicht sicher, ob mir die DSL hier wirklich gefällt oder ob ich sie noch ändern werde.) Im `assign`-Block werden den Target-Objekt-Attributen die Werte zugewiesen. Es stehen https://docs.interlis.guru/ilitransformer/main/#_ausdruckssprache_referenz[verschiedene Funktionen] zur Verfügung, um die Input-Werte zu verändern.
+
+Vor der Transformation der Daten können wir die .ilimap-Datei validieren:
+
+[source,bash,linenums]
+----
+./bin/ilitransformer validate-mapping \
+  --mapping=./demo/01-hello-copy/profile.ilimap
+----
+
+Achtung: Es ist bis jetzt eine reine Syntax-Prüfung. Es wird nicht überprüft, ob z.B. die verwendeten INTERLIS-Klassen existieren.
+
+Die Transformation macht man mit diesem Aufruf:
+
+[source,bash,linenums]
+----
+./bin/ilitransformer transform \
+  --mapping=./demo/01-hello-copy/profile.ilimap \
+  --modeldir=./demo/01-hello-copy/models
+----
+
+Die `--modeldir`-Option wird benötigt, weil das INTERLIS-Datenmodell nicht in einem Standard-Repository ist, sondern nur lokal vorliegt. Funktioniert die Transformation, erscheint eine kleine Statistik in der Konsole:
+
+[source,bash,linenums]
+----
+Transform summary: 2 source records read, 0 filtered, 2 targets created, 2 written (0 errors, 0 warnings) [OID: UUID, Basket: PRESERVE]
+Metrics: 2 read, 0 filtered, 2 targets created, 2 written, 0 joins, 0 bags, 2 rule matches in 11 ms
+Output committed successfully.
+----
+
+Die Output-Datei sieht tiptop aus:
+
+[source,xml,linenums]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<ili:transfer
+	xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
+	xmlns:geom="http://www.interlis.ch/geometry/1.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:HelloDemo="http://www.interlis.ch/xtf/2.4/HelloDemo">
+	<ili:headersection>
+		<ili:models>
+			<ili:model>HelloDemo</ili:model>
+		</ili:models>
+		<ili:sender>ilitransformer-0.1.0-SNAPSHOT-63bb61806353b6b7d5101c5f4b6c76e8889d3885</ili:sender>
+	</ili:headersection>
+	<ili:datasection>
+		<HelloDemo:Persons ili:bid="00000000-0000-0000-0000-0000000000b1">
+			<HelloDemo:Target ili:tid="227c5401-4e99-49b3-b410-c0167e4383d5">
+				<HelloDemo:Label>Alice Mueller</HelloDemo:Label>
+				<HelloDemo:LabelGross>ALICE MUELLER</HelloDemo:LabelGross>
+				<HelloDemo:Anzahl>42</HelloDemo:Anzahl>
+				<HelloDemo:Aktiv>true</HelloDemo:Aktiv>
+			</HelloDemo:Target>
+			<HelloDemo:Target ili:tid="dafc7063-e456-44da-8356-6fe32da41b3f">
+				<HelloDemo:Label>Bob Meier</HelloDemo:Label>
+				<HelloDemo:LabelGross>BOB MEIER</HelloDemo:LabelGross>
+				<HelloDemo:Anzahl>7</HelloDemo:Anzahl>
+				<HelloDemo:Aktiv>false</HelloDemo:Aktiv>
+			</HelloDemo:Target>
+		</HelloDemo:Persons>
+	</ili:datasection>
+</ili:transfer>
+----
+
+Man beachte auch das Wirken der Funktionen `trim()` und `upper()`.
+
+Die `ilimap`-Konfiguration kann schnell umfangreicher werden, wenn wir nicht bloss eine 1:1-Transformation machen. Das und weitere spannende Features zu einem späteren Zeitpunkt. Eine Snapshot-Version von ilitransformer könnt ihr https://jars.interlis.guru/#/snapshots/guru/interlis/ilitransformer/0.1.0-SNAPSHOT[hier] herunterladen. Die automatisierte Referenzdokumentation -- die definitiv noch bereinigt werden muss -- findet man https://docs.interlis.guru/ilitransformer/main/[hier]. Oder schaut euch die https://transformer.interlis.guru[Projektwebseite] an.
+
