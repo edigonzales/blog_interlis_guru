@@ -5,7 +5,7 @@ on:
 
 jobs:
   build-site:
-    runs-on: codeberg-small
+    runs-on: codeberg-medium
 
     steps:
       - name: Checkout repository
