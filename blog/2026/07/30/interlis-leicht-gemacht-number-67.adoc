@@ -1,0 +1,449 @@
+---
+= INTERLIS leicht gemacht #67 - DM01 ↔ DMAV: Champions League der Modelltransformationº
+Stefan Ziegler
+2026-07-30
+:thoth-type: post
+:thoth-status: published
+:thoth-tags: interlis, java, iox, iox-ili, etl, transformation, amtliche vermessung, dmav, dm01
+:idprefix:
+---
+
+Im https://blog.interlis.guru/2026/07/09/interlis-leicht-gemacht-number-64/[Beitrag #64] habe ich gezeigt, wie ilitransformer Objekte aus einem INTERLIS-Modell in ein anderes überführt. Das Beispiel war absichtlich überschaubar: Quellobjekt lesen, Attribute zuweisen, Zielobjekt schreiben. Ein paar Funktionen wie `trim()` oder `upper()` genügten, um das Prinzip zu erklären.
+
+Diesmal geht es um eine ganz andere Liga: die Transformation des alten Datenmodells der amtlichen Vermessung DM01 ins neue DMAV – und wieder zurück.
+
+Das ist nicht einfach die grössere Ausgabe derselben Übung. DM01 und DMAV unterscheiden sich nicht nur bei Klassen- und Attributnamen. Es sind unterschiedliche Sprachversionen, unterschiedliche Transferformate. Andere Beziehungen, andere Identifikatoren usw.
+
+Inhaltlich ändert sich beim Übergang vom DM01 ins DMAV sehr wenig bis nichts. Man könnte also auch annehmen, dass entsprechend die Transformation schnell erledigt ist. Denkste. Alleine die schiere Grösse des Modells / der Modelle ist überwältigend. Es gibt viele Tabellen / Klassen mit jeweils viele Attributen und anfassen muss man jedes mindestens einmal. Es gibt also viel zu tun. Egal mit was man transformiert, initial aufwändig ist es immer.
+
+
+## Zwei Modellwelten
+
+Etwas vereinfacht sieht die Ausgangslage so aus:
+
+[cols="1,1", options="header"]
+|===
+|DM01
+|DMAV
+
+|INTERLIS 1, normalerweise ITF
+|INTERLIS 2.4, XTF
+
+|ein grosses Modell mit vielen Topics
+|stärker modularisierte Teilmodelle
+
+|viele eigenständige Tabellen und Referenzen
+|häufiger Strukturen, `BAG OF` und explizite Assoziationen
+
+|vorhandene ITF-Objektidentifikatoren
+|stabile, modellübergreifend verwendbare OIDs erforderlich
+
+|===
+
+Schon der erste Punkt hat Folgen. Ein XTF-Writer kann nicht einfach durch einen ITF-Writer ersetzt werden. INTERLIS-1-AREA-Geometrien benötigen im ITF zusätzliche Geometrie-Hilfstabellen und eine konsistente Topologie. Auch die Reihenfolge von Objekten und Referenzen ist nicht beliebig.
+
+Noch wichtiger ist die Struktur. Was im DM01 als eigene Tabelle vorkommt, kann im DMAV eine eingebettete Struktur sein. In der Gegenrichtung muss aus einer Struktur wieder ein Objekt mit Identität und Referenz entstehen. Aus &laquo;ein Objekt wird ein Objekt&raquo; wird schnell &laquo;mehrere Quellobjekte werden zu einem Zielobjekt&raquo; – oder umgekehrt.
+
+## Was ilitransformer dafür lernen musste
+
+Ein Eindruck von der Grössenordnung: Die Konfigurationsdateienn für die beiden Transformationen DM01→DMAV und DMAV→DM01 sind in einem https://github.com/edigonzales/ilitransformer/tree/main/profiles[separaten Verzeichnis] im Repository eingecheckt (alles noch bissle unaufgeräumt). Da drin liegen derzeit 23 `.ilimap`-Dateien. Sie enthalten gut 4’100 Zeilen Mapping. Darin stecken 112 Regeln, 19 Joins, 76 Bag-Abbildungen, 78 Referenzabbildungen und neun explizite Verlustregeln.
+
+Die Anzahl Zeilen ist allerdings nicht das eigentlich Schwierige (ausser man tippt sie von Hand). Entscheidend sind die Fähigkeiten, die dahinterstehen:
+
+```
+ITF/XTF
+   │
+   ▼
+lesen und indexieren
+   │
+   ▼
+Mapping laden, kompilieren und gegen die Modelle prüfen
+   │
+   ▼
+filtern · aufteilen · zusammenführen · joinen · berechnen
+   │
+   ▼
+Bags erzeugen/expandieren · Referenzen auflösen · OIDs/Baskets bilden
+   │
+   ▼
+ITF/XTF schreiben · validieren · Transformation und Verluste rapportieren
+```
+
+Die Quelldaten werden zuerst gelesen und indexiert. Das ist nötig, weil eine Regel fast jederzeit Informationen aus einer anderen Klasse benötigen kann. Danach wird das Mapping nicht einfach zeilenweise interpretiert. Es wird kompiliert und gegen die geladenen INTERLIS-Modelle geprüft: Existiert die Zielklasse? Ist das Attribut vorhanden? Passt der Typ? Ist eine Referenz obligatorisch? Ein Tippfehler soll vor der eigentlichen Transformation auffallen, nicht erst in einer halbfertigen Ausgabedatei.
+
+Anschliessend kommen Filter und Joins ins Spiel. Dieselbe Quellklasse kann in mehreren Regeln verwendet und anhand beliebiger Bedingungen unterschiedlich verarbeitet werden. Bei den Grundstücken teilen zwei Regeln die Objekte anhand der Gueltigkeit ihrer Nachführung in gültige und projektierte Fälle auf. Diese Zweiteilung ist eine Entscheidung des Profils, keine Einschränkung von ilitransformer. Mehrere DM01-Tabellen können zudem in eine DMAV-Klasse einfliessen; umgekehrt kann eine DMAV-Klasse auf mehrere DM01-Tabellen verteilt werden.
+
+Referenzen benötigen eine weitere Besonderheit: Das Zielobjekt, auf das verwiesen werden soll, ist beim Ausführen einer Regel möglicherweise noch gar nicht erzeugt. ilitransformer merkt sich deshalb solche Referenzen und löst sie in einer späteren Phase auf. Dabei müssen fehlende, mehrdeutige und typfalsche Ziele unterschieden werden.
+
+Schliesslich braucht es deterministische OIDs und eine Basket-Strategie. Derselbe Input mit demselben Profil soll bei einem erneuten Lauf dieselben Identifikatoren erzeugen. Im DM01/DMAV-Profil werden dazu fachliche Schlüssel mit einem Namespace zu UUIDs verarbeitet; die Ziel-Baskets werden nach Topic gebildet.
+
+## Die Expression Language: mehr als `upper()` und `trim()`
+
+Für einfache Mappings reichen Wertzuweisungen. Für DM01↔DMAV brauchte es eine eigentliche Expression Language. Zum Zeitpunkt dieses Beitrags sind 48 Funktionen registriert. In den Profilen werden sie nicht als Programmierakrobatik eingesetzt, sondern um konkrete Modellunterschiede auszudrücken.
+
+Einige Gruppen tauchen besonders häufig auf:
+
+- Werte und Fallbacks: `coalesce`, `defined`, `notDefined`, `if`
+- Einheiten und Datentypen: `div`, `mul`, `toDate`, `toXmlDateTime`
+- Aufzählungen: `enumMap`
+- Suchen und Beziehungen: `lookup`, `lookupOptional`, `lookupIn`, `existsIn`
+- Identität und Vergleiche: `oid`, `refEquals`, `coordEquals`
+- Geometrie: `pointOnSurface`
+
+`coalesce(a, b)` bedeutet beispielsweise: Nimm `a`, falls es definiert ist, sonst `b`. `lookupOptional(...)` sucht ein zusammengehöriges Objekt in einer anderen Tabelle, ohne bei einem fehlenden Treffer sofort abzubrechen. `existsIn(...)` beantwortet die Frage, ob bereits ein fachlich gleiches Objekt in einer anderen Quellklasse existiert. Und `enumMap(...)` übersetzt nicht bloss Text, sondern einen Wert aus dem Wertebereich des einen Modells in den Wertebereich des anderen.
+
+Und ganze ohne Geometrie-Funktionen geht es leider auch nicht, siehe `pointOnSurface`. Ein weiteres Indez, dass man - zieht man es durch - nicht eine kleine Transformationsbibliothek erstellt, sondern wirklich viel bauen lassen muss.
+
+Die Sprache ist also kein Selbstzweck. Jede dieser Funktionen schliesst eine kleine, konkrete Lücke zwischen den Modellen.
+
+## Beispiel 1: LFP3 – ein Punkt, der fast alles braucht
+
+Ein Lagefixpunkt der Kategorie 3 wirkt zunächst dankbar: Nummer, Geometrie und Genauigkeit gibt es auf beiden Seiten. Trotzdem zeigt bereits diese Klasse fast die ganze Bandbreite.
+
+Der zentrale Ausschnitt der Vorwärtsrichtung sieht so aus:
+
+[source,ilimap,linenums]
+----
+assign {
+  NBIdent = p.NBIdent;
+  Nummer = p.Nummer;
+  LFPArt = #LFP3;
+  Geometrie = p.Geometrie;
+  Hoehengeometrie = p.HoeheGeom;
+  Lagegenauigkeit = div(p.LageGen, 100.0);
+  IstLagezuverlaessig = enumMap(p.LageZuv, Zuverlaessigkeit_DM01_DMAV);
+  Hoehengenauigkeit = div(p.HoeheGen, 100.0);
+  IstHoehenzuverlaessig = enumMap(p.HoeheZuv, Zuverlaessigkeit_DM01_DMAV);
+  Punktzeichen = enumMap(p.Punktzeichen, Versicherungsart_DM01_DMAV);
+  SymbolOri = lookupOptional('DM01AVCH24LV95D.FixpunkteKategorie3.LFP3Symbol',
+    'LFP3Symbol_von', oid(p), 'Ori');
+  Grenzpunktfunktion = #keine;
+  AktiverUnterhalt = true;
+}
+----
+
+`LageGen` und `HoeheGen` werden durch 100 geteilt, weil die Genauigkeit in den Modellen mit unterschiedlichen Einheiten beziehungsweise Skalierungen geführt wird. Aus dem DM01-Wert `ja` oder `nein` wird über `enumMap` ein boolescher DMAV-Wert. 
+
+Ein Enum-Mapping sieht z.B. so aus:
+
+[source,ilimap,linenums]
+----
+enum Zuverlaessigkeit_DM01_DMAV {
+  "ja" => true;
+  "nein" => false;
+}
+----
+
+Die Symbolorientierung liegt im DM01 nicht am Punkt selbst, sondern in der separaten Tabelle `LFP3Symbol`; `lookupOptional` holt sie von dort.
+
+Dann folgen Werte, die DMAV verlangt, die DM01 aber nicht in gleicher Form liefert: `LFPArt = #LFP3`, `Grenzpunktfunktion = #keine` und `AktiverUnterhalt = true`. Das sind keine aus der Quelle gelesenen Tatsachen, sondern im Profil festgelegte Ergänzungen.
+
+Auch die Beschriftung ist strukturell anders:
+
+[source,ilimap,linenums]
+----
+bag Textposition {
+  from pos in dm01 class
+    "DM01AVCH24LV95D.FixpunkteKategorie3.LFP3Pos"
+    where refEquals(pos.LFP3Pos_von, p);
+  assign {
+    Position = pos.Pos;
+    Orientierung = coalesce(pos.Ori, 100.0);
+    HReferenzpunkt = coalesce(pos.HAli, 'Left');
+    VReferenzpunkt = coalesce(pos.VAli, 'Bottom');
+  }
+}
+----
+
+Aus Objekten der DM01-Tabelle `LFP3Pos` werden eingebettete `Textposition`-Strukturen. Fehlende Darstellungswerte erhalten technische Defaults. Die Nachführung wird separat transformiert; das Datum entsteht beispielsweise mit `toXmlDateTime(coalesce(nf.GueltigerEintrag, nf.Datum1))`. Die Referenz `Entstehung` wird erst auf das Zielobjekt gesetzt, nachdem dieses erzeugt und eindeutig gefunden wurde.
+
+Und die OID? Die Regel definiert `identity p.NBIdent, p.Nummer`. Zusammen mit der Profilstrategie `deterministicUuid` und einem festen Namespace ergibt das eine wiederholbare UUID. Ein zweiter Lauf erfindet nicht eine neue Identität.
+
+In der Rückrichtung wird `Lagegenauigkeit` wieder mit 100 multipliziert und aus der eingebetteten `Textposition` wird mit `mode expand` erneut ein DM01-Objekt. Aber nicht alles passt zurück. Dafür enthält das Profil explizite Verlustregeln:
+
+[source,ilimap,linenums]
+----
+loss {
+  sourcePath p.Schutzart;
+  reasonCode "DMAV_ONLY";
+  description "DM01 LFP3 hat kein Attribut für Schutzart.";
+  when defined(p.Schutzart);
+}
+
+loss {
+  sourcePath p.AktiverUnterhalt;
+  reasonCode "DMAV_ONLY";
+  description "DM01 LFP3 hat kein Attribut für AktiverUnterhalt.";
+}
+----
+
+Dasselbe gilt unter anderem für `Grenzpunktfunktion` und `IstHoheitsgrenzsteinAlt`. Diese Werte werden nicht still ignoriert. Der Lauf erzeugt einen separaten Lossiness-Report mit Regel, Quellobjekt, Quellpfad und Begründung.
+
+
+## Beispiel 2: Grundstücke – Joins, Status und Mehrdeutigkeit
+
+Bei den Grundstücken wird aus Mapping endgültig Datenintegration. Ein Grenzpunkt allein sagt noch nicht, ob er zu einem gültigen oder projektierten Stand gehört. Dafür muss seine Nachführung gelesen werden:
+
+[source,ilimap,linenums]
+----
+rule grenzpunkt-gueltig {
+  target dmav class "DMAV_Grundstuecke_V1_1.Grundstuecke.Grenzpunkt";
+  source gp from dm01 class "DM01AVCH24LV95D.Liegenschaften.Grenzpunkt";
+  source nf from dm01 class "DM01AVCH24LV95D.Liegenschaften.LSNachfuehrung";
+  where if(notDefined(nf.Gueltigkeit), true, nf.Gueltigkeit != #projektiert);
+  join inner gp to nf on eq(gp.Entstehung, nf);
+  identity gp.Identifikator;
+
+  assign {
+    Nummer = gp.Identifikator;
+    Geometrie = gp.Geometrie;
+    Lagegenauigkeit = div(gp.LageGen, 100.0);
+    IstLagezuverlaessig = enumMap(gp.LageZuv, Zuverlaessigkeit_DM01_DMAV);
+    Punktzeichen = enumMap(gp.Punktzeichen, Versicherungsart_DM01_DMAV);
+    IstExaktDefiniert = enumMap(gp.ExaktDefiniert, JaNein_DM01_DMAV);
+    IstHoheitsgrenzpunkt = false;
+    IstHoheitsgrenzsteinAlt = enumMap(gp.HoheitsgrenzsteinAlt, ja_nein_DM01_DMAV);
+    SymbolOri = lookupOptional('DM01AVCH24LV95D.Liegenschaften.GrenzpunktSymbol', 'GrenzpunktSymbol_von', oid(gp), 'Ori');
+  }
+
+  ref Entstehung {
+    association "Entstehung_Grenzpunkt";
+    role "Entstehung";
+    required;
+    target rule gs-nachfuehrung-gueltig sourceRef gp.Entstehung;
+  }
+}
+----
+
+Der `ref`-Block übersetzt eine Objektbeziehung, nicht bloss einen Attributwert. Die DM01-Referenz `gp.Entstehung` zeigt auf eine `LSNachfuehrung`; im DMAV soll sie auf die von `gs-nachfuehrung-gueltig` erzeugte `GSNachfuehrung` zeigen. Weil das Zielobjekt möglicherweise erst später entsteht, muss ilitransformer die Referenz zwischenspeichern und anschliessend über die Objektidentität auflösen. `required` stellt sicher, dass kein Grenzpunkt ohne diese fachlich notwendige Nachführung ausgegeben wird.
+
+Noch interessanter sind Hoheitsgrenzpunkte. Ihre Nachführung stammt aus dem Topic `Gemeindegrenzen`, für die DMAV-Grundstücksnachführung kann aber auch eine passende `LSNachfuehrung` relevant sein:
+
+[source,ilimap,linenums]
+----
+rule hoheitsgrenzpunkt-ls-gueltig {
+  target dmav class "DMAV_Grundstuecke_V1_1.Grundstuecke.Grenzpunkt";
+  source hgp from dm01 class "DM01AVCH24LV95D.Gemeindegrenzen.Hoheitsgrenzpunkt";
+  source gem from dm01 class "DM01AVCH24LV95D.Gemeindegrenzen.GEMNachfuehrung";
+  source ls from dm01 class "DM01AVCH24LV95D.Liegenschaften.LSNachfuehrung";
+  where ls.NBIdent == gem.NBIdent and if(notDefined(ls.Gueltigkeit), true, ls.Gueltigkeit != #projektiert);
+  join inner hgp to gem on eq(hgp.Entstehung, gem);
+  join left gem to ls on eq(gem.Identifikator, ls.Identifikator);
+  identity hgp.Identifikator;
+
+  assign {
+    Nummer = hgp.Identifikator;
+    Geometrie = hgp.Geometrie;
+    Lagegenauigkeit = div(hgp.LageGen, 100.0);
+    IstLagezuverlaessig = enumMap(hgp.LageZuv, Zuverlaessigkeit_DM01_DMAV);
+    Punktzeichen = enumMap(hgp.Punktzeichen, Versicherungsart_DM01_DMAV);
+    IstExaktDefiniert = if(coordEquals(hgp.Geometrie, hgp.Geometrie, 0.0), enumMap(hgp.ExaktDefiniert, JaNein_DM01_DMAV), false);
+    IstHoheitsgrenzpunkt = true;
+    IstHoheitsgrenzsteinAlt = enumMap(hgp.Hoheitsgrenzstein, ja_nein_DM01_DMAV);
+    SymbolOri = lookupOptional('DM01AVCH24LV95D.Gemeindegrenzen.HoheitsgrenzpunktSymbol', 'HoheitsgrenzpunktSymbol_von', oid(hgp), 'Ori');
+  }
+
+  ref Entstehung {
+    association "Entstehung_Grenzpunkt";
+    role "Entstehung";
+    required;
+    target rule gs-nachfuehrung-gueltig sourceRef ls;
+  }
+}
+----
+
+Die gezeigte Regel verbindet drei Klassen: `Hoheitsgrenzpunkt`, `GEMNachfuehrung` und `LSNachfuehrung`. Die `existsIn(...)`-Prüfung steht nicht in dieser Joinregel, sondern in separaten GEM-Fallbackregeln. Sie verhindern, dass dieselbe fachliche Nachführung einmal aus `GEMNachfuehrung` und ein zweites Mal aus `LSNachfuehrung` als DMAV-Nachführung erzeugt wird.
+
+Der Rückweg ist ebenso wenig eine blosse Umkehrung. Ob ein DMAV-Grundstück in die gültige oder projektierte DM01-Tabelle gehört, wird über seine referenzierte `GSNachfuehrung` und deren `Mutationsart` ermittelt. Dafür liest `lookupIn(...)` ein Attribut des referenzierten Objekts. Die Information steht also nicht direkt am umzuwandelnden Grundstück.
+
+Und dann gibt es den Fall, den man nicht sauber auflösen kann. Das DM01-Modell enthält bei bestimmten Hoheitsgrenzobjekten keine eindeutige Beziehung zur fachlich richtigen `GEMNachfuehrung`. Das Profil verwendet dafür `sourceRef #first`. Der Name klingt so, als würde der erste Treffer gewählt. Tatsächlich sucht ilitransformer die von `hhg-nachfuehrung-gueltig` erzeugten Zielobjekte. Gibt es genau einen Treffer, ist die Beziehung eindeutig. Gibt es mehrere, meldet der Transformer eine Mehrdeutigkeit und setzt keine Referenz. Es gibt also keinen &laquo;ersten richtigen&raquo; Kandidaten – es fehlt die fachliche Bedingung, die den richtigen Kandidaten auswählen würde.
+
+[source,ilimap,linenums]
+----
+rule gemeinde-to-dmav {
+  target dmav class "DMAV_HoheitsgrenzenAV_V1_0.HoheitsgrenzenAV.Gemeinde";
+  source gm from dm01 class "DM01AVCH24LV95D.Gemeindegrenzen.Gemeinde";
+  identity gm.BFSNr;
+
+  assign {
+    Name = truncate(gm.Name, 60);
+    BFSNummer = gm.BFSNr;
+    Fiktiv = false;
+  }
+
+  ref Entstehung {
+    association "Entstehung_Gemeinde";
+    role "Entstehung";
+    required;
+    target rule hhg-nachfuehrung-gueltig sourceRef #first;
+  }
+}
+----
+
+Hier sieht man das Problem: Die DMAV-`Gemeinde` verlangt eine obligatorische `Entstehung`-Referenz. Im DM01-Objekt `Gemeinde` gibt es aber keine konkrete Referenz auf eine bestimmte `GEMNachfuehrung`. Deshalb steht dort `sourceRef #first`. Das ist kein &laquo;nimm den fachlich ersten&raquo; Befehl. Der Resolver sucht die von `hhg-nachfuehrung-gueltig` erzeugten Objekte. Bei genau einem Treffer funktioniert die Referenz; bei mehreren meldet ilitransformer eine Mehrdeutigkeit.
+
+
+Darum ist das Topic `hoheitsgrenzen` momentan bei mir ausgeschlossen:
+
+```
+`transform: ambiguous #first references ...; multiple target candidates are found.`
+```
+
+Das ist keine Schwäche, die man mit einer weiteren Funktion beseitigt. Die Information fehlt in der Quelle. Ohne zusätzliche Fachregel oder externe Zuordnung kann der Transformer nicht wissen, welcher Kandidat richtig ist.
+
+## Beispiel 3: Bodenbedeckung – aus Tabellen werden verschachtelte Bags
+
+Die Bodenbedeckung zeigt besonders schön den Strukturwechsel. Im DM01 existieren für Gebäudenummer, Objektname und ihre Positionen eigene Tabellen. Im DMAV werden daraus verschachtelte Strukturen: Eine Bodenbedeckung enthält eine `Objektnummer`, und diese enthält wiederum `Textposition`-Elemente.
+
+Das Mapping kann deshalb Bags verschachteln. In der Gegenrichtung materialisiert `mode expand` die Strukturen wieder als DM01-Objekte:
+
+[source,ilimap,linenums]
+----
+bag Objektnummer {
+  from gn in dmav class
+    "DMAV_Bodenbedeckung_V1_1.Bodenbedeckung.Objektnummer";
+  structure "DM01AVCH24LV95D.Bodenbedeckung.Gebaeudenummer";
+  mode expand;
+  parentRef role "Gebaeudenummer_von" parent b;
+  assign {
+    Nummer = gn.Nummer;
+    GWR_EGID = b.EGID;
+  }
+}
+----
+
+&laquo;Expandieren&raquo; heisst hier nicht bloss kopieren. Es muss ein neues Objekt erzeugt, dem richtigen DM01-Topic zugeordnet und mit einer Referenz auf sein Elternobjekt versehen werden. Bei verschachtelten Textpositionen geschieht dasselbe noch einmal eine Ebene tiefer.
+
+Die Bodenbedeckung enthält auch ein Beispiel für bewusst erzeugte Daten. DMAV verlangt für Wasserbecken und stehende Gewässer eine Symbolposition. Im DM01 kann diese fehlen. Das Profil erzeugt dann einen Punkt innerhalb der Fläche:
+
+[source,ilimap,linenums]
+----
+bag SyntheticSymbolposition {
+  target Symbolposition;
+  where (bb.Art == "befestigt.Wasserbecken"
+      or bb.Art == "Gewaesser.stehendes")
+    and not(existsIn("dm01",
+      "DM01AVCH24LV95D.Bodenbedeckung.BoFlaecheSymbol",
+      "BoFlaecheSymbol_von", oid(bb)));
+  assign {
+    Position = pointOnSurface(bb.Geometrie);
+    Orientierung = 100.0;
+  }
+}
+----
+
+Das ist tatsächlich erfundene Information – aber nicht versteckte. Direkt daneben steht eine `loss`-Regel mit dem Code `SYNTHETIC_BB_SYMBOLPOSITION`. Im Lossiness-Report lässt sich später nachvollziehen, bei welchem Quellobjekt die Position nicht übernommen, sondern geometrisch abgeleitet wurde.
+
+
+
+*********
+
+
+Das stimmt doch nicht ganz. MAn kann src etc. auch im ilimap eingegen.
+
+## Der YAML-Überbau: der Dirigent
+
+Die Topic-Profile allein reichen für einen Gesamtlauf nicht aus. Sie wissen, wie Bodenbedeckung, LFP3 oder Grundstücke transformiert werden. Sie wissen aber nicht, welche Quelldatei heute verwendet werden soll, welche Profile gemeinsam laufen, welches übergeordnete Zielmodell gilt oder welche bekannten Ausschlüsse für genau diesen Datensatz bestehen.
+
+Diese Aufgabe übernimmt ein YAML-Manifest. Ein Auszug aus SO‑2549:
+
+[source,yaml,linenums]
+----
+datasetSlug: so-2549
+direction: dm01-to-dmav
+failPolicy: strict
+
+source:
+  pathHint: ./source/2549.ch.so.agi.av.dm01_ch.itf
+  sha256: a24986c97092b1fbd1bbba1aa76c82c2e1976a2e719bd045eb27087f582128fd
+  model: DM01AVCH24LV95D
+  format: itf
+
+output:
+  outputId: dmav
+  model: DMAVTYM_Alles_V1_1
+  format: xtf
+  fileName: dmav-so-2549.xtf
+
+mapping:
+  oidStrategy: deterministicUuid
+  oidNamespace: dm01-to-dmav-so-2549-all
+  basketStrategy: byTopic
+----
+
+Weiter unten listet `topics.include` die einzubindenden Module auf und `topics.exclude` die bewusst ausgelassenen Themen samt Begründung.
+
+Das Manifest verweist dabei über genau ein Feld `mapping` auf das jeweilige Topic-Mapping. Bereits migrierte Topics können direkt eine `.ilimap`-Datei verwenden; andere zeigen noch auf die YAML-Variante. Der aktuelle Stand ist also `.ilimap`-first, aber noch kein reines `.ilimap`-System.
+
+Beim Zusammenbauen der Module muss der Bundle-Assembler mehr tun als Dateien aneinanderhängen. Regel-IDs werden mit Topic-Namensräumen versehen, interne Verweise angepasst und gleichnamige, aber unterschiedlich definierte Enum-Mappings konfliktfrei umbenannt. Der SHA‑256-Fingerprint schützt davor, versehentlich einen anderen Datensatz unter demselben Rezept zu transformieren. Am Ende werden Transformationsbericht, Lossiness-Report, Validator-Log und eine normalisierte Zusammenfassung erzeugt.
+
+Wenn die `.ilimap`-Dateien die Stimmen der einzelnen Instrumente sind, ist das Manifest der Dirigent: Es entscheidet, wer mitspielt, in welcher Aufführung und unter welchen überprüfbaren Bedingungen.
+
+
+
+
+
+Gerade die dritte Kategorie verdient Aufmerksamkeit. Im FPDS2-Profil stehen beispielsweise `Kanton = "BE"`, `Name = "Amtliche Vermessung"`, `Massstabszahl = 25000.0` und feste Datumswerte `2024-01-01`. Im Rohrleitungsprofil wird ein fehlendes Medium mit `Gas`, ein fehlender Qualitätsstandard mit `PN` und der Objektstatus mit `real` ergänzt. Für bestimmte Liegenschaftsgeometrien setzt das Grundstücksprofil `Qualitaetsstandard = #AV93`. Auch das Toleranzstufenprofil verwendet `2024-01-01`, wenn kein gültiger Eintrag vorhanden ist.
+
+Solche Werte können für einen konkreten Pilotdatensatz oder eine vereinbarte Migration richtig sein. Allgemeingültige Wahrheiten über beliebige DM01-Daten sind sie nicht. Wer ein Profil produktiv verwendet, muss diese Annahmen fachlich prüfen und gegebenenfalls parametrisieren oder ersetzen.
+
+Es gibt auch die gegenteilige Entscheidung: lieber verlieren als erfinden. DMAV verlangt für eine Lokalisation der Art Strasse oder Platz mindestens ein echtes Strassenstück. Fehlt es im DM01, erzeugt das Gebäudeadressen-Profil kein synthetisches Strassenstück. Die Lokalisation wird verworfen und mit `DROPPED_LOKALISATION_WITHOUT_STRASSENSTUECK` gemeldet.
+
+> **Annahme, Verlust oder ungelöst?**
+>
+> Eine **Annahme** ergänzt einen definierten Wert, obwohl er nicht eindeutig aus der Quelle folgt. Ein **Verlust** bedeutet, dass vorhandene Quellinformation im Ziel keinen gleichwertigen Platz findet oder ein Objekt bewusst nicht übernommen wird. **Ungelöst** ist ein Fall, wenn weder eine eindeutige Ableitung noch eine vertretbare Profilentscheidung vorliegt. Diese drei Fälle sollten in Konfiguration und Bericht unterscheidbar bleiben.
+
+## Was heute funktioniert – und was noch nicht
+
+Bei einer solchen Transformation ist „die Datei wurde geschrieben“ kein ausreichendes Erfolgskriterium. Deshalb habe ich für diesen Beitrag die beiden aktuellen Full Runs erneut ausgeführt.
+
+Der Lauf SO‑2549 von DM01 nach DMAV ist erfolgreich:
+
+- 1’860 Quellobjekte gelesen
+- 985 durch die Profilregeln gefiltert
+- 937 Zielobjekte erzeugt und geschrieben
+- 1’846 Join-Lookups
+- keine Transformationsfehler und keine Transformationswarnungen
+- Ausgabe durch `ilivalidator` als gültig beurteilt; der Validator meldete eine Warnung
+
+Das ist der stärkste derzeitige Nachweis für diese konkrete Konstellation: nicht nur implementiert und mit kleinen Fixtures getestet, sondern mit einem realen Transfer ausgeführt und validator-geprüft.
+
+Der aktuelle Gesamtlauf in die Gegenrichtung zeigt, weshalb diese Abstufung wichtig ist. DMAV→DM01 liest 20’472 Quellobjekte, filtert 20’019 Regelbesuche und erzeugt 23’578 Zielobjekte. Die Transformation selbst rapportiert null Fehler und vier Lookup-Warnungen. Danach scheitert aber `ilivalidator` an einer Liegenschaft:
+
+```text
+failed to build polygons of
+DM01AVCH24LV95D.Liegenschaften.Liegenschaft.Geometrie
+no area-ref to polygon of lines 18, 21, 19
+```
+
+Die AREA-Topologie im erzeugten INTERLIS-1-Transfer ist für diesen Fall also noch nicht gültig. Wegen `failPolicy: strict` wird das Ergebnis nicht als erfolgreicher Output übernommen. Zusätzlich erwartet die eingecheckte Soll-Zusammenfassung 23’580 Zielobjekte; der aktuelle Lauf erzeugt zwei weniger. Auch diese Abweichung ist offen und darf nicht durch eine aktualisierte Sollzahl kaschiert werden, bevor ihre Ursache verstanden ist.
+
+Weitere bekannte Grenzen sind:
+
+- Für `Dienstbarkeitsgrenzen` und `UntereinheitGrundbuch` fehlen derzeit Rückprofile nach DM01.
+- Einige vorhandene Topic-Profile können im SO‑2549-Bundle nicht verwendet werden, weil ihre Zielklassen nicht Bestandteil des gewählten Umbrella-Modells `DMAVTYM_Alles_V1_1` sind.
+- Für einzelne Quelltopics existiert noch kein Profil.
+- Bestimmte DM01-Beziehungen sind strukturell mehrdeutig, wie das Beispiel `#first` bei den Hoheitsgrenzen zeigt.
+- Unterschiedliche Kardinalitäten können beim Rückweg Informationen reduzieren; solche Stellen müssen explizit begrenzt und rapportiert werden.
+
+Die ehrliche Zusammenfassung lautet deshalb:
+
+> Es gibt funktionierende Teil- und Full Runs, aber noch keine pauschale Garantie für einen verlustfreien, validator-gültigen Roundtrip über alle Themen.
+
+Das schmälert den Nutzen nicht. Im Gegenteil: Ein Werkzeug, das seine Evidenz und seine Grenzen sichtbar macht, ist für eine Migration wertvoller als eines, das eine Ausgabedatei produziert und alle offenen Fragen darin versteckt.
+
+## Validierung ist Teil der Transformation
+
+DM01↔DMAV hat `ilitransformer` weit über eine Liste von Attributzuweisungen hinausgetrieben. Nötig wurden eine modellgeprüfte Mapping-Sprache, eine umfangreiche Expression Language, Quellenindizes, Joins, Filter und Aufteilungen, verschachtelte Bags, das Expandieren von Strukturen, verzögerte Referenzauflösung, deterministische OIDs, Basket-Routing, die Besonderheiten des INTERLIS-1-Writers sowie reproduzierbare Bundles mit Reports und Validierung.
+
+Der wichtigste Teil ist für mich aber nicht eine einzelne Funktion. Es ist der Umgang mit Unsicherheit:
+
+- fachlich nachvollziehbare Regeln statt impliziter Magie,
+- deterministische Resultate statt zufälliger Auswahl,
+- explizite Annahmen statt versteckter Defaults,
+- sichtbare Verluste statt still verworfener Werte,
+- reproduzierbare Full Runs statt einmaliger Erfolgsmeldungen,
+- und `ilivalidator` als Teil des Ergebnisses, nicht als optionale Nachkontrolle.
+
+Champions League ist eben nicht die Anzahl Mappingzeilen. Champions League ist der kontrollierte Umgang mit den Stellen, an denen zwei Modelle nicht dasselbe wissen.
+
