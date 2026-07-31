@@ -279,3 +279,4 @@ Links:
 - ilimap-Dateien: https://github.com/edigonzales/ilitransformer/tree/main/profiles
 - YAML-Manifest (Umbrella): https://github.com/edigonzales/ilitransformer/tree/main/products/dm01-dmav/full-runs
 - Dokumentation: https://docs.interlis.guru/ilitransformer/main/
+- https://jars.interlis.guru/#/snapshots/guru/interlis/ilitransformer/0.1.0-SNAPSHOT
