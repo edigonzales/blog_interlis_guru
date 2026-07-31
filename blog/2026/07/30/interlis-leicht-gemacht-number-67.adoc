@@ -250,7 +250,7 @@ Der Lauf SO‑2549 (Kammersrohr) von DM01 nach DMAV ist erfolgreich:
 - 937 Zielobjekte erzeugt und geschrieben
 - 1’846 Join-Lookups
 - keine Transformationsfehler und keine Transformationswarnungen
-- Ausgabe durch `ilivalidator` als gültig beurteilt; der Validator meldete eine Warnung
+- Ausgabe durch ilivalidator als gültig beurteilt; der Validator meldete eine Warnung
 
 Das ist ein erfolgreicher Lauf mit echten Daten. Die Ausgabe wurde von ilivalidator als gültig beurteilt; der Validator meldete dabei eine Warnung.
 
