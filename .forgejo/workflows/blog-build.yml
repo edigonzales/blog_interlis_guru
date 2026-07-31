@@ -3,6 +3,11 @@ name: Build Blog Site
 on:
   workflow_dispatch:
 
+  # Optional: bei jedem Push auf main ausführen
+  # push:
+  #   branches:
+  #     - main
+
 jobs:
   build-site:
     runs-on: codeberg-medium
@@ -29,8 +34,15 @@ jobs:
           echo "Fetching snapshot metadata: ${METADATA_URL}"
           curl -fsSL "${METADATA_URL}" -o maven-metadata.xml
 
-          TIMESTAMP="$(grep -oPm1 '(?<=<timestamp>)[^<]+' maven-metadata.xml || true)"
-          BUILD_NUMBER="$(grep -oPm1 '(?<=<buildNumber>)[^<]+' maven-metadata.xml || true)"
+          TIMESTAMP="$(
+            grep -oPm1 '(?<=<timestamp>)[^<]+' \
+              maven-metadata.xml || true
+          )"
+
+          BUILD_NUMBER="$(
+            grep -oPm1 '(?<=<buildNumber>)[^<]+' \
+              maven-metadata.xml || true
+          )"
 
           if [ -z "${TIMESTAMP}" ] || [ -z "${BUILD_NUMBER}" ]; then
             echo "Failed to parse <timestamp> or <buildNumber> from maven-metadata.xml"
@@ -44,44 +56,38 @@ jobs:
           echo "Resolved snapshot version: ${VERSION}"
           echo "Resolved JAR URL: ${JAR_URL}"
 
-          echo "jar_name=${JAR_NAME}" >> "$GITHUB_OUTPUT"
-          echo "jar_url=${JAR_URL}" >> "$GITHUB_OUTPUT"
+          echo "jar_name=${JAR_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "jar_url=${JAR_URL}" >> "${GITHUB_OUTPUT}"
 
       - name: Download snapshot JAR
         shell: bash
         run: |
           set -euo pipefail
-          curl -fL "${{ steps.snapshot.outputs.jar_url }}" -o "${{ steps.snapshot.outputs.jar_name }}"
+
+          curl -fL \
+            "${{ steps.snapshot.outputs.jar_url }}" \
+            -o "${{ steps.snapshot.outputs.jar_name }}"
+
           ls -lh "${{ steps.snapshot.outputs.jar_name }}"
 
       - name: Build HTML blog site
         shell: bash
         run: |
           set -euo pipefail
-          java -jar "${{ steps.snapshot.outputs.jar_name }}" build --clean --input ./ --output ./output
+
+          java -jar "${{ steps.snapshot.outputs.jar_name }}" \
+            build \
+            --clean \
+            --input ./ \
+            --output ./output
+
           test -d ./output
+          test -f ./output/index.html
 
-      - name: Add custom domain
-        shell: bash
-        run: |
-          set -euo pipefail
-          echo "blog.interlis.guru" > ./output/.domains
-          cat ./output/.domains
-
-      - name: Deploy to pages branch
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          cd ./output
-
-          git init
-          git config user.name "Forgejo Actions"
-          git config user.email "actions@codeberg.org"
-          git checkout -b pages
-
-          git add .
-          git commit -m "Deploy blog site"
-
-          git remote add origin "https://codeberg.org/${{ forge.repository }}.git"
-          git push --force "https://${{ forge.actor }}:${{ secrets.DEPLOY_TOKEN }}@codeberg.org/${{ forge.repository }}.git" pages:pages
+      - name: Deploy to Codeberg Pages
+        uses: https://codeberg.org/git-pages/action@v2
+        with:
+          site: https://blog.interlis.guru/
+          server: codeberg.page
+          token: ${{ forge.token }}
+          source: output/
