@@ -1,0 +1,6 @@
+{
+  "asciidoclint.hiddenRules": [
+    "AD000",
+    "AD002"
+  ]
+}
