@@ -8,12 +8,19 @@ Stefan Ziegler
 :idprefix:
 --- 
 
+Die Arbeiten am INTERLIS-Compiler der Herzen gingen weiter:
+
+
+
+
+
+
 - Testsuite (anderer, doch bissle schlauerer Ansatz)
 - Was high level geändert am C++ code 
 - wasm
 - node 
 - python
-
+- geoständards bitte melde dich.
 
 
 
