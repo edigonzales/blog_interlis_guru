@@ -10,6 +10,12 @@ Stefan Ziegler
 
 Die Arbeiten am INTERLIS-Compiler der Herzen gingen weiter:
 
+### Reduktion globaler Zustand
+
+Im Original teilten sich verschiedene Compilerläufe überraschend viel globalen Zustand. Ein globaler Mutex sorgte letztlich dafür, dass im selben Prozess immer nur eine Kompilierung gleichzeitig stattfinden konnte. Im Fork gehört der Compilerzustand nun weitgehend zu einer Session beziehungsweise zu genau einem Compilerlauf. Mehrere unabhängige Modelle können deshalb gleichzeitig kompiliert werden, ohne Modellregistries, Quelldateien oder Fehlermeldungen miteinander zu vermischen. Für ein klassisches Kommandozeilenprogramm ist das nicht wirklich schlimm. Blöd wird es, wenn man den Compiler als Bibliothek einsetzen will und verschiedene Benutzer zur gleichen Zeit compilieren wollen. Dann können Fehlermeldungen etc. vermischt werden.
+
+
+
 
 
 
