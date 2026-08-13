@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@ilic/compiler-wasm": "^0.10.0-SNAPSHOT.20260812060543.31568734071"
+  }
+}
