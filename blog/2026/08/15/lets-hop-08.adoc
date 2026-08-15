@@ -8,115 +8,27 @@ Stefan Ziegler
 :idprefix:
 ---
 
-Als langjähriges Mitglied der GIS-Stahlhelmfraktion (aka Kreisbögen-Lover) kann ich hier gross verkünden, dass Apache Hop nun auch Kreisbögen versteht. Die Enttäuschung gleich zu Beginn:
+Als langjähriges Mitglied der GIS-Stahlhelmfraktion (aka Kreisbögen-Lover) kann ich hier gross verkünden, dass Apache Hop nun auch Kreisbögen versteht. Die Enttäuschung gleich zu Beginn: Geometrie-Operation (also alles wo JTS die Finger im Spiel hat) werden mit segmentierten Kreisbögen durchgeführt. Vielleicht ändert sich das, wenn GEOS besseren Kreisbogen-Support hat. Habe das nicht wirklich verfolgt. 
 
-Apache Hop hat vielleicht ein https://www.geowebforum.ch/t/webinar-moeglichkeiten-der-enterprise-und-geo-datenintegration-mit-apache-hop-10-02-2026-11-12-uhr/1320/3[halbes Momentum]. Obwohl wir lieber https://gretl.app[ohne GUI] unterwegs sind, fand ich bereits link:../../../2014/02/09/fun-with-geokettle-episode-1.adoc[(Geo-)Kettle] link:../../../2014/11/29/fun-with-geokettle-episode-2.adoc[eine gute Sache]. Es war schon immer eine gute Basis, um nicht mehr von FME abhängig zu sein. Hätte man vor 10 Jahren angefangen, wäre man nun 10 Jahre weiter. Lieber vergibt man aber als öffentliche Hand einen 44 Millionen Auftrag. Freihändig... weil alternativlos... Ich hoffe, dass das aber ein Generationenproblem ist und/oder ein geopolitisches, das sich dann so oder so von fast alleine löst.
+Die Integration der Kreisbögen war simpel. Wie? Es gilt das Motto: https://www.youtube.com/watch?v=ZiqWi6SpqOg&list=RDZiqWi6SpqOg&start_radio=1[&laquo;Talent borrows, genius steals.&raquo;]. Ili2db unterstützt seit langer Zeit Kreisbögen indem es https://github.com/claeis/iox-ili/tree/master/jtsext/src/main/java/ch/interlis/iom_j/itf/impl/jtsext/geom[JTS-Klassen erweitert]. Nichts wie an an den Speck und den Code (leicht angepasst) im https://github.com/edigonzales/hop-geometry-type-plugin/tree/main/hop-geometry-type/src/main/java/com/atolcd/hop/gis/geometry/curve[Geometry Type Plugin integrieren]. Schauen wir uns das mal an. Ich verwende dazu einen Datensatz der amtlichen Vermessung und wandle ihn mit ili2gpkg in eine GeoPackage-Datei um. Die Geometrien werden bewusst _nicht_ segmentiert. Anschliessend werden laden wir die Bodenbedeckung mit mit dem GDAL-Plugin und schauen uns textuell ein paar Zeilen an:
 
-Ausser bei GeoKettle war es immer das Problem wie man &laquo;Geo&raquo; nach Kettle resp. Apache Hop bringt. Bei GeoKettle war das Problem, dass es ein Fork war und nicht mittels einem Plugin-Ansatz funktionierte. Klar gibt es Workarounds wie alles in PostgreSQL/PostGIS oder DuckDB machen. Aber dann kann man sich fragen, warum man überhaupt noch Apache Hop verwenden will. 
+image::preview-text.png[alt="Text preview curves", align="center"]
 
-Es gibt vielleicht drei grössere Themenfelder damit man &laquo;Geo&raquo; in Apache Hop machen kann:
+Und anschauen können wir die Geometrien auch im Geometry Inspector Plugin:
 
-1. Es gibt keinen nativen Geometrie-Datentyp.
-2. Es gibt keine Import- und Exportfunktionen von GIS-Datenformaten.
-3. Es gibt keine Geoprocessing-Funktionen.
+image::preview-inspector.png[alt="Inspector preview curves", align="center"]
 
-https://www.atolcd.com/[Atol CD] hat ein GIS-Plugin für Apache Hop geschrieben, dass im Prinzip die drei Dinge löst: https://github.com/atolcd/hop-gis-plugins. Ich dachte mir dann, warum muss man eigentlich die ganzen Import- und Exportfunktionen nochmals programmieren, wenn es GDAL/OGR gibt? Und es gibt ein ogr2ogr-Plugin von https://www.ost.ch/de/[OST]: https://gitlab.ost.ch/apache-hop-plugin-sa/apache-hop-plugin-ogr2ogr. Wenn ich es aber richtig verstehe, ist das bloss ein Wrapper um das `ogr2ogr` CLI. Und da muss ich passen. Was bringt mir eine Java-Anwendung und damit verbunden die Einfachheit der Installation, wenn ich anschliessend noch eher non-trivial GDAL/OGR installieren muss? Und wie soll das gemeinsam verpackt und bereitgestellt werden? Für mich ein No-Go.
+Das Schöne dabei ist, dass mit dem Geometry Type Upgrade sogar Kreisbögen aus einer PostgreSQL/PostGIS-Datenbank funktionieren sollten. Das habe ich aber noch nicht ausprobiert.
 
-Ja, Apache Hop ist Java und GDAL/OGR ist in C++/C geschrieben. Ist das ein Problem? Jein. Es gibt schon seit geraumer Zeit Java-Bindings für GDAL/OGR. Das ist aber ein Mega-Geknorze und so richtig unterhalten sind sie meines Erachtens auch nicht mehr. Ich habe das paar Mal probiert und es war immer kein gutes Erlebnis. Das so ein Verheiraten aber auch gut funktionieren kann, zeigt z.B. der SQlite-JDBC-Treiber. Der verwendet ebenfalls native libraries.
+## Weitere Arbeiten
 
-Was nun? Java kennt seit Version 22 die https://openjdk.org/jeps/454[Foreign Function & Memory API]. Die Java Foreign Function & Memory API ist eine moderne Schnittstelle, mit der Java-Programme direkt auf nativen Code ausserhalb der Java Virtual Machine zugreifen können. Sie ermöglicht es, Funktionen aus in C oder C++ geschriebenen Bibliotheken aufzurufen, ohne auf ältere, komplexere Technologien wie JNI zurückgreifen zu müssen. Ein minimales Beispiel (für macOS):
+Das Geometry Type Plugin wurde massiv verbessert. In einem vorangehenden Beitrage habe ich erklärt, dass das ein neue Datentyp als Plugin ein wenig ein Geknorze ist. Soweit ich es verstanden habe, ist der Grund folgender: Diesen neuen Datentyp wird in verschiedenen meiner Geo-Plugins verwendet. Dort muss man dann prüfen, ob ein Record (eine Variable) ein bestimmter Geometrietyp ist (`instanceof`). Und hier steckt der Wurm drin. Jedes Plugin lädt den Geometrytyp in einem separaten Classloader und daraus folgt, dass dann z.B. die Klasse `my.package.Polygon` ungleich `my.package.Polygon` ist. Was natürlich ziemlich doof ist. Bisher wurde das mit Reflection in den Plugins gelöst. Neu gibt es eine Classloader-Gruppe und die Plugins verwenden alle diese Gruppe. Problem gelöst.
 
-_mylib.c_:
-[source,c,linenums]
-----
-int add(int a, int b) {
-    return a + b;
-}
-----
+Und - Freude herrscht - der https://github.com/edigonzales/hop-distributions/releases[Windows-Build] sollte endlich funktionieren. Ich war sicher, dass ich einen Smoke-Test in der Github Action hatte, nur leider nie wirklich kontrolliert, ob sie wirklich lief.
 
-C-Bibliothek kompilieren:
+## Fazit
 
-[source,bash,linenums]
-----
-clang -shared -o libmylib.dylib mylib.c
-----
-
-_Main.java_:
-[source,java,linenums]
-----
-import java.lang.foreign.*;
-import java.lang.invoke.MethodHandle;
-import static java.lang.foreign.ValueLayout.*;
-
-public class Main {
-    public static void main(String[] args) throws Throwable {
-        Linker linker = Linker.nativeLinker();
-
-        // Bibliothek laden
-        SymbolLookup lib = SymbolLookup.libraryLookup("libmylib.dylib", Arena.global());
-
-        // Funktionssignatur: int add(int, int)
-        MethodHandle add = linker.downcallHandle(
-                lib.find("add").orElseThrow(),
-                FunctionDescriptor.of(JAVA_INT, JAVA_INT, JAVA_INT)
-        );
-
-        int result = (int) add.invokeExact(3, 4);
-        System.out.println("Result: " + result);
-    }
-}
-----
-
-Java kompilieren:
-
-[source,bash,linenums]
-----
-javac Main.java
-----
-
-Java ausführen:
-
-[source,bash,linenums]
-----
-java -Djava.library.path=. Main
-----
-
-Das Resultat ist:
-
-[source,bash,linenums]
-----
-Result: 7
-----
-
-Für GDAL/OGR ist das natürlich weitaus umfangreicher. Aber heute geht das - zumindest als PoC - eigentlich ganz mühelos: https://github.com/edigonzales/gdal-java-bindings/. Als erstes habe ich Bindings für ein paar CLI Tools gemacht (`gdal_translate`, `ogro2ogr`). Später musste ich natürlich die API aufbohren, da ich genau nicht nur z.B. einen Formatumbau machen will, sondern direkt auf einzelne Records zugreifen will, damit Apache Hop auch streamen kann.
-
-Neben dem eigentlichen Herstellen der Bindings gibt es weitere Herausforderungen, die man irgendwie lösen muss. Spannend ist die Frage des Packaging. Die GDAL/OGR Binaries sind relativ gross (circa 1 GB) und natürlich OS-abhängig. D.h. wenn wir die Java-Bindings (inkl. GDAL/OGR) für die wahrscheinlich drei verbreitesten Betriebssysteme anbieten wollen, kommt das was zusammen. Momentan habe ich das so gelöst, dass es ein https://jars.sogeo.services/snapshots/ch/so/agi/gdal-ffm-core[Core-Paket] gibt und https://jars.sogeo.services/snapshots/ch/so/agi/gdal-ffm-natives/0.1.0-gdal3.11.1-SNAPSHOT[je ein Paket pro OS] mit den Binaries. Die schiere Grösse kommt weniger vom Programm selber, sondern von den Ressourcen, die GDAL/OGR mitliefert (insb. Transformationsdateien). Ich habe noch eine https://jars.sogeo.services/#/snapshots/ch/so/agi/gdal-ffm-natives-swiss/0.1.0-gdal3.11.1-SNAPSHOT[&laquo;swiss&raquo;-Variante] gemacht, die viel kleiner ist und für uns im Regelfall reichen sollte. Wenn ich die Bindings so paketiere, sind nachfolgende Arbeiten aber auch immer OS-abhängig. Für's Erste lass ich es aber so. Ganz so schlimm finde ich es nicht, da ich immer noch in der Lage bin einfach self-contained Distributionen anbieten zu können.
-
-Als nächstes muss man das eigentliche Apache Hop Plugin programmieren. Auch das geht heute halt schneller als früher: https://github.com/edigonzales/hop-gdal-plugin. Den nativen Geometrietyp habe ich aus dem AtolCD-Plugin extrahiert und als eigenes Plugin publiziert: https://github.com/edigonzales/hop-geometry-type-plugin/. Das kann aber nur eine temporäre Lösung sein. Ich erachte die Integration eines solchen Geometrietyps als einen ersten wichtigen Schritt. Wenn das nicht passiert, muss wieder jeder was basteln und es führt zu Inkompatibilitäten.
-
-Wenn ich Apache Hop mit dem Plugin starte, habe ich neu einen `ogr-reader` und `ogr-exporter`:
-
-image::hop01.png[alt="Apache Hop", align="center"]
-
-Der `ogr-reader` Transformer sollte mehr oder weniger intuitiv sein:
-
-image::hop02.png[alt="Apache Hop", align="center"]
-
-Man könnte selbstverständlich noch andere ogr2ogr-Optionen bereits beim Import exponieren.
-
-Die Pipelinevorschau zeigt die Records innerhalb der Tabelle der ausgewählten Geopackage-Datei:
-
-image::hop03.png[alt="Apache Hop", align="center"]
-
-Mit dem `ogr-exporter`-Transformer können wir die Geodaten in anderen (allen von ogr unterstützten) Formaten speichern:
-
-image::hop04.png[alt="Apache Hop", align="center"]
-
-So ganz alleine ergibt das hop-gdal-Plugin noch wenig Sinn. Spannend wird es später in Verbindung mit Geoprocessing-Operationen. Und was natürlich cool ist, man muss nicht mehr das Rad neu erfinden, um viele Geodatenformate in Apache Hop zu unterstützen.
-
-Weil das Plugin aufgrund der Paketierung der Java-GDAL-Bindungs noch OS-abhängig ist, habe ich hier für macOS, Linux und Windows aktuelle Apache Hop Distributionen gemacht inkl. GDAL-Plugin: https://github.com/edigonzales/hop-distributions/releases
-
-Weil wir die Java FFM-API verwenden, brauchen wird mindestens Java 22. In den Build-Pipelines verwende ich Java 23. Das wäre also die Mindestversion, um Apache Hop zu starten. Bei mir mache ich das so:
+Ich denke, dass es immer noch sehr sinnvoll wäre, den Geometry Type in den Kern zu bringen. Was die Welt jetzt sicher nicht mehr braucht, sind fünf weitere Geoprocessing oder whatever Geo-Plugins. Sondern mehr Hop-Geo-Institutionalisierung. Jemand sollte sich dem halt annehmen. Mir, d.h. für uns im Kanton Solothurn, dürfte wohl &laquo;meine&raquo; https://github.com/edigonzales/hop-distributions/releases[Hop-Distribution] locker reichen, um der einen Person, die noch zwei trümmlige FME-Prozesse paar Mal pro Jahr laufen lässt, abzulösen und sage dann mal &laquo;Good Night, and Good Luck&raquo;
 
 [source,bash,linenums]
 ----
