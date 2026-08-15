@@ -8,13 +8,13 @@ Stefan Ziegler
 :idprefix:
 ---
 
-Als langjähriges Mitglied der GIS-Stahlhelmfraktion (aka Kreisbögen-Lover) kann ich hier gross verkünden, dass Apache Hop nun auch Kreisbögen versteht. Die Enttäuschung gleich zu Beginn: Geometrie-Operation (also alles wo JTS die Finger im Spiel hat) werden mit segmentierten Kreisbögen durchgeführt. Vielleicht ändert sich das, wenn GEOS besseren Kreisbogen-Support hat. Habe das nicht wirklich verfolgt. 
+Als langjähriges Mitglied der GIS-Stahlhelmfraktion (aka Kreisbögen-Lover) kann ich hier gross verkünden, dass Apache Hop nun auch Kreisbögen versteht. Die Enttäuschung gleich zu Beginn: Geometrie-Operationen (also alles, wo JTS die Finger im Spiel hat) werden mit segmentierten Kreisbögen durchgeführt. Vielleicht ändert sich das, wenn GEOS besseren Kreisbogen-Support hat. Habe das nicht wirklich verfolgt. 
 
-Die Integration der Kreisbögen war simpel. Wie? Es gilt das Motto: https://www.youtube.com/watch?v=ZiqWi6SpqOg&list=RDZiqWi6SpqOg&start_radio=1[&laquo;Talent borrows, genius steals.&raquo;]. Ili2db unterstützt seit langer Zeit Kreisbögen indem es https://github.com/claeis/iox-ili/tree/master/jtsext/src/main/java/ch/interlis/iom_j/itf/impl/jtsext/geom[JTS-Klassen erweitert]. Nichts wie an an den Speck und den Code (leicht angepasst) im https://github.com/edigonzales/hop-geometry-type-plugin/tree/main/hop-geometry-type/src/main/java/com/atolcd/hop/gis/geometry/curve[Geometry Type Plugin integrieren]. Schauen wir uns das mal an. Ich verwende dazu einen Datensatz der amtlichen Vermessung und wandle ihn mit ili2gpkg in eine GeoPackage-Datei um. Die Geometrien werden bewusst _nicht_ segmentiert. Anschliessend werden laden wir die Bodenbedeckung mit mit dem GDAL-Plugin und schauen uns textuell ein paar Zeilen an:
+Die Integration der Kreisbögen war simpel. Wie? Es gilt das Motto: https://www.youtube.com/watch?v=ZiqWi6SpqOg&list=RDZiqWi6SpqOg&start_radio=1[&laquo;Talent borrows, genius steals.&raquo;]. Ili2db unterstützt seit langer Zeit Kreisbögen, indem es https://github.com/claeis/iox-ili/tree/master/jtsext/src/main/java/ch/interlis/iom_j/itf/impl/jtsext/geom[JTS-Klassen erweitert]. Nichts wie ran an den Speck und den Code (leicht angepasst) im https://github.com/edigonzales/hop-geometry-type-plugin/tree/main/hop-geometry-type/src/main/java/com/atolcd/hop/gis/geometry/curve[Geometry Type Plugin integrieren]. Schauen wir uns das Resultat mal an. Ich verwende dazu einen Datensatz der amtlichen Vermessung und wandle ihn mit ili2gpkg in eine GeoPackage-Datei um. Die Geometrien werden bewusst _nicht_ segmentiert. Anschliessend laden wir die Bodenbedeckung mit dem https://github.com/edigonzales/hop-gdal-plugin[GDAL-Plugin] und schauen uns ein paar Zeilen an:
 
 image::preview-text.png[alt="Text preview curves", align="center"]
 
-Und anschauen können wir die Geometrien auch im Geometry Inspector Plugin:
+Und anschauen können wir die wunderschönen Geometrien auch im https://github.com/edigonzales/hop-geometry-inspector-plugin[Geometry Inspector Plugin]:
 
 image::preview-inspector.png[alt="Inspector preview curves", align="center"]
 
@@ -22,13 +22,13 @@ Das Schöne dabei ist, dass mit dem Geometry Type Upgrade sogar Kreisbögen aus 
 
 ## Weitere Arbeiten
 
-Das Geometry Type Plugin wurde massiv verbessert. In einem vorangehenden Beitrage habe ich erklärt, dass das ein neue Datentyp als Plugin ein wenig ein Geknorze ist. Soweit ich es verstanden habe, ist der Grund folgender: Diesen neuen Datentyp wird in verschiedenen meiner Geo-Plugins verwendet. Dort muss man dann prüfen, ob ein Record (eine Variable) ein bestimmter Geometrietyp ist (`instanceof`). Und hier steckt der Wurm drin. Jedes Plugin lädt den Geometrytyp in einem separaten Classloader und daraus folgt, dass dann z.B. die Klasse `my.package.Polygon` ungleich `my.package.Polygon` ist. Was natürlich ziemlich doof ist. Bisher wurde das mit Reflection in den Plugins gelöst. Neu gibt es eine Classloader-Gruppe und die Plugins verwenden alle diese Gruppe. Problem gelöst.
+Das Geometry Type Plugin wurde massiv verbessert. In einem vorangehenden Beitrag habe ich erklärt, dass ein neuer Datentyp als Plugin ein wenig ein Geknorze ist. Soweit ich es verstanden habe, ist der Grund folgender: Dieser neue Datentyp wird in verschiedenen meiner Geo-Plugins verwendet. Dort muss man prüfen, ob ein Record (eine Variable) ein bestimmter Geometrietyp ist (`instanceof`). Und hier steckt der Wurm drin. Jedes Plugin lädt den Geometrytypen in einem separaten Classloader und daraus folgt, dass z.B. die Klasse `my.package.Polygon` ungleich `my.package.Polygon` ist. Was natürlich ziemlich doof ist. Bisher wurde das mit Reflection in den Plugins gelöst. Neu gibt es eine Classloader-Gruppe und die Plugins verwenden alle diese Gruppe. Problem gelöst.
 
-Und - Freude herrscht - der https://github.com/edigonzales/hop-distributions/releases[Windows-Build] sollte endlich funktionieren. Ich war sicher, dass ich einen Smoke-Test in der Github Action hatte, nur leider nie wirklich kontrolliert, ob sie wirklich lief.
+Und - Freude herrscht - der https://github.com/edigonzales/hop-distributions/releases[Windows-Build] sollte endlich funktionieren. Ich war sicher, dass ich einen Smoke-Test in der Github Action hatte, nur leider nie wirklich kontrolliert, ob der Test lief...
 
 ## Fazit
 
-Ich denke, dass es immer noch sehr sinnvoll wäre, den Geometry Type in den Kern zu bringen. Was die Welt jetzt sicher nicht mehr braucht, sind fünf weitere Geoprocessing oder whatever Geo-Plugins. Sondern mehr Hop-Geo-Institutionalisierung. Jemand sollte sich dem halt annehmen. Mir, d.h. für uns im Kanton Solothurn, dürfte wohl &laquo;meine&raquo; https://github.com/edigonzales/hop-distributions/releases[Hop-Distribution] locker reichen, um der einen Person, die noch zwei trümmlige FME-Prozesse paar Mal pro Jahr laufen lässt, abzulösen und sage dann mal &laquo;Good Night, and Good Luck&raquo;
+Ich denke, dass es immer noch sehr sinnvoll wäre, den Geometry Type in den Kern zu bringen. Was die Welt jetzt sicher nicht mehr braucht, sind fünf weitere Geoprocessing oder whatever Geo-Plugins. Sondern mehr Hop-Geo-Institutionalisierung. Jemand sollte sich dem halt konkret und mit genügender Ernsthaftigkeit annehmen. Mir, d.h. für uns im Kanton Solothurn, dürfte wohl &laquo;meine&raquo; https://github.com/edigonzales/hop-distributions/releases[Hop-Distribution] locker reichen, um die zwei trümmligen FME-Prozesse der einen Person, abzulösen und ich sage https://en.wikipedia.org/wiki/Good_Night,_and_Good_Luck[&laquo;Good Night, and Good Luck&raquo;].
 
 [source,bash,linenums]
 ----
