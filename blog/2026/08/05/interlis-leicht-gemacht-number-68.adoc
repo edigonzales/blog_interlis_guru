@@ -89,13 +89,13 @@ ilic NewModel.ili
 
 Was mit dem Node.js-Script nicht geht, ist das automatische Herunterladen von importierten Modellen. Das hat einen technischen Hintergrund: Bei der nativen C++-Version kann ilic benötigte INTERLIS-Modelle selbst über das Netzwerk laden und lokal cachen. Die WebAssembly-Version läuft dagegen in einer vom Betriebssystem abgeschirmten Umgebung. Netzwerk- und Dateizugriffe werden deshalb vom JavaScript-Host erledigt; dieser lädt die Modelle und übergibt sie anschliessend an den eigentlichen ilic-Compiler. Dazu haben wir ein eigenes `@ilic/tools`-Paket gemacht, welches diese Arbeiten übernimmt.
 
-Was man mit der WebAssembly-Version des ilic-Compilers machen kann? 🥁🥁🥁 … https://edigonzales.github.io/interlis-web-ide/[tadaaa!] 🎉  Eine INTERLIS IDE https://edigonzales.github.io/interlis-web-ide/[komplett im Browser], komplett lokal. Achtung: Die INTERLIS-Modellablagen müssen CORS korrekt konfigurieren, sonst können die Modelle nicht gelesen werden. Für die wichtigsten drei Ablagen habe ich bei uns einen Mirror erstellt, nicht jedoch für kantonale Ablagen.
+Was man mit der WebAssembly-Version des ilic-Compilers machen kann? 🥁🥁🥁 … https://ide.interlis.guru/[tadaaa!] 🎉  Eine INTERLIS IDE https://ide.interlis.guru/[komplett im Browser], komplett lokal. Achtung: Die INTERLIS-Modellablagen müssen CORS korrekt konfigurieren, sonst können die Modelle nicht gelesen werden. Für die wichtigsten drei Ablagen habe ich bei uns einen Mirror erstellt, nicht jedoch für kantonale Ablagen.
 
 image::interliswebide.png[alt="INTERLIS Web IDE", align="center"]
 
 Links: 
 
-- https://edigonzales.github.io/interlis-web-ide/
+- https://ide.interlis.guru/
 - https://github.com/edigonzales/ilic-fork
 
 image::ays1yd.jpg[alt="Meme", align="center"]
