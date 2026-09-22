@@ -8,7 +8,7 @@ Stefan Ziegler
 :idprefix:
 ---
 
-Während andere götzengleich einem älteren Herrn huldigen, ist das Hop-Pferd aktiv und schreitet munter voran. Und warum kommt mir bei dieser schon fast grüseligen Verehrung dieses Bild in den Sinn?
+Während andere götzengleich einem älteren Herrn huldigen, ist das Hop-Pferd aktiv und schreitet munter voran. Warum kommt mir bei dieser schon fast grüseligen Verehrung dieses Bild in den Sinn?
 
 image::golden_calf.jpg[alt="Golden Calf", align="center"]
 
