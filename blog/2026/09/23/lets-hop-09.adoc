@@ -18,6 +18,7 @@ Da hofft man doch fast, dass das nicht auf Arbeitszeit rapportiert wurde... Zur�
 
 
 - ohne gdal dafür weniger Formage aber die wichtigsten sind Dabei (für interlis siehe ili2db und das zukünfte interlis-plugin (a la ili2fme)) Filegeodatabase unterstützt auch felation und domain classen. Wobei beim SChreiben von diesen Exoten muss man sich unbedingt das Beispiel im Code-Repo anschauen.
+- Was beim vector-raster plugin noch fehlt, ist die Überprüfung, wo das input-Widget für die Wahl zwischen normalen Wert und Hop-Field sinnvoll wäre. Das muss ich mir notieren und noch erledigen.
 - Für die Funktionalitäten, die ich selber geprüft und durchgespielt habe, gibt es unter Examples umfangreiche Beispiele. Trotzdem wird es noch Bugs geben.
 - geometry inspector wurde eher zum Data inspector. er man kann jetzt mehrere Streams anzeigen. und er unterstützt eine erste Variante von Caching (für einige Transformatoren). Das muss ich mir aber noch genauer anschauen.
 
