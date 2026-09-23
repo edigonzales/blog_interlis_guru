@@ -8,11 +8,11 @@ Stefan Ziegler
 :idprefix:
 ---
 
-Während andere götzengleich einem älteren Herrn huldigen, ist das Hop-Pferd aktiv und schreitet munter voran. Warum kommt mir bei dieser schon fast grüseligen Verehrung dieses Bild in den Sinn?
+Es waren spannende Tage auf LinkedIn. Da kam ein älterer Herr aus den USA auf Besuch (der mich an Mitch McConnell erinnert) und schon tanzen die Leute götzenhaft um das goldene Kalb und machen Selfies:
 
 image::golden_calf.jpg[alt="Golden Calf", align="center"]
 
-Da hofft man doch fast, dass das nicht auf Arbeitszeit rapportiert wurde... Zurück zu Apache Hop. Ich bin am Refactoring einzelner Plugins und habe mir gedacht, dass sie eine entsprechende Internet-Präsenz verdient haben. Ab sofort finden sich viele Informationen zu den Plugins unter https://geohop.ch. Darunter auch lauffähige Beispiele.
+Das Apache Hop Pferdchen gönnt sich keine Auszeit und rennt weiter in Richtung Erfolg. Ich bin am Refactoring einzelner Plugins und habe mir gedacht, dass sie eine entsprechende Internet-Präsenz verdient haben. Ab sofort finden sich viele Informationen zu den Plugins unter https://geohop.ch. Darunter auch lauffähige Beispiele.
 
 
 
