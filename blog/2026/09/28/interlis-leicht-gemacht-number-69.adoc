@@ -12,9 +12,9 @@ Stefan Ziegler
 
 (Ja, ich kenne das Meme.)
 
-Im Umfeld des DMAV wird immer wieder über die «Einbindung von Geodiensten» diskutiert. Ich bin mir nicht sicher, ob man sich dabei ausreichend Gedanken gemacht hat, was das konkret bedeutet. Oder ich habe es nie wirklich verstanden, was die zuständigen Personen eigentlich wollen und meinen. Die Schwierigkeit ist doch, dass irgendein Dienst mit z.B. LFP2 von Kanton X inhaltlich und strukturell völlig anders aussehen kann als vom Kanton Y. Wie soll das zusammen überhaupt irgendwie funktionieren? 
+Im Umfeld des DMAV wird immer noch über die «Einbindung von Geodiensten» diskutiert. Ich bin mir nicht sicher, ob man sich dabei ausreichend Gedanken gemacht hat, was das konkret bedeutet. Oder ich habe es nie wirklich verstanden, was die zuständigen Personen eigentlich wollen und meinen. Die Schwierigkeit ist doch, dass irgendein Dienst mit z.B. LFP2 von Kanton X inhaltlich und strukturell völlig anders aussehen kann als vom Kanton Y. Wie soll das zusammen überhaupt irgendwie funktionieren? (Remember: geodienste.ch mit WFS-Integration?)
 
-Diese Frage hat man sich vor über zehn Jahre auch schon mal gestellt und sogar Antworten erarbeitet. Die Kantone haben zusammen mit dem Bund die sogenannten https://www.kgk-cgc.ch/download_file/77/226[&laquo;Handlungsanweisungen für die modellkonforme Bereitstellung von Geodaten mittels Download-Diensten gemäss GeoIG&raquo;] erarbeitet. Man darf ihnen eine gewisse Theorielastigkeit und Irrelevanz vorwerfen, aber sie haben damals viel zu einem gemeinsamen (KKGEO, KOGIS) beigetragen. 
+Diese Frage hat man sich vor über zehn Jahren auch schon einmal gestellt und sogar Antworten gefunden. Die Kantone haben zusammen mit dem Bund die sogenannten https://www.kgk-cgc.ch/download_file/77/226[&laquo;Handlungsanweisungen für die modellkonforme Bereitstellung von Geodaten mittels Download-Diensten gemäss GeoIG&raquo;] erarbeitet. Man darf ihnen eine gewisse Theorielastigkeit und Irrelevanz vorwerfen, aber sie haben damals viel zu einem gemeinsamen (KKGEO, KOGIS) Verständnis beigetragen. 
 
 Das Paper postuliert drei Bereitstellungen, die modellkonform sind:
 
@@ -24,7 +24,7 @@ Das Paper postuliert drei Bereitstellungen, die modellkonform sind:
 
 Man wusste meines Erachtens bereits damals, dass die dritte Variante bedeutungslos ist, weil zu kompliziert. Das INTERLIS/GML-Format hat sich auch nie durchgesetzt. Warum auch? Bleibt also noch INTERLIS/XTF via Atom + OpenSearch. Atom + OpenSearch war jetzt auch nicht der Brüller, das spielt aber keine Rolle, da es einfach mit STAC ersetzt werden kann. Also gibt es heute faktisch noch eine Variante.
 
-Nun hat INTERLIS/XTF seine Vorteile aber es ist sicher kein benutzerfreundliches &raquo;Gebrauchsformat&laquo;. Benutzer möchten die Datei einfach nach QGIS drag 'n' droppen und gut ist. Weil es eine OGR-Treiber gibt, geht das so halbwegs aber eher stiefmütterlich. Dann gibt es Model Baker, der die XTF-Datei in ein Datenbank importiert (GeoPackage oder PostgreSQL/PostGIS) und ein QGIS-Projekt mit Formularen erstellt. Das ist gut für die Erfassung von Daten aber weniger für einfach mal schnell Daten anschauen oder wenn man die Daten als für Grundlage für andere Daten verwenden will. Da will ich mich nicht mit den gefühlt 1000 Importparametern rumschlagen müssen. Zudem dreht sich die Welt weiter? Wo bleibt Cloud Native INTERLIS? Eine Datei liegt auf einem Webserver, und die Anwendung liest nur jene Teile, die sie gerade benötigt. Zum Beispiel die Objekte im aktuellen Kartenausschnitt. Oder ein einzelnes Objekt und anschliessend die damit verknüpften Objekte. Ohne zuerst alles herunterzuladen und in eine Datenbank zu importieren. Das passt durchaus zum Grundgedanken von MDX. Dort steht ausdrücklich, dass Kodierungsregeln grundsätzlich für beliebige Datenformate definiert werden können. Warum also nicht eine binäre Kodierung, die die INTERLIS-Inhalte erhält und gleichzeitig einen direkten, selektiven Zugriff ermöglicht?
+Nun hat INTERLIS/XTF seine Vorteile aber es ist sicher kein benutzerfreundliches &raquo;Gebrauchsformat&laquo;. Benutzer möchten die Datei einfach nach QGIS drag 'n' droppen und gut ist. Weil es eine OGR-Treiber gibt, geht das so halbwegs, bleibt aber ein Geknorze. Dann gibt es Model Baker, der die XTF-Datei in eine Datenbank importiert (GeoPackage oder PostgreSQL/PostGIS) und ein QGIS-Projekt mit Formularen erstellt. Das ist gut für die Erfassung von Daten aber weniger für einfach mal schnell Daten anschauen oder wenn man die Daten als  Grundlage für andere Daten verwenden will. Da will ich mich nicht mit den gefühlt 1000 Importparametern rumschlagen müssen. Zudem dreht sich die Welt weiter? Wo bleibt Cloud Native INTERLIS? Eine Datei liegt auf einem Webserver, und die Anwendung liest nur jene Teile, die sie gerade benötigt. Zum Beispiel die Objekte im aktuellen Kartenausschnitt. Oder ein einzelnes Objekt und anschliessend die damit verknüpften Objekte. Ohne zuerst alles herunterzuladen und in eine Datenbank zu importieren. Das passt durchaus zum Grundgedanken von MDX. Dort steht ausdrücklich, dass Kodierungsregeln grundsätzlich für beliebige Datenformate definiert werden können. Warum also nicht eine binäre Kodierung, die die INTERLIS-Inhalte erhält und gleichzeitig einen direkten, selektiven Zugriff ermöglicht?
 
 Genau dort setzt mein Experiment an: IBX – INTERLIS Binary eXchange.
 
@@ -144,15 +144,15 @@ Für QGIS gibt es ein experimentelles link:ibx-qgis-0.6.0.zip[Plugin], das man a
 
 image::qgis01.png[alt="Demo laden", align="center"]
 
-Am besten wählt man die einfacher der beiden: &laquo;Parkanlagen&raquo;. Anschliessend erschein die Auswahl der Layer:
+Am besten wählt man die einfachere der beiden: &laquo;Parkanlagen&raquo;. Anschliessend erscheint die Auswahl der Layer:
 
 image::qgis02.png[alt="Layer wählen", align="center"]
 
-In unserem einfachen Fall gibt es nur zwei Klassen, die geladen werden können. Wenn wir beide wählen erscheinen sie normal als Layer in QGIS:
+In unserem einfachen Fall gibt es nur zwei Klassen, die geladen werden können. Wenn wir beide wählen, erscheinen sie normal als Layer in QGIS:
 
 image::qgis03.png[alt="Layer geladen", align="center"]
 
-Spannend wird es nun, wenn man Objekt abfragen will. Dazu wählt man und `Plugins -> IBX -> IBX-Objekte erkunden`. Wenn man nun auf ein Objekt klickt, öffnet sich ein spezielle Fenster:
+Spannend wird es nun, wenn man Objekt abfragen will. Dazu wählt man unter `Plugins -> IBX -> IBX-Objekte erkunden`. Wenn man nun auf ein Objekt klickt, öffnet sich ein spezielles Fenster:
 
 image::qgis04.png[alt="Objektinformation", align="center"]
 
@@ -160,56 +160,60 @@ Die Objektinformation zeigt uns die zwei &laquo;normalen&raquo; Attribute `Name`
 
 image::qgis05.png[alt="Objektinformation", align="center"]
 
+Momentan unterscheidet der Browser noch zwischen Rückwärts- und Vorwärtsnavigation. Das scheint mir unnötig inkonsistent zu sein und müsste verbessert werden. Was heisst das? Wenn ich den Layer `Spielgerät` lade, escheint im Browser bei einer Objektabfrage noch nicht der Spielplatz, dem das Gerät zugewiesen ist.
 
+In diesem einfach Beispiel mag das alles noch übersichtlich erscheinen. Aber schon die zweite Demo &laquo;Quartier und Unterhalt&raquo; zeigt, dass es schnell herausfordernd wird. Hier müsste man definitiv noch einiges an Hirnschmalz investieren, um das wirklich benutzerfreundlich hinzukriegen.
 
+### Selber ausprobieren
 
+Ihr könnt das alles selber ausprobieren. Das Plugin habe ich oben verlinkt. Ihr findet ein CLI-Tool, das aus einer XTF-Datei eine IBX-Datei erstellt. Beispielbefehl:
 
+[source,bash,linenums]
+----
+./bin/ibx create \
+  demo/parkanlage.xtf \
+  build/parkanlage.ibx \
+  --model-file demo/Parkanlage.ili \
+  --geometry-encoding wkb \
+  --geometry-crs Parkanlage.Park.Spielplatz.Flaeche=EPSG:2056 \
+  --geometry-crs Parkanlage.Park.Spielgeraet.Position=EPSG:2056 \
+  --spatial Parkanlage.Park.Spielplatz:Flaeche \
+  --spatial Parkanlage.Park.Spielgeraet:Position \
+  --crs EPSG:2056 \
+  --embed-models \
+  --overwrite
+----
 
+Das erzeugt `build/parkanlage.ibx` mit WKB-Geometrien und räumlichen Indizes für Spielplätze und Spielgeräte – passend für den QGIS-Plugin-Prototyp.
 
-https://de.wiktionary.org/wiki/frotzeln[Frotzel]alarm (Grossen Respekt vor Leuten, die einen INTERLIS-Compiler programmieren können. Die Gesamtsituation ist aber schon bissle witzig.): Es gibt ja bekanntlich (oder auch weniger bekanntlich) einen zweiten INTERLIS-Compiler: https://github.com/infogrips/ilic. Es ist wahrscheinlich eine dieser Software, die ausprogrammiert ist. Jedenfalls sieht man sehr wenige Contributions:
+Um Daten aus einer GeoPackage-Datei oder PostgreSQL-Datenbank in eine IBX-Datei zu exportieren, gibt es ein https://github.com/edigonzales/ili2db/releases/tag/ibx-2-1[gepatchtes ili2db]:
 
-image::github01.png[alt="github infogrips", align="center"]
+[source,bash,linenums]
+----
+java -jar "/pfad/zum/entpackten/ili2gpkg-5.5.3-ibx.2.1.jar" \
+  --export \
+  --dbfile "./data/parkanlage.gpkg" \
+  --models "Parkanlage" \
+  --modeldir "./demo" \
+  --ibxGeometryEncoding wkb \
+  --ibxGeometryCrs Parkanlage.Park.Spielplatz.Flaeche=EPSG:2056 \
+  --ibxGeometryCrs Parkanlage.Park.Spielgeraet.Position=EPSG:2056 \
+  --ibxSpatial Parkanlage.Park.Spielplatz:Flaeche \
+  --ibxSpatial Parkanlage.Park.Spielgeraet:Position \
+  --ibxCrs EPSG:2056 \
+  --ibxEmbedModels \
+  --ibxOverwrite \
+  "./build/parkanlage.ibx"
+----
 
-Der letzte Commit im ilic-Repo stammt vom https://github.com/infogrips/ilic/commits/main/[28. September 2021]. Danach: gähnende Leere. 
+Und weil es einen https://github.com/edigonzales/iox-ibx[IBX-IoxReader] gibt, könnte man auch ganz einfach ilivalidator ibx-ready machen und die Ökosystem-Kette ist vollständig.
 
-Im Repo unter https://github.com/infogrips/ilic/tree/main/doc[./docs] gibt es unter anderem zwei interessante Powerpoint-Präsentationen im klassischen 4:3-Format. Eine sehr technische, die andere für Normalsterbliche. Sie macht Aussagen zu den Projektzielen und der eingesetzten Werkzeuge:
+### Experiment mit offenen Enden
 
-image::powerpoint01.png[alt="Präsentation", align="center"]
+IBX ist ein Experiment. Das bedeutet auch, dass die erste Umsetzung nicht automatisch die beste ist. Manche Entscheidungen sehen auf dem Papier vernünftig aus, bis man einen grösseren Datensatz damit verarbeitet.
 
-image::powerpoint02.png[alt="Präsentation", align="center"]
+So wurden die Dateien bei vielen Punktgeometrien unerwartet gross. Die eigentlichen Punkte brauchen vergleichsweise wenig Platz. Wenn dann die Verwaltung und insbesondere der räumliche Index einen beträchtlichen Teil der Datei ausmachen, muss man nochmals über die Bücher. Wir haben dort bereits nachgebessert. 
 
-Es gibt jedoch nicht wirklich sowas wie eine https://github.com/infogrips/ilic#license[Lizenz], was ich  nicht als sonderlich gelungen bezeichnen möchte. Wahrscheinlich hängt das damit zusammen, dass man Open Source mit keiner Lizenz gleichsetzt. Die Rechte am Quellcode werden an KOGIS abgetreten. Ob die von ihrem Glück wissen? Eingesetzt wird der Microsoft C/C++ Compiler, was natürlich vor allem Linux- und macOS-Entwickler freut...
+Eine möglichst kleine Datei ist allerdings nur eines der Ziele. Ein komprimiertes XTF kann sehr kompakt sein. Damit habe ich aber noch keinen schnellen Zugriff auf ein einzelnes Objekt oder einen Kartenausschnitt. Bei IBX kosten die dafür benötigten Indizes zusätzlichen Platz. Interessant ist deshalb auch, wie viele Bytes und HTTP-Anfragen für eine konkrete Abfrage nötig sind. Dateigrösse, Blockgrösse, Datenanordnung und Zugriffsgeschwindigkeit muss man zusammen anschauen.
 
-Warum ist ilic überhaupt entstanden? Ich denke, man hatte als Herstellefirma einfach den Wunsch zur Laufzeit nicht mehr von Java abhängig zu sein. Aber so richtig viel mehr Gründe sehe ich nicht und man müsste sie selber fragen. Kurzer Blick zurück: Zu dieser Zeit herrschte eine richtige Goldgräberstimmung. Man konnte bei Swisstopo einen Antrag einreichen, um GIS-Projekte finanzieren zu lassen. &laquo;https://www.geo.admin.ch/de/zweckgebundene-ngdi-mittel/[Zweckgebundene NGDI-Mittel]&raquo; hiess (heisst?) das. Anträge konnten meines Wissens aber nicht direkt Firmen stellen, sondern es musste ein Partner aus der öffentlichen Hand ins Boot geholt werden. https://www.geo.admin.ch/dam/de/sd-web/96wfkUUvx67M/20-51_ngdi_entscheid.pdf[Im vorliegenden Fall] würde ich sagen, dass sich da jemand vor den Karren spannen hat lassen. Ich gehe nicht davon aus, dass der Kanton das wirklich wollte/brauchte. Aber who cares? Im Antrag sind übrigens noch äh mutige Gründe warum es genau zu diesem Zeitpunkt einen weiteren INTERLIS-Compiler brauchte. Lustig, dass die Lizenzsituation von ili2c ins Feld geführt wurde, dann aber selber keine klare Situation geschaffen wird.
-
-Gekostet hat der Spass Fr. 86'160. Was hat man dafür bekommen? Nun, so circa das, was auf der Folie stand. Über den fehlenden sauberen macOS- und Linux-Support der Build-Chain und über die fehlenden Binary-Releases kann man sich streiten, was mich wirklich schlimm dünkt: Man hat sich nicht überlegt, wie die Software &laquo;leben&raquo; soll. Fire and forget. Auftrag machen und Prinzip Hoffnung. Think positiv, Stefan, aber ich denke nicht, dass es heute viel besser ist (looking at you, neuer INTERLIS-UML-Editor). Trotz verschiedenster Arbeitsgrüppli etc. SwissGIS, einfach zu viel Geld vorhanden.
-
-Warum interessiert mich ilic jetzt? Es ist im Prinzip immer gut eine Basis-Software in einem anderen Stack zu haben. Aber es bringt nichts, wenn sie nicht vorhanden ist und wenn man nicht weiss, wie gut sie im Vergleich zur anderen Software oder zum Referenzhandbuch ist.
-
-Der erste Schritt war also klar: Ich musste das Teil unter macOS zum Laufen bringen. Der ursprüngliche Build von ilic war stark auf Windows und die Visual-Studio-Werkzeugkette zugeschnitten. Er basierte auf einem manuell gepflegten Visual-Studio-Projekt, verwendete das ClangCL-Toolset und griff auf bereits kompilierte Windows-Bibliotheken zurück. Auf macOS liess sich das Projekt deshalb nicht ohne Weiteres übersetzen: Es fehlte eine plattformunabhängige Beschreibung der Quellen, Abhängigkeiten und Build-Schritte.
-
-Als ersten Schritt habe ich den Build daher auf CMake umgestellt. CMake erzeugt die passende Build-Umgebung für die jeweilige Plattform und ermöglicht es, ilic unter macOS mit Apple Clang zu kompilieren. Gleichzeitig wird die mitgelieferte ANTLR-C++-Runtime nun direkt aus ihren Quellen als statische Bibliothek gebaut, statt eine für Windows vorkompilierte Bibliothek zu verwenden. Damit entstand erstmals ein reproduzierbarer nativer Build für macOS, der sich anschliessend auch auf Linux und Windows übertragen liess.
-
-Mit dem Resultat konnte ich auf macOS endlich eine INTERLIS-Modelldatei kompilieren. Dabei musste ich feststellen, dass es keinen richtigen Repository-Support gibt. D.h. die importierten Modelle mussten lokal vorliegen. Gott sei Dank hatte man ein sauberes Lastenheft als Vertragsgegenstand... Als nächstes habe ich diesen Support umsetzen lassen (wobei ich nicht sicher bin, ob ich mit der Implementierung wirklich zufrieden bin). 
-
-Beim Rumspielen habe ich festgestellt, dass ilic einige (korrekte) Modelle nicht kompilieren konnte. Und jetzt? Einfach darauf los Bugs fixen lassen? Nein. Wir brauchen sowas wie eine Vergleichssuite wie bei den https://github.com/geoadmin/suite-interlis/[INTERLIS-Validatoren]. Oh, ich sehe gerade, dass der letzte Commit vor vier Jahren war. Das war es wohl mit INTERLIS 2.4 Support in der Test-Suite. Oh #2, https://github.com/geoadmin/suite-interlis/issues/40[ein Ticket] hatte ich bereits vor zwei Jahren gemacht. Auch wieder so ein gut gepflegtes INTERLIS-Tool. Warum kommt mir jetzt irgendwie https://www.youtube.com/watch?v=OfzpFa40v-Y[Trapattoni] in den Sinn? 
-
-Egal, machen wir die Compiler-Conformance-Suite: https://codeberg.org/edigonzales/interlis-compiler-conformance. Die müsste jetzt wirklich wirklich wirklich manuell gereviewt werden. Denn sie ist sowas wie die Wahrheit gegen die wir ilic prüfen werden. Ich habe es mir einfach gemacht (resp. dem LLM einfach gemacht): Ili2c hat enorm viele Tests und wir haben diese Tests als Wahrheit definiert. In einem ersten Schritt prüfen wir nur, ob ein von ili2c als korrekt eingestuftes Modell auch von ilic ohne Fehler kompiliert wird und umgekehrt. Das reicht natürlich noch nicht, denn z.B. unterstützt ilic INTERLIS 2.2 nicht und scheitert also schon dort und nicht erst bei einem Syntaxfehler im Modell. Aber fürs Erste dürfte das reichen. Wir lassen uns einen Report generieren:
-
-image::report1.png[alt="Report", align="center"]
-
-Der Report meldet, dass sich von 571 Tests nur 268 konform verhalten, wobei wir vielleicht besser sagen &laquo;binär-identisch&raquo; zu ilic. Eine Analyse der Widersprüche zeigt, dass sich einige Fehlercluster finden lassen, z.B. betrifft vieles "TRANSLATION OF". Sind die Fehler in ilic gefixed, sieht der Report schon viel besser aus:
-
-image::report2.png[alt="Report", align="center"]
-
-So, das ist die Basis, mit der man arbeiten kann und mit der ich einige spannende Ideen umsetzen will. Es gibt aber noch viel zu tun. Vielleicht liebe https://geostandards.ch[geostandards.ch]:
-
-image::meme.png[alt="Report", align="center"]
-
-
-Links:
- 
-- https://github.com/edigonzales/ilic-fork/releases
-
-Native Binaries sind natürlich immer bissle tricky zu builden und zu testen und ich wollte unbedingt ein möglichst statisches Binary. Hoffentlich funktionieren sie. Auf macOS muss man `xattr -dr com.apple.quarantine ilic` (nach dem Entzippen) ausführen.
-
+Offen bleibt ebenfalls, wie weit wir mit dem WKB-Profil kommen. Für die unterstützten Geometrien wird der verlustfreie Rückweg geprüft. Ob damit sämtliche benötigten INTERLIS-Geometrien sinnvoll abgedeckt werden können, muss sich noch zeigen. Der Anspruch an den Roundtrip bleibt bestehen. Die Kodierung muss diesen Anspruch erfüllen.
