@@ -70,8 +70,77 @@ WKB klingt zunächst nach einer einfachen Entscheidung. Beim geforderten verlust
 
 Der Prototyp unterstützt deshalb einen abgegrenzten Umfang und prüft beim Erstellen die Rückkonversion der WKB-Geometrien. Was sich nicht verlustfrei abbilden lässt, wird abgelehnt. Es gibt keine stille Rundung, Segmentierung oder Geometriereparatur. Ob das WKB-Profil langfristig alle benötigten Fälle gleichwertig abdecken kann, gehört zu den Fragen, die vor einer Standardisierung geklärt werden müssen.
 
-###Eine Datei auf dem Webserver genügt
+### Eine Datei auf dem Webserver genügt
 Wie sieht das nun konkret aus? Eine IBX-Datei liegt auf einem Webserver. Ich öffne sie in einer Anwendung und möchte einen bestimmten Kartenausschnitt sehen. Der Reader liest zuerst die grundlegenden Dateiinformationen und anschliessend die benötigten Teile des räumlichen Index. Damit findet er heraus, welche Objekte für den Ausschnitt infrage kommen und in welchen Datenblöcken diese liegen. Diese Blöcke werden geladen, dekomprimiert und die Objekte daraus gelesen.
+
+Das funktioniert mit HTTP Range Requests. Der Client verlangt dabei bestimmte Bytebereiche einer Datei. Der Server muss weder INTERLIS verstehen noch räumliche Abfragen ausführen können. Die Auswertung der Indizes übernimmt der Client. Serverseitig genügt eine statische Bereitstellung, sofern der Server solche Bereichsabfragen korrekt unterstützt.
+
+Dasselbe Prinzip funktioniert für ein einzelnes Objekt anhand seiner ID. Und wenn dieses Objekt auf ein anderes verweist, kann die Anwendung das referenzierte Objekt bei Bedarf nachladen. Dazu muss dessen Klasse nicht zuerst vollständig eingelesen werden. Genau das ist beispielsweise beim Erkunden von Beziehungen interessant.
+
+Ganz gratis ist der Zugriff natürlich trotzdem nicht. Neben dem gesuchten Objekt werden Metadaten, Indexseiten und der Datenblock übertragen, in dem das Objekt steckt. Wie viel das ausmacht, hängt unter anderem von der Blockgrösse und der Anordnung der Objekte ab. Wenn räumlich benachbarte Objekte auch in der Datei nahe beieinanderliegen, müssen für einen Kartenausschnitt tendenziell weniger Blöcke geladen werden. Ein Cache hilft bei wiederholten Zugriffen. Cloud Native ist also auch hier keine Zauberformel.
+
+Zudem darf sich die Datei nicht unbemerkt zwischen zwei Zugriffen ändern. Sonst liest man im schlimmsten Fall den Index der alten und die Datenblöcke der neuen Version. Der Prototyp sichert den Zugriff deshalb standardmässig mit einem starken HTTP-ETag ab. Alternativ kann eine URL ausdrücklich als unveränderlich behandelt werden, wenn die Bereitstellung das tatsächlich garantiert.
+
+Ein Detail bleibt dabei wichtig: Ein Ausschnitt aus einem modellkonformen Datensatz ist nicht automatisch selber modellkonform. Wenn ich nur die Objekte im Kartenausschnitt exportiere, können beispielsweise referenzierte Objekte ausserhalb fehlen. Der selektive Zugriff ermöglicht das gezielte Lesen. Einen fachlich vollständigen, modellkonformen Auszug zusammenzustellen, ist eine zusätzliche Aufgabe.
+
+### IBX in QGIS
+
+Der nächste logische Schritt ist die Implementierung in QGIS. Ein Anspruch ist die Benutzerfreundlichkeit. Und wahrscheinlich ist das der schwierigere Teil. Wie bringe ich die Beziehungen und Verschachtelungen so rüber, dass es nicht zu verwirrend ist? Keine Ahnung. Schauen wir uns ein kleines Modell an und wie das in QGIS funktionieren könnte.
+
+[source,interlis,linenums]
+----
+INTERLIS 2.4;
+
+!!@ ibx.label = "Parkanlage"
+MODEL Parkanlage (de) AT "https://example.org/ibx/demo" VERSION "2026-09-23" =
+
+  DOMAIN
+    LV95 = COORD 2480000.000 .. 2850000.000, 1070000.000 .. 1300000.000;
+
+  TOPIC Park =
+    !!@ ibx.label = "Messwert"
+    STRUCTURE Messwert =
+      Merkmal : MANDATORY TEXT*80;
+      Wert : -999999999999.000000 .. 999999999999.000000;
+      Einheit : TEXT*20;
+    END Messwert;
+
+    !!@ ibx.label = "Kontrolle"
+    STRUCTURE Kontrolle =
+      Datum : INTERLIS.XMLDate;
+      Ergebnis : (inOrdnung, beobachten, MassnahmeNoetig);
+      Bemerkung : TEXT*200;
+      Messwerte : LIST {0..*} OF Messwert;
+    END Kontrolle;
+
+    !!@ ibx.label = "Spielplatz"
+    !!@ ibx.titleAttribute = "Name"
+    CLASS Spielplatz =
+      Name : MANDATORY TEXT*100;
+      Flaeche : SURFACE WITH (STRAIGHTS) VERTEX LV95 WITHOUT OVERLAPS > 0.001;
+    END Spielplatz;
+
+    !!@ ibx.label = "Spielgerät"
+    !!@ ibx.titleAttribute = "Name"
+    CLASS Spielgeraet =
+      Name : MANDATORY TEXT*100;
+      Typ : (Schaukel, Rutschbahn, Kletterturm, Wippe);
+      Zustand : (gut, pruefen, ersetzen);
+      Position : LV95;
+      Kontrollen : LIST {0..*} OF Kontrolle;
+    END Spielgeraet;
+
+    !!@ ibx.label = "Spielplatz-Zuordnung"
+    ASSOCIATION SpielplatzZuordnung =
+      !!@ ibx.label = "Spielgeräte"
+      Spielgeraete -- {0..*} Spielgeraet;
+      Spielplatz -- {1} Spielplatz;
+    END SpielplatzZuordnung;
+  END Park;
+END Parkanlage.
+----
+
+Für QGIS gibt es ein experimentelles link:ibx-qgis-0.6.0.zip[Plugin], das man als ZIP-File installieren kann.
 
 
 
