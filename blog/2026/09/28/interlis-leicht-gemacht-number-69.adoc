@@ -140,7 +140,27 @@ MODEL Parkanlage (de) AT "https://example.org/ibx/demo" VERSION "2026-09-23" =
 END Parkanlage.
 ----
 
-Für QGIS gibt es ein experimentelles link:ibx-qgis-0.6.0.zip[Plugin], das man als ZIP-File installieren kann.
+Für QGIS gibt es ein experimentelles link:ibx-qgis-0.6.0.zip[Plugin], das man als ZIP-File installieren kann. Das Plugin kann .ibx-Dateien laden und Objekte abfragen. Es liefert auch zwei .ibx-Demo-Dateien mit, die einfach via Menu geladen werden können:
+
+image::qgis01.png[alt="Demo laden", align="center"]
+
+Am besten wählt man die einfacher der beiden: &laquo;Parkanlagen&raquo;. Anschliessend erschein die Auswahl der Layer:
+
+image::qgis02.png[alt="Layer wählen", align="center"]
+
+In unserem einfachen Fall gibt es nur zwei Klassen, die geladen werden können. Wenn wir beide wählen erscheinen sie normal als Layer in QGIS:
+
+image::qgis03.png[alt="Layer geladen", align="center"]
+
+Spannend wird es nun, wenn man Objekt abfragen will. Dazu wählt man und `Plugins -> IBX -> IBX-Objekte erkunden`. Wenn man nun auf ein Objekt klickt, öffnet sich ein spezielle Fenster:
+
+image::qgis04.png[alt="Objektinformation", align="center"]
+
+Die Objektinformation zeigt uns die zwei &laquo;normalen&raquo; Attribute `Name` und `Flaeche`. Zusätzlich die ihm zugeordneten Spielgeräte. Diese kann man aufklappen und man erkennt auch die Listen von Strukturen wieder:
+
+image::qgis05.png[alt="Objektinformation", align="center"]
+
+
 
 
 
