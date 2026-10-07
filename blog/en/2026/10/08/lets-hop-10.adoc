@@ -1,12 +1,15 @@
 ---
-= Let's Hop #10 - Raster sind Werte, keine Zwischenfiles
+= Let's Hop #10 - an english titleº
 Stefan Ziegler
 2026-10-01
+:thoth-id: lets-hop-10
 :thoth-type: post
-:thoth-status: draft
+:thoth-status: published
 :thoth-tags: apache hop, hop, java, raster, geotools, cog, zonal statistics
 :idprefix:
 ---
+
+Your English article starts here.
 
 Im Beitrag https://blog.interlis.guru/2026/03/30/lets-hop-06/[Let's Hop #6] habe ich Rasterdaten noch mit dem damaligen GDAL-Plugin verarbeitet. Für die zonale Statistik musste ich den Rasterausschnitt zuerst in eine temporäre TIFF-Datei schreiben und diese Datei anschliessend wieder einlesen. Das funktioniert, produziert aber unnötige Zwischendateien und macht den Aufbau der Pipeline umständlich.
 

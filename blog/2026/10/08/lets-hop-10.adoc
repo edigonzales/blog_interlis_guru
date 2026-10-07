@@ -1,0 +1,93 @@
+---
+= Let's Hop #10 - Raster sind Werte, keine Zwischenfilesº
+Stefan Ziegler
+2026-10-01
+:thoth-id: lets-hop-10
+:thoth-type: post
+:thoth-status: published
+:thoth-tags: apache hop, hop, java, raster, geotools, cog, zonal statistics
+:idprefix:
+---
+
+Im Beitrag https://blog.interlis.guru/2026/03/30/lets-hop-06/[Let's Hop #6] habe ich Rasterdaten noch mit dem damaligen GDAL-Plugin verarbeitet. Für die zonale Statistik musste ich den Rasterausschnitt zuerst in eine temporäre TIFF-Datei schreiben und diese Datei anschliessend wieder einlesen. Das funktioniert, produziert aber unnötige Zwischendateien und macht den Aufbau der Pipeline umständlich.
+
+Im neuen https://github.com/edigonzales/hop-vector-raster-plugin[Vector-Raster-Plugin] ist der Rasterteil anders aufgebaut. Der entscheidende Unterschied: Ein Raster ist in Apache Hop jetzt ein Wert im Datenstrom.
+
+== Was steckt im Rasterwert?
+
+Der Raster-Typ kommt aus einem eigenen https://github.com/edigonzales/hop-raster-type-plugin[Raster-Type-Plugin]. Ein Feld vom Typ Raster enthält nicht das komplette Pixelbild im Arbeitsspeicher. Es beschreibt die Quelle – etwa eine lokale GeoTIFF-Datei oder eine öffentliche COG-Adresse –, die Raster-Metadaten und allfällige darauf aufbauende Operationen.
+
+Der Raster Reader liest zunächst die Metadaten: unter anderem Ausdehnung, Auflösung, Koordinatenreferenzsystem und Bänder. Die eigentlichen Pixel bleiben in der Quelle. So kann Hop den Rasterwert als normales Feld in einer Zeile weiterreichen, ohne schon das ganze Raster einzulesen.
+
+Clip und Reproject ändern diesen Wert. Sie ergänzen die Beschreibung um eine Operation und legen das resultierende Rastergitter fest. Sie schreiben dabei keine Datei und berechnen noch nicht alle Pixel. Eine Pipeline kann darum mehrere Rasteroperationen hintereinander ausführen:
+
+[source,text]
+----
+Raster Reader
+    |
+Raster Clip
+    |
+Raster Reproject
+    |
+Raster Writer
+----
+
+Das sieht im Log oft so aus, als sei Clip oder Reproject sofort fertig. Fertig ist zunächst die Planung der Operation. Die Pixel werden erst berechnet, wenn ein nachgelagerter Transform sie anfordert. Der Raster Writer fordert beim Schreiben das ganze Ausgaberaster an. Raster ZonalStats braucht für eine Gebäudegeometrie dagegen nur die dafür relevanten Rasterbereiche.
+
+== Warum Reader, Operation und Writer getrennt sind
+
+Man könnte einen Transform bauen, der eine Rasterdatei einliest, bearbeitet und gleich wieder eine neue Datei schreibt. Dann wären Quelle, Berechnung und Ausgabeformat aber fest miteinander gekoppelt. Für jede Kombination aus Operation und Ausgabe müsste dieser Transform wissen, woher er liest, was er berechnet und wohin er schreibt.
+
+Mit den getrennten Transforms bleibt jede Aufgabe eigenständig: Der Reader führt eine Quelle als Rasterwert in die Pipeline ein. Clip und Reproject verändern diesen Wert. Ein Writer oder eine Statistik konsumiert ihn. So kann ich dieselbe Verarbeitungskette je nach Bedarf schreiben oder analysieren – und zwischen den Operationen braucht es keine TIFF-Datei.
+
+Das ist auch der Grund, warum sich die Rastertransforms gut mit normalen Hop-Zeilen kombinieren lassen. Wenn ein Vector Reader bereits Zeilen liefert, ergänzt ein nachfolgender Raster Reader jede dieser Zeilen um das Rasterfeld. Ohne vorgelagerte Zeilen erzeugt er stattdessen eine einzelne Zeile mit dem Rasterwert.
+
+== Schnell geplant heisst nicht kostenlos gerechnet
+
+Die verzögerte Pixelberechnung spart Arbeit, wenn nur ein Teil des Rasters gebraucht wird. Sie bedeutet aber nicht, dass die Pixelberechnung verschwindet. Ein Writer muss das angeforderte Ausgaberaster weiterhin vollständig erzeugen; ZonalStats wertet die benötigten Zellen pro Geometrie aus.
+
+Das Plugin liest in Blöcken und verwendet begrenzte Caches für Quellfenster und abgeleitete Rasterbereiche. In der aktuellen Implementierung sind das pro Ausführungs-Kontext höchstens 64 MiB für die Quelle, 16 MiB für abgeleitete Ausgabeblöcke und 8 MiB für Operationsblöcke. Bei aufeinanderfolgenden Zeilen mit derselben Quelle kann der Reader wiederverwendet werden. Der Cache hält also nicht einfach das ganze Raster im Speicher; diese Werte sind aber auch keine globale Obergrenze für den JVM-Heap, denn aktive Blöcke, Hop-Zeilen und weitere Verarbeitung brauchen ebenfalls Speicher.
+
+Bei verzweigten Pipelines sollte man ausserdem im Kopf behalten, dass zwei unabhängige Verbraucher dieselbe Operationskette erneut auswerten können. Wenn ein Clip garantiert nur einmal berechnet werden soll, kann man sein Resultat einmal schreiben und anschliessend wieder einlesen. Das kostet zusätzlichen Plattenzugriff, verhindert aber eine erneute Auswertung in einem zweiten Zweig.
+
+== GeoTIFF, COG, Overviews und Kompression
+
+Der Raster Reader unterstützt lokale GeoTIFF-Dateien und öffentliche HTTP/HTTPS-COG-Adressen. Bei einem COG kann der Reader über HTTP-Range-Requests gezielt Datenbereiche abrufen, statt die ganze Datei herunterzuladen. Dafür muss der Server gültige Teilantworten liefern; Zugangsdaten oder eigene HTTP-Header lassen sich im Reader derzeit nicht konfigurieren.
+
+Der Raster Writer schreibt ein GeoTIFF oder ein Cloud Optimized GeoTIFF (COG). Ein COG ist so angeordnet, dass Anwendungen auch aus einer entfernten Datei effizient passende Bereiche laden können. Dazu gehören interne Overviews: verkleinerte Rasterstufen, die etwa beim Darstellen auf einer Karte weniger Pixel übertragen müssen. Die Overviews im Ausgabe-COG helfen GIS-Programmen beim Anzeigen; die aktuellen Rasteroperationen des Plugins lesen die Quelldaten weiterhin in Originalauflösung.
+
+Als verlustfreie Standardkompression verwendet der Writer Deflate. Weitere Optionen sind je nach Ausgabeformat unter anderem LZW, ZSTD, PackBits und JPEG. JPEG ist verlustbehaftet und nicht für jeden Rasterdatentyp geeignet. Die Kompressionsart muss also zum Inhalt passen.
+
+== Gebäude und Zonal Stats – ein Zeilenstrom genügt
+
+Der naheliegende Anwendungsfall: Ich filtere aus einer Vektordatei die Gebäude und berechne für jedes Gebäude Kennzahlen aus einem Raster. Dafür müssen zwei getrennte Streams nicht über einen Join verbunden werden. Die Rasterquelle wird einfach an den Vektorstrom angehängt:
+
+[source,text]
+----
+Vector Reader (Gebäude)
+    |
+Filter Rows (art_txt = Gebaeude)
+    |
+Raster Reader (feste COG-URL, Ausgabefeld raster)
+    |
+Raster ZonalStats (raster, Geometriefeld geometrie,
+                   Statistiken mean min max)
+    |
+Select Values (Rasterfeld raster entfernen)
+    |
+Vector Writer (GeoPackage)
+----
+
+Nach dem Raster Reader enthält jede Gebäudezeile ihre bisherigen Attribute, ihre Geometrie im Feld `geometrie` und einen Rasterwert im Feld `raster`. Dieser Wert verweist auf dieselbe Rasterquelle, die Hop nun zeilenweise für jede Geometrie auswertet. Ein Pixel zählt, wenn sein Zentrum vom Polygon überdeckt wird; auch ein Zentrum genau auf der Grenze zählt. NoData-Werte, Masken und nichtendliche Werte werden ausgeschlossen. Der Raster ZonalStats berechnet zum Beispiel Mittelwert, Minimum, Maximum und Anzahl gültiger Pixel. Bei Präfix `raster_` entstehen Felder wie `raster_mean`, `raster_min`, `raster_max`, `raster_count` und `raster_status`. Der Rasterwert selbst ist ein technisches Hilfsfeld; mit Select Values kann ich ihn vor dem Vector Writer entfernen.
+
+Ein separater Join wäre nur nötig, wenn ich tatsächlich zwei unabhängig erzeugte Zeilenströme anhand eines Schlüssels zusammenführen wollte. Hier bleibt die Gebäudegeometrie während der ganzen Verarbeitung in derselben Zeile.
+
+Der Data Inspector hilft, die Ergebniszeilen, Geometrien und Statistikfelder anzuschauen. Den Rasterwert zeigt er als Rasterobjekt mit Metadaten an, nicht als Pixelbild. Auch eine unvollständige Vorschau bedeutet nicht automatisch, dass die Pipeline nur diese Zeilen verarbeitet hat: Der Inspector kann eine Stichprobe oder einen zeitlich begrenzten Ausschnitt erfassen. Sein Zeilencache ist unabhängig von den Raster-Caches.
+
+== Was sich mit einem Raster-Typ noch bauen lässt
+
+Weil Operationen auf einem eigenen Rasterwert aufsetzen, kann man das Modell weiterentwickeln, ohne Reader und Writer neu zu erfinden. Denkbar wären zum Beispiel Rasterarithmetik, ein Index wie NDVI, zusätzliche Abfragen oder weitere Rasterquellen und -ausgaben. Das sind Ideen und keine Zusage für die nächste Version.
+
+Für den Moment gefällt mir vor allem, dass die Pipeline dem fachlichen Ablauf entspricht: Vektoren lesen, filtern, den Rasterwert ergänzen, pro Geometrie auswerten und das Resultat speichern. Und die Zwischen-TIFFs dürfen im Normalfall im Regal bleiben.
+
+Probiert es aus und meldet Fehler: https://github.com/edigonzales/hop-vector-raster-plugin[Vector-Raster-Plugin].
