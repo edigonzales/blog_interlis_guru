@@ -34,6 +34,11 @@ Raster Writer
 
 Das sieht im Log oft so aus, als sei Clip oder Reproject sofort fertig. Fertig ist zunächst die Planung der Operation. Die Pixel werden erst berechnet, wenn ein nachgelagerter Transform sie anfordert. Der Raster Writer fordert beim Schreiben das ganze Ausgaberaster an. Raster ZonalStats braucht für eine Gebäudegeometrie dagegen nur die dafür relevanten Rasterbereiche.
 
+
+- Zeige Zeilen nach Reader und nach Clip. Da sollte man sehen, dass es jetzt eine Operation gibt. Und zeige vielleicht verkürzt die Operationklasse
+
+
+
 == Warum Reader, Operation und Writer getrennt sind
 
 Man könnte einen Transform bauen, der eine Rasterdatei einliest, bearbeitet und gleich wieder eine neue Datei schreibt. Dann wären Quelle, Berechnung und Ausgabeformat aber fest miteinander gekoppelt. Für jede Kombination aus Operation und Ausgabe müsste dieser Transform wissen, woher er liest, was er berechnet und wohin er schreibt.
