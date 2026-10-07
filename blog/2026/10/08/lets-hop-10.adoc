@@ -1,5 +1,5 @@
 ---
-= Let's Hop #10 - Raster sind Werte, keine Zwischenfilesº
+= Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº
 Stefan Ziegler
 2026-10-01
 :thoth-id: lets-hop-10
