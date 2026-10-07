@@ -95,4 +95,4 @@ Weil Operationen auf einem eigenen Rasterwert aufsetzen, kann man das Modell wei
 
 Für den Moment gefällt mir vor allem, dass die Pipeline dem fachlichen Ablauf entspricht: Vektoren lesen, filtern, den Rasterwert ergänzen, pro Geometrie auswerten und das Resultat speichern. Und die Zwischen-TIFFs dürfen im Normalfall im Regal bleiben.
 
-Probiert es aus und meldet Fehler: https://github.com/edigonzales/hop-vector-raster-plugin[Vector-Raster-Plugin].
+Probiert es aus und meldet Fehler: https://github.com/edigonzales/hop-distributions/releases.
