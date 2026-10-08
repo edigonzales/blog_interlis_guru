@@ -1,7 +1,7 @@
 ---
 = Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº
 Stefan Ziegler
-2026-10-01
+2026-10-08
 :thoth-id: lets-hop-10
 :thoth-type: post
 :thoth-status: published
