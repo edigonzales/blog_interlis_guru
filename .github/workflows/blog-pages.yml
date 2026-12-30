@@ -1,0 +1,56 @@
+name: Build and deploy blog
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
+      - name: Download and verify Thoth Blog
+        run: python3 scripts/download-blog.py
+      - name: Build blog
+        env:
+          SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://edigonzales.github.io/blog_interlis_guru/' }}
+        run: |
+          set -eu
+          python3 scripts/prepare-pages.py config "$SITE_URL"
+          java -jar build/thoth-blog.jar build --clean --input ./ --output ./output
+          test -s output/index.html
+          python3 scripts/prepare-pages.py output "$SITE_URL"
+          test -s output/assets/search-index.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: output
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
