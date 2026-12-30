@@ -1,0 +1,89 @@
+---
+= Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº
+Stefan Ziegler
+2026-12-30
+:thoth-id: lets-hop-10
+:thoth-type: post
+:thoth-status: published
+:thoth-tags: apache hop, hop, java, raster, geotools, cog, zonal statistics
+:idprefix:
+---
+
+Im Beitrag https://blog.interlis.guru/2026/03/30/lets-hop-06/[Let's Hop #6] habe ich Rasterdaten noch mit dem damaligen GDAL-Plugin verarbeitet. Für die zonale Statistik musste ich den Rasterausschnitt zuerst in eine temporäre TIFF-Datei schreiben und diese Datei anschliessend wieder einlesen. Das funktioniert, produziert aber unnötige Zwischendateien und macht den Aufbau der Pipeline umständlich.
+
+Im neuen https://github.com/edigonzales/hop-vector-raster-plugin[Vector-Raster-Plugin] ist der Rasterteil anders aufgebaut. Der entscheidende Unterschied: Ein Raster ist in Apache Hop jetzt ein Wert im Datenstrom.
+
+== Was steckt im Rasterwert?
+
+Der Raster-Typ kommt aus einem eigenen https://github.com/edigonzales/hop-raster-type-plugin[Raster-Type-Plugin]. Ein Feld vom Typ Raster enthält nicht das komplette Pixelbild im Arbeitsspeicher. Es beschreibt die Quelle – etwa eine lokale GeoTIFF-Datei oder eine öffentliche COG-Adresse –, die Raster-Metadaten und allfällige darauf aufbauende Operationen.
+
+Der Transform `Raster Reader` liest zuerst die Metadaten: unter anderem Ausdehnung, Auflösung, Koordinatenreferenzsystem und Bänder. Die eigentlichen Pixel bleiben in der Quelle. So kann Hop den Rasterwert als normales Feld in einer Zeile weiterreichen, ohne schon das ganze Raster einzulesen.
+
+Die Transforms `Raster Clip` und `Raster Reproject` ergänzen den Rasterwert um je eine Operation und legen das resultierende Rastergitter fest. Sie schreiben dabei keine Datei und berechnen noch nicht alle Pixel. So kann ich mehrere Operationen vormerken, bevor der Transform `Raster Writer` das Resultat schreibt:
+
+[source,text]
+----
+Raster Reader
+    |
+Raster Clip
+    |
+Raster Reproject
+    |
+Raster Writer
+----
+
+Im Log sind `Raster Clip` und `Raster Reproject` jeweils verdächtig schnell fertig. Die beiden Transforms haben ja erst die Operationen vorgemerkt. Die Pixel werden erst berechnet, wenn ein nachgelagerter Transform sie anfordert. `Raster Writer` fordert beim Schreiben das ganze Ausgaberaster an. Der Transform `Raster ZonalStats` benötigt für die zonale Statistik dagegen nur die Rasterbereiche, die sich mit der jeweiligen Gebäudegeometrie überschneiden.
+
+Was da passiert, sieht man gut, wenn man sich nach jedem Transform die Zeile anschaut. Nach `Raster Reader` steht im Feld `raster` noch `0 operations`.
+
+image::rastertype01-dialog.png[alt="Raster Reader – das Feld raster enthält den Rasterwert ohne Operationen", align="center"]
+
+Bei `Raster Clip` lege ich den Rasterwert für den Ausschnitt in einem neuen Feld ab. Links steht nach wie vor das ursprüngliche Raster, rechts in `raster_clipped` der Ausschnitt. Dessen Grösse ist bereits bekannt, und die erste Operation ist vorgemerkt.
+
+image::rastertype02-dialog.png[alt="Raster Clip – neben raster steht raster_clipped mit einer Operation", align="center"]
+
+Für `Raster Reproject` verwende ich nun `raster_clipped` als Eingabefeld. Im neuen Feld `raster_proj` steht darum `2 operations`. Hop muss zuerst den Ausschnitt bilden und diesen anschliessend umprojizieren. Die drei Felder in der Zeile bedeuten also nicht, dass jetzt drei Pixelbilder im Speicher liegen.
+
+image::rastertype03-dialog.png[alt="Raster Reproject – raster, raster_clipped und raster_proj mit null, einer und zwei Operationen", align="center"]
+
+== Caching
+
+Das Plugin liest das Raster blockweise. Pro Ausführungskontext stehen für die Quellblöcke maximal 64 MiB Cache zur Verfügung, für die abgeleiteten Ausgabeblöcke 16 MiB und für die Operationsblöcke 8 MiB. Bei aufeinanderfolgenden Zeilen mit derselben Quelle kann der Reader wiederverwendet werden.
+
+In der folgenden Pipeline verzweigt sich der Datenstrom nach `Raster Clip`. Der linke Writer schreibt den Ausschnitt direkt, der zweite erst nach der Umprojektion mit `Raster Reproject`. Obwohl `Raster Clip` nur einmal in der Pipeline vorkommt, kann es also passieren, dass derselbe Ausschnitt zweimal berechnet wird. In diesem Fall kann es sich lohnen, den zweiten Zweig wegzulassen und für die Umprojektion das GeoTIFF wieder einzulesen, das der erste Writer sowieso schreibt.
+
+image::rastertype00.png[alt="Hop-Pipeline mit zwei Zweigen nach Raster Clip – einer führt direkt zum Writer, der andere über Raster Reproject", align="center"]
+
+== Rasterformate
+
+`Raster Reader` liest lokale GeoTIFF-Dateien und öffentlich zugängliche COGs über HTTP oder HTTPS, wobei sich im Reader zurzeit weder Zugangsdaten noch eigene HTTP-Header angeben lassen. `Raster Writer` schreibt GeoTIFFs und COGs, standardmässig mit Deflate-Kompression, je nach Format auch mit LZW, ZSTD, PackBits oder JPEG.
+
+== Gebäude und zonale Statistik – ein Zeilenstrom genügt
+
+Wie in Let's Hop #6 möchte ich für jedes Gebäude ein paar Kennzahlen aus einem Raster berechnen. Mit dem Transform `Vector Reader` lese ich die Vektordatei ein und mit `Filter rows` wähle ich die Gebäude aus. Wo hänge ich jetzt den `Raster Reader` hin? Gleich hinter `Filter rows`:
+
+[source,text]
+----
+Vector Reader (Gebäude)
+    |
+Filter rows (art_txt = Gebaeude)
+    |
+Raster Reader (feste COG-URL, Ausgabefeld raster)
+    |
+Raster ZonalStats (raster, Geometriefeld geometrie,
+                   Statistiken mean min max)
+    |
+Select values (Rasterfeld raster entfernen)
+    |
+Vector Writer (GeoPackage)
+----
+
+Steht `Raster Reader` wie im ersten Beispiel am Anfang der Pipeline, erzeugt er eine einzige Zeile mit dem Rasterwert. Hier erhält er von `Filter rows` bereits eine Zeile pro Gebäude und ergänzt jede dieser Zeilen um das Feld `raster`. So habe ich die Gebäudegeometrie im Feld `geometrie` und den Rasterwert in derselben Zeile und spare mir den Join. Alle Rasterwerte verweisen auf dieselbe COG-URL.
+
+Der Transform `Raster ZonalStats` berechnet für jede Gebäudegeometrie zum Beispiel den Mittelwert, das Minimum, das Maximum und die Anzahl gültiger Pixel. Ein Pixel zählt, wenn sein Zentrum vom Polygon überdeckt wird. Auch ein Zentrum genau auf der Grenze zählt. NoData-Werte, Masken und nichtendliche Werte werden ausgeschlossen.
+
+Im Beispiel habe ich nur `mean`, `min` und `max` ausgewählt. Die Anzahl gültiger Pixel (`count`) liefert der Transform automatisch mit. Mit dem Präfix `raster_` entstehen Felder wie `raster_mean`, `raster_min`, `raster_max`, `raster_count` und `raster_status`. Das Rasterfeld selbst brauche ich jetzt nicht mehr. Ich entferne es mit dem Transform `Select values`, bevor der Transform `Vector Writer` die Gebäude samt Kennzahlen ins GeoPackage schreibt.
+
+Und die temporären TIFF-Dateien aus Let's Hop #6 kann ich mir jetzt sparen.
+
+Probiert es aus und meldet Fehler: https://github.com/edigonzales/hop-distributions/releases.
