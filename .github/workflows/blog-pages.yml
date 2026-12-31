@@ -27,7 +27,7 @@ jobs:
         run: python3 scripts/download-blog.py
       - name: Build blog
         env:
-          SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://edigonzales.github.io/blog_interlis_guru/' }}
+          SITE_URL: https://blog.interlis.guru/
         run: |
           set -eu
           python3 scripts/prepare-pages.py config "$SITE_URL"
